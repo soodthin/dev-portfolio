@@ -6,7 +6,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ScrollDepthWrapper } from '@/components/motion/ScrollDepthWrapper';
 
 export function EducationSection() {
-  const { data, t, lang } = usePortfolio();
+  const { data, t } = usePortfolio();
   const { education: edu, languages } = data;
 
   return (
@@ -51,9 +51,6 @@ export function EducationSection() {
                 <h4 className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
                   {t.education.languagesTitle}
                 </h4>
-                <span className="font-mono text-xs text-[var(--accent)]">
-                  {lang === 'vi' ? 'Song ngữ' : 'Bilingual'}
-                </span>
               </div>
 
               <div className="space-y-4">

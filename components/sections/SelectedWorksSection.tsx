@@ -251,7 +251,7 @@ export function SelectedWorksSection({ onOpenLightbox }: SelectedWorksSectionPro
                 >
               {/* Full-Width Project Header Bar */}
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 lg:pb-5 border-b border-[var(--hairline)]">
-                <div className="space-y-2 max-w-2xl">
+                <div className="space-y-3.5 max-w-2xl">
                   <div className="flex items-center gap-2.5 text-xs text-[var(--text-muted)]">
                     <span className="font-mono tabular-nums font-semibold text-[var(--accent)]">
                       {proj2.number}
@@ -611,7 +611,7 @@ export function SelectedWorksSection({ onOpenLightbox }: SelectedWorksSectionPro
                 <article id={proj3.id} className="scroll-mt-24">
                 <SpotlightSurface className="rounded-2xl border border-[var(--hairline)] bg-[var(--surface-1)] p-5 sm:p-7 lg:p-8 shadow-[var(--surface-shadow)]">
                 <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 lg:pb-5 border-b border-[var(--hairline)]">
-                  <div className="space-y-2 max-w-2xl">
+                  <div className="space-y-3.5 max-w-2xl">
                     <div className="flex items-center gap-2.5 text-xs text-[var(--text-muted)]">
                       <span className="font-mono tabular-nums font-semibold text-[var(--accent)]">
                         {proj3.number}

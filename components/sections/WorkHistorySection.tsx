@@ -87,19 +87,16 @@ export function WorkHistorySection() {
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10"
       >
         <div className="space-y-4">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+          <div className="space-y-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-xs">
               <span className="text-[var(--accent)] font-semibold tracking-wider">
                 02 · {experience.company}
               </span>
-              <span className="text-[var(--hairline-strong)]">·</span>
-              <span className="text-[var(--text-muted)]">
-                {experience.period}
-              </span>
-              <span className="text-[var(--hairline-strong)]">·</span>
-              <span className="text-[var(--text-muted)]">
-                {experience.location} · {experience.teamSize}
-              </span>
+              <div className="flex flex-wrap items-center gap-2 text-[var(--text-muted)]">
+                <span>{experience.period}</span>
+                <span className="text-[var(--hairline-strong)]">·</span>
+                <span>{experience.location} · {experience.teamSize}</span>
+              </div>
             </div>
 
             <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
@@ -232,9 +229,9 @@ export function WorkHistorySection() {
           </svg>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start pt-1 min-h-[175px] sm:min-h-[165px]">
-          <div className="w-full sm:w-60 lg:w-56 shrink-0 flex items-center justify-center lg:justify-start">
-            <div className="w-full rounded-2xl bg-[var(--surface-1)] border border-[var(--hairline-strong)] shadow-[var(--surface-shadow)] flex flex-col items-center justify-center text-center px-6 py-5 transition-all duration-300">
+        <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start pt-1 min-h-[270px] sm:min-h-[240px] lg:h-[232px]">
+          <div className="w-full sm:w-60 lg:w-56 shrink-0 flex items-center justify-center lg:justify-start lg:self-center">
+            <div className="w-full min-h-[132px] rounded-2xl bg-[var(--surface-1)] border border-[var(--hairline-strong)] shadow-[var(--surface-shadow)] flex flex-col items-center justify-center text-center px-6 py-5 transition-all duration-300">
               <span className="font-mono text-[11px] text-[var(--accent)] font-semibold tracking-wider">
                 {cur.step} / 0{stages.length}
               </span>

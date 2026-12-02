@@ -97,7 +97,7 @@ export function FlexiConnectShowcase({
     <ScrollDepthWrapper sectionId={project.id}>
       <article id={project.id} className="scroll-mt-24 w-full space-y-8 lg:space-y-10">
         <div className="space-y-4">
-          <div className="space-y-2">
+          <div className="space-y-3.5">
             <span className="font-mono text-xs text-[var(--accent)] font-semibold tracking-wider">
               {project.number} · {project.subtitle}
             </span>
@@ -157,125 +157,124 @@ export function FlexiConnectShowcase({
           </div>
         </div>
 
-        {/* Sân khấu Orbital Horizon toàn màn hình + trượt mượt 60fps */}
-        <div className="relative space-y-4">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 1200 150"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-x-0 bottom-10 w-full h-32 opacity-70 overflow-visible"
-          >
-            <path
-              d="M 15 132 Q 600 12 1185 132"
-              fill="none"
-              stroke="var(--hairline-strong)"
-              strokeWidth="1"
-              strokeDasharray="4 8"
-            />
-            <g
-              style={{
-                transform: `translate(${dotX.toFixed(1)}px, ${dotY.toFixed(1)}px)`,
-                transition:
-                  isDragging || prefersReducedMotion
-                    ? 'none'
-                    : 'transform 440ms cubic-bezier(0.22, 1, 0.36, 1)',
-              }}
-            >
-              <circle r="7.5" fill="none" stroke="var(--accent)" strokeWidth="1" opacity="0.55" />
-              <circle r="3" fill="var(--accent)" />
-            </g>
-          </svg>
-
-          <div
-            style={{ perspective: '1600px', touchAction: 'pan-y' }}
-            onPointerDown={(e) => {
-              startXRef.current = e.clientX;
-              if (!prefersReducedMotion) setIsDragging(true);
-            }}
-            onPointerMove={(e) => {
-              if (startXRef.current === null || prefersReducedMotion) return;
-              const dx = e.clientX - startXRef.current;
-              setDragRatio(Math.max(-0.85, Math.min(0.85, dx / 280)));
-            }}
-            onPointerUp={(e) => finishDrag(e.clientX)}
-            onPointerLeave={(e) => {
-              if (startXRef.current !== null) finishDrag(e.clientX);
-            }}
-            onPointerCancel={() => {
-              startXRef.current = null;
-              setIsDragging(false);
-              setDragRatio(0);
-            }}
-            className="relative h-[300px] sm:h-[390px] md:h-[440px] lg:h-[470px] overflow-hidden select-none cursor-grab active:cursor-grabbing"
-          >
-            {images.map((img, idx) => {
-              let off = idx - activeIndex;
-              if (off > total / 2) off -= total;
-              if (off < -total / 2) off += total;
-
-              const st = computeArcStyle(off + dragRatio);
-              const isFront = off === 0;
-
-              return (
+        {/* Bố cục 3 cột full-width: Chỉ số bên trái | Sân khấu Orbital Horizon | Thanh chọn & mô tả bên phải */}
+        <div className="w-screen relative left-1/2 -translate-x-1/2 px-4 sm:px-8 lg:px-12 xl:px-16">
+          <div className="flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-8">
+          {project.metricsList && (
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-1 gap-5 lg:gap-6 lg:w-44 xl:w-48 shrink-0 order-2 lg:order-1">
+              {project.metricsList.map((m, i) => (
                 <div
-                  key={img.src}
-                  onClick={() => {
-                    if (skipClickRef.current) return;
-                    if (isFront) onOpenLightbox?.(images, idx, project.title);
-                    else setActiveIndex(idx);
-                  }}
-                  style={{
-                    transform: st.transform,
-                    opacity: st.opacity,
-                    zIndex: st.zIndex,
-                    pointerEvents: st.interactive ? 'auto' : 'none',
-                    transition:
-                      isDragging || prefersReducedMotion
-                        ? 'border-color 180ms ease-out'
-                        : 'transform 460ms cubic-bezier(0.22, 1, 0.36, 1), opacity 340ms ease-out, border-color 220ms ease-out',
-                  }}
-                  className={`absolute inset-0 m-auto w-[76%] sm:w-[68%] md:w-[62%] max-w-[640px] h-[82%] rounded-[14px] overflow-hidden border bg-[var(--surface-1)] cursor-pointer shadow-[var(--surface-shadow)] ${
-                    isDragging ? 'will-change-transform' : ''
-                  } ${
-                    isFront ? 'border-[var(--accent)] ring-1 ring-[var(--accent)]/30' : 'border-[var(--hairline-strong)]'
-                  }`}
+                  key={i}
+                  className="border-t border-[var(--hairline)] pt-3 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-4"
                 >
-                  <Image
-                    src={getAssetPath(img.src)}
-                    alt={img.title}
-                    fill
-                    sizes="(max-width:1024px) 90vw, 1200px"
-                    unoptimized
-                    priority={idx === 0}
-                    className="object-cover object-top select-none pointer-events-none"
-                    style={{ imageRendering: '-webkit-optimize-contrast' }}
-                  />
+                  <div className="font-mono text-2xl sm:text-3xl font-bold text-[var(--text)] tabular-nums leading-tight">
+                    {m.value}
+                  </div>
+                  <div className="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5">{m.label}</div>
                 </div>
-              );
-            })}
-          </div>
+              ))}
+            </div>
+          )}
 
-          <div className="flex items-center justify-center gap-1.5 overflow-x-auto max-w-full scrollbar-none pt-2 py-1">
-            {images.map((img, i) => (
-              <button
-                key={img.src}
-                type="button"
-                onClick={() => setActiveIndex(i)}
-                className={`px-3 py-1.5 rounded-full font-mono text-xs whitespace-nowrap border cursor-pointer transition-all ${
-                  i === activeIndex
-                    ? 'border-[var(--accent)] bg-[var(--surface-1)] text-[var(--text)] shadow-sm font-semibold'
-                    : 'border-[var(--hairline)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--hairline-strong)]'
-                }`}
+          <div className="relative flex-1 min-w-0 order-1 lg:order-2">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 1200 150"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-x-0 bottom-4 w-full h-32 opacity-70 overflow-visible"
+            >
+              <path
+                d="M 15 132 Q 600 12 1185 132"
+                fill="none"
+                stroke="var(--hairline-strong)"
+                strokeWidth="1"
+                strokeDasharray="4 8"
+              />
+              <g
+                style={{
+                  transform: `translate(${dotX.toFixed(1)}px, ${dotY.toFixed(1)}px)`,
+                  transition:
+                    isDragging || prefersReducedMotion
+                      ? 'none'
+                      : 'transform 440ms cubic-bezier(0.22, 1, 0.36, 1)',
+                }}
               >
-                {String(i + 1).padStart(2, '0')}
-                {i === activeIndex ? ` · ${img.title}` : ''}
-              </button>
-            ))}
-          </div>
-        </div>
+                <circle r="7.5" fill="none" stroke="var(--accent)" strokeWidth="1" opacity="0.55" />
+                <circle r="3" fill="var(--accent)" />
+              </g>
+            </svg>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 pt-5 border-t border-[var(--hairline)] items-start">
-          <div className="lg:col-span-5">
+            <div
+              style={{ perspective: '1600px', touchAction: 'pan-y' }}
+              onPointerDown={(e) => {
+                startXRef.current = e.clientX;
+                if (!prefersReducedMotion) setIsDragging(true);
+              }}
+              onPointerMove={(e) => {
+                if (startXRef.current === null || prefersReducedMotion) return;
+                const dx = e.clientX - startXRef.current;
+                setDragRatio(Math.max(-0.85, Math.min(0.85, dx / 280)));
+              }}
+              onPointerUp={(e) => finishDrag(e.clientX)}
+              onPointerLeave={(e) => {
+                if (startXRef.current !== null) finishDrag(e.clientX);
+              }}
+              onPointerCancel={() => {
+                startXRef.current = null;
+                setIsDragging(false);
+                setDragRatio(0);
+              }}
+              className="relative h-[330px] sm:h-[430px] md:h-[490px] lg:h-[530px] overflow-hidden select-none cursor-grab active:cursor-grabbing"
+            >
+              {images.map((img, idx) => {
+                let off = idx - activeIndex;
+                if (off > total / 2) off -= total;
+                if (off < -total / 2) off += total;
+
+                const st = computeArcStyle(off + dragRatio);
+                const isFront = off === 0;
+
+                return (
+                  <div
+                    key={img.src}
+                    onClick={() => {
+                      if (skipClickRef.current) return;
+                      if (isFront) onOpenLightbox?.(images, idx, project.title);
+                      else setActiveIndex(idx);
+                    }}
+                    style={{
+                      transform: st.transform,
+                      opacity: st.opacity,
+                      zIndex: st.zIndex,
+                      pointerEvents: st.interactive ? 'auto' : 'none',
+                      transition:
+                        isDragging || prefersReducedMotion
+                          ? 'border-color 180ms ease-out'
+                          : 'transform 460ms cubic-bezier(0.22, 1, 0.36, 1), opacity 340ms ease-out, border-color 220ms ease-out',
+                    }}
+                    className={`absolute inset-0 m-auto w-[86%] sm:w-[80%] md:w-[74%] max-w-[880px] h-[86%] rounded-[14px] overflow-hidden border bg-[var(--surface-1)] cursor-pointer shadow-[var(--surface-shadow)] ${
+                      isDragging ? 'will-change-transform' : ''
+                    } ${
+                      isFront ? 'border-[var(--accent)] ring-1 ring-[var(--accent)]/30' : 'border-[var(--hairline-strong)]'
+                    }`}
+                  >
+                    <Image
+                      src={getAssetPath(img.src)}
+                      alt={img.title}
+                      fill
+                      sizes="(max-width:1024px) 90vw, 1200px"
+                      unoptimized
+                      priority={idx === 0}
+                      className="object-cover object-top select-none pointer-events-none"
+                      style={{ imageRendering: '-webkit-optimize-contrast' }}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="w-full lg:w-72 xl:w-80 shrink-0 order-3 lg:border-l lg:border-[var(--hairline)] lg:pl-6">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeIndex}
@@ -283,31 +282,21 @@ export function FlexiConnectShowcase({
                 animate={{ opacity: 1, y: 0 }}
                 exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
                 transition={{ duration: 0.22, ease: EASE_GLIDE }}
-                className="space-y-2"
+                className="space-y-2.5"
               >
-                <span className="font-mono text-xs text-[var(--accent)] tabular-nums">
+                <span className="font-mono text-xs sm:text-[13px] text-[var(--accent)] tabular-nums">
                   {String(activeIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
                 </span>
-                <h4 className="font-serif text-2xl font-bold text-[var(--text)]">{cur.title}</h4>
-                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                <h4 className="font-serif text-2xl sm:text-[26px] font-bold text-[var(--text)] leading-snug">
+                  {cur.title}
+                </h4>
+                <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
                   {lang === 'vi' ? cur.captionVi : cur.captionEn}
                 </p>
               </motion.div>
             </AnimatePresence>
           </div>
-
-          {project.metricsList && (
-            <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {project.metricsList.map((m, i) => (
-                <div key={i} className="border-t border-[var(--hairline)] pt-3">
-                  <div className="font-mono text-xl sm:text-2xl font-bold text-[var(--text)] tabular-nums">
-                    {m.value}
-                  </div>
-                  <div className="text-xs text-[var(--text-muted)] mt-0.5">{m.label}</div>
-                </div>
-              ))}
-            </div>
-          )}
+          </div>
         </div>
       </article>
     </ScrollDepthWrapper>
