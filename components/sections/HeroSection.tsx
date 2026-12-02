@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { ArrowRight, Check } from 'lucide-react';
-import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from 'motion/react';
+import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
 import { usePortfolio } from '@/components/providers/PortfolioProvider';
 import { useSmoothScroll } from '@/components/providers/SmoothScrollProvider';
 import { getAssetPath } from '@/lib/asset';
@@ -12,204 +12,44 @@ import { MagneticButton } from '@/components/motion/MagneticButton';
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-// Radial alpha mask oval mềm mại hòa biên mượt vào nền [var(--bg)], mở rộng không gian và triệt tiêu hoàn toàn góc vuông
-const SOFT_EDGE_MASK_STYLE: React.CSSProperties = {
+// Mask hòa tan mượt phần thân dưới của chân dung tách nền vào nền hố đen
+const CUTOUT_BOTTOM_MASK_STYLE: React.CSSProperties = {
   WebkitMaskImage:
-    'radial-gradient(ellipse 49% 49% at 50% 45%, #000 64%, rgba(0, 0, 0, 0.45) 86%, transparent 100%)',
+    'linear-gradient(to top, transparent 4%, rgba(0, 0, 0, 0.5) 18%, #000 38%)',
   maskImage:
-    'radial-gradient(ellipse 49% 49% at 50% 45%, #000 64%, rgba(0, 0, 0, 0.45) 86%, transparent 100%)',
+    'linear-gradient(to top, transparent 4%, rgba(0, 0, 0, 0.5) 18%, #000 38%)',
 };
-
-// Mask mép dưới hòa tan mượt mà vào nền sáng, giữ viền trên và 2 bên sắc nét, triệt tiêu hoàn toàn viền dưới
-const LIGHT_BOTTOM_MASK_STYLE: React.CSSProperties = {
-  WebkitMaskImage:
-    'linear-gradient(to top, transparent 0%, transparent 14%, rgba(0, 0, 0, 0.4) 30%, #000 52%)',
-  maskImage:
-    'linear-gradient(to top, transparent 0%, transparent 14%, rgba(0, 0, 0, 0.4) 30%, #000 52%)',
-};
-
-const LOUPE_RADIUS_PX = 66;
 
 function FramelessOrbitEclipseAvatar({
-  avatarSrc,
   name,
-  reducedMotion,
-  isDark,
 }: {
-  avatarSrc: string;
+  avatarSrc?: string;
   name: string;
-  reducedMotion: boolean;
-  isDark: boolean;
 }) {
-  const stageRef = useRef<HTMLDivElement>(null);
-  const focusLayerRef = useRef<HTMLDivElement>(null);
-  const radiusTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (radiusTimerRef.current !== null) window.clearTimeout(radiusTimerRef.current);
-    };
-  }, []);
-
-  const updateAperture = (clientX: number, clientY: number, animateRadius: boolean) => {
-    if (reducedMotion) return;
-    const stage = stageRef.current;
-    const focusLayer = focusLayerRef.current;
-    if (!stage || !focusLayer) return;
-
-    const rect = stage.getBoundingClientRect();
-    const x = Math.max(0, Math.min(rect.width, clientX - rect.left));
-    const y = Math.max(0, Math.min(rect.height, clientY - rect.top));
-
-    if (animateRadius) {
-      focusLayer.style.transition = 'clip-path 180ms ease-out';
-      if (radiusTimerRef.current !== null) window.clearTimeout(radiusTimerRef.current);
-      radiusTimerRef.current = window.setTimeout(() => {
-        if (focusLayerRef.current) focusLayerRef.current.style.transition = 'none';
-      }, 200);
-    }
-
-    stage.style.setProperty('--lx', `${x.toFixed(1)}px`);
-    stage.style.setProperty('--ly', `${y.toFixed(1)}px`);
-    stage.style.setProperty('--lr', `${LOUPE_RADIUS_PX}px`);
-    stage.style.setProperty('--lo', '1');
-  };
-
-  const closeAperture = () => {
-    const stage = stageRef.current;
-    const focusLayer = focusLayerRef.current;
-    if (!stage || !focusLayer) return;
-
-    if (radiusTimerRef.current !== null) window.clearTimeout(radiusTimerRef.current);
-    focusLayer.style.transition = 'clip-path 180ms ease-out';
-    stage.style.setProperty('--lr', '0px');
-    stage.style.setProperty('--lo', '0');
-  };
-
-  const initialVars = {
-    '--lx': '50%',
-    '--ly': '45%',
-    '--lr': '0px',
-    '--lo': '0',
-  } as React.CSSProperties;
-
   return (
-    <div
-      ref={stageRef}
-      style={initialVars}
-      onMouseEnter={(e) => updateAperture(e.clientX, e.clientY, true)}
-      onMouseMove={(e) => updateAperture(e.clientX, e.clientY, false)}
-      onMouseLeave={closeAperture}
-      onTouchStart={(e) => {
-        if (e.touches[0]) updateAperture(e.touches[0].clientX, e.touches[0].clientY, true);
-      }}
-      onTouchMove={(e) => {
-        if (e.touches[0]) updateAperture(e.touches[0].clientX, e.touches[0].clientY, false);
-      }}
-      onTouchEnd={closeAperture}
-      className={`relative z-10 w-[280px] h-[300px] sm:w-[330px] sm:h-[345px] md:w-[370px] md:h-[370px] lg:w-[390px] lg:h-[380px] rounded-full cursor-default select-none transition-shadow duration-200 overflow-hidden bg-transparent border-0`}
-    >
-      {/* 1. Lớp chân dung gốc: Dark Mode hòa biên mềm obsidian, Light Mode hòa tan mép dưới mượt mà triệt tiêu viền */}
-      <div
-        style={isDark ? SOFT_EDGE_MASK_STYLE : LIGHT_BOTTOM_MASK_STYLE}
-        className={`relative w-full h-full rounded-full overflow-hidden pointer-events-none ${
-          reducedMotion
-            ? ''
-            : isDark
-            ? 'brightness-[0.86] saturate-[0.92] transition-[filter] duration-150 ease-out'
-            : 'brightness-[0.98] saturate-[1.0] transition-[filter] duration-150 ease-out'
-        }`}
-      >
-        <Image
-          src={avatarSrc}
-          alt={name}
-          fill
-          sizes="(max-width: 640px) 300px, (max-width: 1024px) 360px, 390px"
-          priority
-          unoptimized
-          className="w-full h-full object-cover object-[50%_78%] scale-[1.14] origin-[50%_72%]"
-        />
-      </div>
-
-      {/* 2. Lớp trong khẩu độ: Lấy nét sáng & phóng nhẹ 1.025x đúng tâm con trỏ */}
-      {!reducedMotion && (
+    <div className="relative z-10 w-[250px] h-[250px] sm:w-[285px] sm:h-[285px] md:w-[315px] md:h-[315px] lg:w-[335px] lg:h-[335px] rounded-full cursor-default select-none p-1.5 border border-white/20 bg-white/[0.025] shadow-[0_0_55px_-12px_rgba(45,212,191,0.32),0_16px_40px_-14px_rgba(0,0,0,0.65)]">
+      <div className="relative w-full h-full rounded-full overflow-hidden ring-1 ring-inset ring-white/10 bg-transparent">
         <div
-          ref={focusLayerRef}
-          aria-hidden="true"
-          style={{
-            clipPath: 'circle(var(--lr) at var(--lx) var(--ly))',
-            willChange: 'clip-path',
-          }}
-          className="pointer-events-none absolute inset-0 rounded-full overflow-hidden"
+          style={CUTOUT_BOTTOM_MASK_STYLE}
+          className="relative w-full h-full pointer-events-none brightness-[0.95] contrast-[1.06] saturate-[0.94] drop-shadow-[0_0_24px_rgba(56,189,248,0.22)]"
         >
-          <div
-            style={{
-              ...(isDark ? SOFT_EDGE_MASK_STYLE : LIGHT_BOTTOM_MASK_STYLE),
-              transformOrigin: 'var(--lx) var(--ly)',
-              transform: 'scale(1.025)',
-            }}
-            className="relative w-full h-full rounded-full brightness-[1.03] saturate-[1.02] contrast-[1.02]"
-          >
-            <Image
-              src={avatarSrc}
-              alt=""
-              fill
-              sizes="(max-width: 640px) 300px, (max-width: 1024px) 360px, 390px"
-              unoptimized
-              className="w-full h-full object-cover object-[50%_78%] scale-[1.14] origin-[50%_72%]"
-            />
-          </div>
-        </div>
-      )}
-
-      {/* 3. Vành kính lúp trong suốt mờ mờ quang học */}
-      {!reducedMotion && (
-        <div
-          aria-hidden="true"
-          style={{
-            left: 'var(--lx)',
-            top: 'var(--ly)',
-            width: 'calc(var(--lr) * 2)',
-            height: 'calc(var(--lr) * 2)',
-            opacity: 'var(--lo)',
-            transform: 'translate(-50%, -50%)',
-            willChange: 'left, top, width, height, opacity',
-            boxShadow: isDark
-              ? '0 6px 20px -4px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.1)'
-              : '0 6px 20px -4px rgba(13, 21, 29, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.4)',
-            background: isDark ? 'rgba(255, 255, 255, 0.015)' : 'rgba(255, 255, 255, 0.08)',
-            border: isDark ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(13, 21, 29, 0.1)',
-          }}
-          className="pointer-events-none absolute z-20 rounded-full transition-[width,height,opacity] duration-150 ease-out overflow-hidden"
-        >
-          {/* Vệt phản quang ánh sáng tự nhiên mờ nhẹ trên mặt kính cong */}
-          <div
-            className="absolute inset-0 rounded-full pointer-events-none"
-            style={{
-              background: isDark
-                ? 'linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 45%)'
-                : 'linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 50%)',
-            }}
+          <Image
+            src={getAssetPath('/images/avatar-cutout.webp')}
+            alt={name}
+            fill
+            sizes="(max-width: 640px) 260px, (max-width: 1024px) 320px, 340px"
+            priority
+            unoptimized
+            className="w-full h-full object-cover object-[50%_78%] scale-[1.28] origin-[50%_62%]"
           />
         </div>
-      )}
-
-      {/* 4. Hòa tan mép dưới vào nền obsidian trong Dark Mode */}
-      {isDark && (
-        <div
-          aria-hidden="true"
-          style={{
-            background: 'linear-gradient(to top, var(--bg) 14%, transparent 56%)',
-          }}
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 rounded-b-full z-10"
-        />
-      )}
+      </div>
     </div>
   );
 }
 
 export function HeroSection() {
-  const { data, t, lang, theme, showToast } = usePortfolio();
+  const { data, t, lang, showToast } = usePortfolio();
   const { scrollTo } = useSmoothScroll();
   const prefersReducedMotion = useReducedMotion();
 
@@ -217,8 +57,15 @@ export function HeroSection() {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const sectionRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const copyTimerRef = useRef<number | null>(null);
-  const isDark = theme === 'dark';
+
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (vid && !prefersReducedMotion) {
+      vid.play().catch(() => {});
+    }
+  }, [prefersReducedMotion]);
 
   useEffect(() => {
     return () => {
@@ -275,18 +122,65 @@ export function HeroSection() {
     <section
       id="summary"
       ref={sectionRef}
-      className="relative bg-[var(--bg)] min-h-[92vh] lg:min-h-[calc(100svh-4rem)] flex flex-col justify-start pt-16 sm:pt-20 pb-16 md:pb-20 border-b border-[var(--hairline)] overflow-x-clip"
+      className="relative bg-[var(--bg)] min-h-[calc(100svh-4rem)] flex flex-col justify-between pt-16 sm:pt-20 pb-8 md:pb-10 border-b border-[var(--hairline)] overflow-hidden"
     >
+      {/* Atmospheric Deep Looping Video Banner */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-6 sm:top-8 lg:top-10 h-[520px] sm:h-[580px] md:h-[640px] lg:h-[700px] z-0 overflow-hidden select-none"
+      >
+        {prefersReducedMotion ? (
+          <Image
+            src={getAssetPath('/images/hero-banner-poster.webp')}
+            alt=""
+            fill
+            sizes="100vw"
+            unoptimized
+            className="w-full h-full object-cover object-center blur-[1px] opacity-75 contrast-[1.06] saturate-[1.12]"
+          />
+        ) : (
+          <video
+            ref={videoRef}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            poster={getAssetPath('/images/hero-banner-poster.webp')}
+            onEnded={(e) => {
+              e.currentTarget.currentTime = 0;
+              e.currentTarget.play().catch(() => {});
+            }}
+            className="w-full h-full object-cover object-center opacity-72 contrast-[1.06] saturate-[1.12]"
+          >
+            <source src={getAssetPath('/videos/hero-banner.mp4')} type="video/mp4" />
+          </video>
+        )}
+        {/* Subtle edge & bottom dissolve into abyssal void [--bg] keeping the cosmic arc crisp */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 88% 72% at 50% 34%, transparent 38%, rgba(3, 6, 12, 0.56) 78%, var(--bg) 100%)',
+          }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(to bottom, var(--bg) 0%, rgba(3, 6, 12, 0.35) 6%, transparent 20%, transparent 56%, rgba(3, 6, 12, 0.80) 82%, var(--bg) 99%)',
+          }}
+        />
+      </div>
+
       <motion.div
         style={prefersReducedMotion ? undefined : { scale: contentScale, opacity: contentOpacity, y: contentY }}
         className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 will-change-transform w-full"
       >
-        <div className="flex flex-col items-center pt-2 pb-6">
+        <div className="flex flex-col items-center pt-1 pb-4">
           <FramelessOrbitEclipseAvatar
             avatarSrc={getAssetPath(data.profile.avatarUrl)}
             name={data.profile.name}
-            reducedMotion={Boolean(prefersReducedMotion)}
-            isDark={isDark}
           />
 
           <motion.h1
@@ -294,140 +188,154 @@ export function HeroSection() {
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, ease: EASE_OUT }}
             style={{
-              textShadow: isDark
-                ? '0 4px 24px rgba(0, 0, 0, 0.72), 0 1px 3px rgba(0, 0, 0, 0.85)'
-                : undefined,
+              textShadow: '0 4px 24px rgba(0, 0, 0, 0.72), 0 1px 3px rgba(0, 0, 0, 0.85)',
             }}
-            className="relative z-30 -mt-[52px] sm:-mt-[70px] md:-mt-[82px] lg:-mt-[92px] text-center font-serif font-bold text-[40px] sm:text-[64px] md:text-[80px] lg:text-[86px] leading-[0.98] tracking-[-0.03em] px-2 text-[var(--text)] select-none"
+            className="relative z-30 -mt-[50px] sm:-mt-[64px] md:-mt-[76px] lg:-mt-[84px] text-center font-serif font-bold text-[40px] sm:text-[60px] md:text-[76px] lg:text-[82px] leading-[0.98] tracking-[-0.03em] px-2 text-[var(--text)] select-none"
           >
             {data.profile.name}
           </motion.h1>
 
-          <div className="w-full h-px mt-6 bg-[var(--hairline)]" role="separator" />
+          <div className="w-full h-px mt-3 bg-white/20" role="separator" />
 
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08, ease: EASE_OUT }}
-            className="mt-4 sm:mt-5 text-center text-base sm:text-xl font-medium tracking-[-0.01em] text-[var(--text-muted)]"
+            style={{
+              textShadow: '0 2px 14px rgba(0, 0, 0, 0.92), 0 1px 3px rgba(0, 0, 0, 0.95)',
+            }}
+            className="mt-2.5 text-center text-base sm:text-xl font-medium tracking-[-0.01em] text-[var(--text)]/90"
           >
             {roleHeadline}
           </motion.p>
         </div>
 
         {/* ================================================================= */}
-        {/* 2. EDITORIAL STATEMENT & ACTIONS (FULL WIDTH)                     */}
+        {/* 2. EDITORIAL STATEMENT & ACTIONS / 3D FLIP BACKGROUND             */}
         {/* ================================================================= */}
-        <div className="py-10 sm:py-12 border-t border-[var(--hairline)] w-full">
-          <p className="text-base sm:text-lg lg:text-[19px] text-[var(--text-muted)] leading-[1.75] w-full">
-            {lang === 'vi' ? (
-              <>
-                Kỹ sư Khoa học Máy tính năm cuối chuyên sâu về{' '}
-                <strong className="font-semibold text-[var(--text)]">hệ thống full-stack</strong>,{' '}
-                <strong className="font-semibold text-[var(--text)]">đường ống tự động hóa tài chính</strong> và{' '}
-                <strong className="font-semibold text-[var(--text)]">backend RESTful chịu tải cao</strong>.
-                Thành thạo Java, Python, TypeScript, Spring Boot, FastAPI và React.
-              </>
-            ) : (
-              <>
-                Final-year Computer Science engineer specializing in{' '}
-                <strong className="font-semibold text-[var(--text)]">full-stack systems</strong>,{' '}
-                <strong className="font-semibold text-[var(--text)]">automated financial pipelines</strong>, and{' '}
-                <strong className="font-semibold text-[var(--text)]">high-concurrency RESTful backends</strong>.
-                Experienced with Java, Python, TypeScript, Spring Boot, FastAPI, and React.
-              </>
-            )}
-          </p>
-
-          <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4 pt-1 no-print">
-            <MagneticButton strength={0.18}>
-              <button
-                type="button"
-                onClick={() => scrollTo('#experience', { offset: -64 })}
-                className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-md bg-[var(--text)] text-[var(--bg)] hover:opacity-90 text-sm font-semibold transition-opacity duration-150 cursor-pointer"
-              >
-                <span>{lang === 'vi' ? 'Kinh nghiệm làm việc' : 'Work Experience'}</span>
-                <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
-              </button>
-            </MagneticButton>
-
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              className="inline-flex items-center gap-2 text-sm font-medium text-[var(--text)] underline decoration-transparent hover:decoration-current underline-offset-4 transition-colors duration-150 cursor-pointer"
-              title={lang === 'vi' ? 'Sao chép email' : 'Copy email address'}
+        <div
+          className="py-7 sm:py-8 border-t border-white/23 w-full"
+          style={{ perspective: 1400 }}
+        >
+          <motion.div
+            animate={{ rotateX: bioOpen ? 180 : 0 }}
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.65,
+              ease: EASE_OUT,
+            }}
+            style={{ transformStyle: 'preserve-3d' }}
+            className="grid w-full"
+          >
+            {/* Front Face: Editorial Statement & Actions */}
+            <div
+              aria-hidden={bioOpen}
+              style={{
+                backfaceVisibility: 'hidden',
+                WebkitBackfaceVisibility: 'hidden',
+              }}
+              className={`col-start-1 row-start-1 flex flex-col justify-between ${
+                bioOpen ? 'pointer-events-none select-none' : ''
+              }`}
             >
-              <span>{data.profile.email}</span>
-              {copiedEmail && (
-                <span className="inline-flex items-center gap-1 text-[var(--accent)] font-mono text-xs">
-                  <Check size={13} strokeWidth={2} />
-                  <span>({t.contact.emailCopied})</span>
-                </span>
-              )}
-            </button>
+              <p className="text-base sm:text-lg lg:text-[19px] text-[var(--text-muted)] leading-[1.75] w-full">
+                {lang === 'vi' ? (
+                  <>
+                    Kỹ sư Khoa học Máy tính năm cuối chuyên sâu về{' '}
+                    <strong className="font-semibold text-[var(--text)]">hệ thống full-stack</strong>,{' '}
+                    <strong className="font-semibold text-[var(--text)]">đường ống tự động hóa tài chính</strong> và{' '}
+                    <strong className="font-semibold text-[var(--text)]">backend RESTful chịu tải cao</strong>.
+                    Thành thạo Java, Python, TypeScript, Spring Boot, FastAPI và React.
+                  </>
+                ) : (
+                  <>
+                    Final-year Computer Science engineer specializing in{' '}
+                    <strong className="font-semibold text-[var(--text)]">full-stack systems</strong>,{' '}
+                    <strong className="font-semibold text-[var(--text)]">automated financial pipelines</strong>, and{' '}
+                    <strong className="font-semibold text-[var(--text)]">high-concurrency RESTful backends</strong>.
+                    Experienced with Java, Python, TypeScript, Spring Boot, FastAPI, and React.
+                  </>
+                )}
+              </p>
 
+              <div className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-3 pt-0.5 no-print">
+                {data.profile.aboutParagraphs.length > 0 && (
+                  <button
+                    type="button"
+                    tabIndex={bioOpen ? -1 : 0}
+                    onClick={() => setBioOpen(true)}
+                    aria-expanded={bioOpen}
+                    className="inline-flex items-center gap-1.5 min-h-[40px] text-sm font-medium text-[var(--accent)] hover:text-[var(--text)] transition-colors duration-150 cursor-pointer"
+                  >
+                    <span>{readStoryLabel}</span>
+                    <span aria-hidden="true" className="font-mono">+</span>
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  tabIndex={bioOpen ? -1 : 0}
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[var(--text)] underline decoration-transparent hover:decoration-current underline-offset-4 transition-colors duration-150 cursor-pointer"
+                  title={lang === 'vi' ? 'Sao chép email' : 'Copy email address'}
+                >
+                  <span>{data.profile.email}</span>
+                  {copiedEmail && (
+                    <span className="inline-flex items-center gap-1 text-[var(--accent)] font-mono text-xs">
+                      <Check size={13} strokeWidth={2} />
+                      <span>({t.contact.emailCopied})</span>
+                    </span>
+                  )}
+                </button>
+
+                <MagneticButton strength={0.18}>
+                  <button
+                    type="button"
+                    tabIndex={bioOpen ? -1 : 0}
+                    onClick={() => scrollTo('#experience', { offset: -64 })}
+                    className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-md bg-[var(--text)] text-[var(--bg)] hover:opacity-90 text-sm font-semibold transition-opacity duration-150 cursor-pointer"
+                  >
+                    <span>{lang === 'vi' ? 'Kinh nghiệm làm việc' : 'Work Experience'}</span>
+                    <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
+                  </button>
+                </MagneticButton>
+              </div>
+            </div>
+
+            {/* Back Face: Background Story */}
             {data.profile.aboutParagraphs.length > 0 && (
-              <button
-                type="button"
-                onClick={() => setBioOpen((prev) => !prev)}
-                aria-expanded={bioOpen}
-                className="inline-flex items-center gap-1 text-sm text-[var(--text-muted)] hover:text-[var(--text)] transition-colors duration-150 cursor-pointer"
-              >
-                <span>{readStoryLabel}</span>
-                <span aria-hidden="true" className="font-mono">{bioOpen ? '−' : '+'}</span>
-              </button>
-            )}
-          </div>
-
-          {/* Expandable Background Story */}
-          <AnimatePresence initial={false}>
-            {bioOpen && data.profile.aboutParagraphs.length > 0 && (
-              <motion.div
-                key="bio-expandable-wrapper"
-                initial={{ height: 0, opacity: 0 }}
-                animate={{
-                  height: 'auto',
-                  opacity: 1,
-                  transition: {
-                    height: {
-                      duration: prefersReducedMotion ? 0 : 0.4,
-                      ease: [0.16, 1, 0.3, 1],
-                    },
-                    opacity: {
-                      duration: prefersReducedMotion ? 0 : 0.28,
-                      delay: prefersReducedMotion ? 0 : 0.04,
-                      ease: 'easeOut',
-                    },
-                  },
+              <div
+                aria-hidden={!bioOpen}
+                style={{
+                  transform: 'rotateX(180deg)',
+                  backfaceVisibility: 'hidden',
+                  WebkitBackfaceVisibility: 'hidden',
                 }}
-                exit={{
-                  height: 0,
-                  opacity: 0,
-                  transition: {
-                    height: {
-                      duration: prefersReducedMotion ? 0 : 0.32,
-                      ease: [0.4, 0, 0.2, 1],
-                    },
-                    opacity: {
-                      duration: prefersReducedMotion ? 0 : 0.2,
-                      ease: 'easeOut',
-                    },
-                  },
-                }}
-                className="overflow-hidden"
+                className={`col-start-1 row-start-1 flex flex-col justify-between ${
+                  !bioOpen ? 'pointer-events-none select-none' : ''
+                }`}
               >
-                <div className="pt-8">
-                  <div className="pt-6 border-t border-[var(--hairline)] grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 w-full">
-                    {data.profile.aboutParagraphs.map((para, idx) => (
-                      <p key={idx} className="text-sm text-[var(--text-muted)] leading-[1.75]">
-                        {para}
-                      </p>
-                    ))}
-                  </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-8 w-full">
+                  {data.profile.aboutParagraphs.map((para, idx) => (
+                    <p key={idx} className="text-sm text-[var(--text-muted)] leading-[1.7]">
+                      {para}
+                    </p>
+                  ))}
                 </div>
-              </motion.div>
+                <div className="mt-4 flex items-center justify-between pt-0.5 no-print">
+                  <button
+                    type="button"
+                    tabIndex={bioOpen ? 0 : -1}
+                    onClick={() => setBioOpen(false)}
+                    aria-expanded={bioOpen}
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] hover:text-[var(--text)] transition-colors duration-150 cursor-pointer"
+                  >
+                    <span>{readStoryLabel}</span>
+                    <span aria-hidden="true" className="font-mono">−</span>
+                  </button>
+                </div>
+              </div>
             )}
-          </AnimatePresence>
+          </motion.div>
         </div>
 
         {/* ================================================================= */}
@@ -435,7 +343,7 @@ export function HeroSection() {
         {/* ================================================================= */}
         <div
           aria-label="Key metrics"
-          className="border-t border-[var(--hairline)] py-10 sm:py-12"
+          className="border-t border-[var(--hairline)] py-5 sm:py-6.5"
         >
           <div className="grid grid-cols-2 md:grid-cols-4 gap-y-8">
             {data.metrics.map((item, index) => {
