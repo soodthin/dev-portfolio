@@ -14,10 +14,7 @@ export interface Translations {
     contactBtn: string;
     shareTooltip: string;
     shareCopied: string;
-    lightTooltip: string;
-    darkTooltip: string;
     langTooltip: string;
-    cmdKPrompt: string;
   };
   hero: {
     eyebrow: string;
@@ -84,19 +81,6 @@ export interface Translations {
     backToTop: string;
     colophon: string;
   };
-  commandPalette: {
-    searchPlaceholder: string;
-    noResults: string;
-    navigationGroup: string;
-    projectsGroup: string;
-    contactGroup: string;
-    systemGroup: string;
-    toggleTheme: string;
-    switchLang: string;
-    escHint: string;
-    navigateHint: string;
-    selectHint: string;
-  };
 }
 
 export const translations: Record<Locale, Translations> = {
@@ -114,10 +98,7 @@ export const translations: Record<Locale, Translations> = {
       contactBtn: 'Contact',
       shareTooltip: 'Copy portfolio link',
       shareCopied: 'Link copied',
-      lightTooltip: 'Switch to Light Mode',
-      darkTooltip: 'Switch to Dark Mode',
       langTooltip: 'Chuyển sang Tiếng Việt',
-      cmdKPrompt: 'Quick jump',
     },
     hero: {
       eyebrow: 'Summary',
@@ -186,19 +167,6 @@ export const translations: Record<Locale, Translations> = {
       colophon:
         'Built with Next.js 16, React 19, Motion, and Lenis · Deployed via GitHub Pages.',
     },
-    commandPalette: {
-      searchPlaceholder: 'Search sections, projects, channels...',
-      noResults: 'No matching entries.',
-      navigationGroup: 'Sections',
-      projectsGroup: 'Projects',
-      contactGroup: 'Channels',
-      systemGroup: 'Preferences',
-      toggleTheme: 'Toggle Light / Dark Mode',
-      switchLang: 'Chuyển sang Tiếng Việt',
-      escHint: 'ESC close',
-      navigateHint: '↑↓ move',
-      selectHint: '↵ open',
-    },
   },
   vi: {
     nav: {
@@ -214,10 +182,7 @@ export const translations: Record<Locale, Translations> = {
       contactBtn: 'Liên hệ',
       shareTooltip: 'Sao chép liên kết',
       shareCopied: 'Đã sao chép',
-      lightTooltip: 'Chuyển sang Giao diện Sáng',
-      darkTooltip: 'Chuyển sang Giao diện Tối',
       langTooltip: 'Switch to English',
-      cmdKPrompt: 'Tìm nhanh',
     },
     hero: {
       eyebrow: 'Tổng quan',
@@ -285,19 +250,6 @@ export const translations: Record<Locale, Translations> = {
       backToTop: 'Lên đầu trang',
       colophon:
         'Xây dựng với Next.js 16, React 19, Motion và Lenis · Triển khai trên GitHub Pages.',
-    },
-    commandPalette: {
-      searchPlaceholder: 'Tìm mục trang, dự án, kênh liên hệ...',
-      noResults: 'Không có kết quả phù hợp.',
-      navigationGroup: 'Mục trang',
-      projectsGroup: 'Dự án',
-      contactGroup: 'Liên hệ',
-      systemGroup: 'Tùy chọn',
-      toggleTheme: 'Chuyển chế độ Sáng / Tối',
-      switchLang: 'Switch to English',
-      escHint: 'ESC đóng',
-      navigateHint: '↑↓ di chuyển',
-      selectHint: '↵ mở',
     },
   },
 };

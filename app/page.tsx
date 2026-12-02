@@ -10,7 +10,6 @@ import { Header } from '@/components/layout/Header';
 import { SectionTracker } from '@/components/layout/SectionTracker';
 import { BackToTop } from '@/components/layout/BackToTop';
 import { Footer } from '@/components/layout/Footer';
-import { CommandPalette } from '@/components/ui/CommandPalette';
 import { ProjectLightbox } from '@/components/ui/ProjectLightbox';
 import { GlobalToast } from '@/components/ui/GlobalToast';
 import { ProjectImage } from '@/types/portfolio';
@@ -80,7 +79,6 @@ function PortfolioApp() {
         projectTitle={lightboxState.projectTitle}
       />
 
-      <CommandPalette />
       <GlobalToast />
     </div>
   );

@@ -86,7 +86,7 @@ function getSocialIcon(label: string) {
  * - Live Ho Chi Minh City / GMT+7 clock in the top bar.
  */
 export function ContactSection() {
-  const { data, t, lang, theme, showToast } = usePortfolio();
+  const { data, t, lang, showToast } = usePortfolio();
   const prefersReducedMotion = useReducedMotion();
   const [copiedEmail, setCopiedEmail] = useState(false);
 
@@ -94,18 +94,16 @@ export function ContactSection() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   // Shared refs for the Canvas 2D animation loop (zero React re-renders on mousemove)
-  const themeRef = useRef<'dark' | 'light'>(theme);
   const spawnMeteorRef = useRef<((fromX?: number, fromY?: number) => void) | null>(null);
   const redrawStaticRef = useRef<(() => void) | null>(null);
   const meteorTimersRef = useRef<number[]>([]);
   const copyTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    themeRef.current = theme;
     if (prefersReducedMotion) {
       redrawStaticRef.current?.();
     }
-  }, [theme, prefersReducedMotion]);
+  }, [prefersReducedMotion]);
 
   useEffect(() => {
     return () => {
@@ -189,9 +187,8 @@ export function ContactSection() {
     const drawFrame = () => {
       ctx.clearRect(0, 0, width, height);
 
-      const isDark = themeRef.current === 'dark';
-      const baseRgb = isDark ? '226, 232, 240' : '13, 21, 29';
-      const accentRgb = isDark ? '45, 212, 191' : '10, 108, 101';
+      const baseRgb = '240, 247, 255';
+      const accentRgb = '14, 165, 233';
 
       const hasTarget = mouse.active;
       const targetX = mouse.tx;

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Sun, Moon, Search, Share2, Check } from 'lucide-react';
+import { Share2, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { usePortfolio } from '@/components/providers/PortfolioProvider';
 import { useSmoothScroll } from '@/components/providers/SmoothScrollProvider';
@@ -17,7 +17,7 @@ const CHAPTER_MAP: Record<string, { number: string; labelEn: string; labelVi: st
 };
 
 export function Header() {
-  const { data, lang, toggleLang, theme, toggleTheme, activeSection, setIsCommandOpen, t, showToast } =
+  const { data, lang, toggleLang, activeSection, t, showToast } =
     usePortfolio();
   const { scrollTo } = useSmoothScroll();
   const [copiedShare, setCopiedShare] = useState(false);
@@ -40,7 +40,7 @@ export function Header() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 h-16 bg-[var(--bg)]/95 border-b border-[var(--hairline)] transition-colors">
+    <header className="fixed top-0 left-0 right-0 z-40 h-16 bg-[var(--bg)]/75 backdrop-blur-md border-b border-[var(--hairline)] transition-colors">
       <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
         {/* Left: Clean Brand Identity + Interactive Rolling Chapter Pill */}
         <div className="flex items-center gap-2">
@@ -76,53 +76,30 @@ export function Header() {
                   </span>
                 </motion.div>
               ) : (
-                <motion.button
+                <motion.div
                   key={activeSection}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  type="button"
-                  onClick={() => setIsCommandOpen(true)}
-                  className="inline-flex items-center gap-2 pl-2.5 border-l border-[var(--hairline)] text-xs text-left cursor-pointer group/pill"
-                  title={lang === 'vi' ? 'Chuyển chương nhanh (⌘K)' : 'Quick chapter jump (⌘K)'}
+                  className="inline-flex items-center gap-2 pl-2.5 border-l border-[var(--hairline)] text-xs text-left"
                 >
                   <span className="font-mono text-[11px] font-semibold text-[var(--accent)] tabular-nums">
                     {CHAPTER_MAP[activeSection]?.number || '01'}
                   </span>
-                  <span className="text-[var(--text-muted)] group-hover/pill:text-[var(--text)] transition-colors">
+                  <span className="text-[var(--text-muted)]">
                     {lang === 'vi'
                       ? CHAPTER_MAP[activeSection]?.labelVi
                       : CHAPTER_MAP[activeSection]?.labelEn}
                   </span>
-                </motion.button>
+                </motion.div>
               )}
             </AnimatePresence>
           </div>
         </div>
 
-        {/* Center: Command Palette Trigger */}
-        <button
-          onClick={() => setIsCommandOpen(true)}
-          className="hidden md:flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[var(--hairline)] bg-[var(--surface-1)] hover:border-[var(--hairline-strong)] text-[var(--text-muted)] hover:text-[var(--text)] text-xs transition-colors cursor-pointer"
-          aria-label="Open Command Palette"
-        >
-          <Search size={13} strokeWidth={1.75} />
-          <span>{t.header.cmdKPrompt}</span>
-          <kbd className="font-mono px-1.5 py-0.5 text-[10px] rounded bg-[var(--surface-2)] border border-[var(--hairline)] text-[var(--text)] font-medium">
-            ⌘K
-          </kbd>
-        </button>
-
         {/* Right: Actions */}
         <div className="flex items-center gap-2">
-          <button
-            onClick={() => setIsCommandOpen(true)}
-            className="md:hidden p-2 rounded-full text-[var(--text-muted)] hover:text-[var(--text)] border border-[var(--hairline)] bg-[var(--surface-1)] cursor-pointer"
-            aria-label="Open Search"
-          >
-            <Search size={15} strokeWidth={1.75} />
-          </button>
 
           {/* Language Switcher */}
           <button
@@ -138,20 +115,6 @@ export function Header() {
             <span className={lang === 'vi' ? 'text-[var(--accent)] font-semibold' : 'opacity-55'}>
               VI
             </span>
-          </button>
-
-          {/* Theme Toggle */}
-          <button
-            onClick={toggleTheme}
-            title={theme === 'dark' ? t.header.lightTooltip : t.header.darkTooltip}
-            className="p-2 rounded-full border border-[var(--hairline)] bg-[var(--surface-1)] hover:border-[var(--hairline-strong)] text-[var(--text)] transition-colors cursor-pointer"
-            aria-label="Toggle theme"
-          >
-            {theme === 'dark' ? (
-              <Sun size={15} strokeWidth={1.75} />
-            ) : (
-              <Moon size={15} strokeWidth={1.75} />
-            )}
           </button>
 
           {/* Share Link */}

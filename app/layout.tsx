@@ -44,21 +44,6 @@ export const metadata: Metadata = {
   authors: [{ name: 'Thai Do Thinh' }],
 };
 
-const themeScript = `
-  (function() {
-    try {
-      var saved = localStorage.getItem('soodfolio-theme');
-      if (saved === 'light') {
-        document.documentElement.classList.remove('dark');
-      } else {
-        document.documentElement.classList.add('dark');
-      }
-    } catch (e) {
-      document.documentElement.classList.add('dark');
-    }
-  })();
-`;
-
 export default function RootLayout({
   children,
 }: {
@@ -70,9 +55,6 @@ export default function RootLayout({
       className={`dark min-h-full ${newsreader.variable} ${beVietnamPro.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
       <body className="min-h-screen antialiased bg-[var(--bg)] text-[var(--text)] selection:bg-[var(--accent-deep)] selection:text-[var(--accent-cta-text)] font-sans">
         {children}
       </body>

@@ -14,12 +14,8 @@ interface PortfolioContextValue {
   lang: Locale;
   setLang: (lang: Locale) => void;
   toggleLang: () => void;
-  theme: 'dark' | 'light';
-  toggleTheme: () => void;
   activeSection: string;
   setActiveSection: (id: string) => void;
-  isCommandOpen: boolean;
-  setIsCommandOpen: (open: boolean) => void;
   toast: ToastState | null;
   showToast: (message: string) => void;
   hideToast: () => void;
@@ -33,9 +29,7 @@ const TRACKED_SECTIONS = ['summary', 'experience', 'works', 'skills', 'education
 
 export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Locale>('en');
-  const [theme, setThemeState] = useState<'dark' | 'light'>('dark');
   const [activeSection, setActiveSection] = useState<string>('summary');
-  const [isCommandOpen, setIsCommandOpen] = useState<boolean>(false);
   const [toast, setToast] = useState<ToastState | null>(null);
   const toastTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -58,18 +52,10 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Initialize theme and lang from document / localStorage after mount
+  // Initialize lang from localStorage and enforce dark mode
   useEffect(() => {
     try {
-      const savedTheme = localStorage.getItem('soodfolio-theme');
-      if (savedTheme === 'light' || savedTheme === 'dark') {
-        setThemeState(savedTheme);
-        document.documentElement.classList.toggle('dark', savedTheme === 'dark');
-      } else {
-        const isDark = document.documentElement.classList.contains('dark');
-        setThemeState(isDark ? 'dark' : 'light');
-      }
-
+      document.documentElement.classList.add('dark');
       const savedLang = localStorage.getItem('soodfolio-lang');
       if (savedLang === 'en' || savedLang === 'vi') {
         setLangState(savedLang);
@@ -118,17 +104,6 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  const toggleTheme = useCallback(() => {
-    setThemeState((prev) => {
-      const next = prev === 'dark' ? 'light' : 'dark';
-      try {
-        localStorage.setItem('soodfolio-theme', next);
-        document.documentElement.classList.toggle('dark', next === 'dark');
-      } catch {}
-      return next;
-    });
-  }, []);
-
   const currentData = useMemo(() => portfolioData[lang], [lang]);
   const currentTranslations = useMemo(() => translations[lang], [lang]);
 
@@ -137,12 +112,8 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
       lang,
       setLang,
       toggleLang,
-      theme,
-      toggleTheme,
       activeSection,
       setActiveSection,
-      isCommandOpen,
-      setIsCommandOpen,
       toast,
       showToast,
       hideToast,
@@ -153,10 +124,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
       lang,
       setLang,
       toggleLang,
-      theme,
-      toggleTheme,
       activeSection,
-      isCommandOpen,
       toast,
       showToast,
       hideToast,
