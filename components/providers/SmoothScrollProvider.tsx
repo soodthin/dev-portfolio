@@ -19,14 +19,36 @@ const SmoothScrollContext = createContext<SmoothScrollContextValue>({
 
 const SNAP_ANCHORS: { selector: string; offset: number }[] = [
   { selector: '#summary', offset: 0 },
-  { selector: '#experience', offset: -64 },
-  { selector: '#works', offset: -64 },
-  { selector: '#project-02', offset: -72 },
-  { selector: '#project-03', offset: -72 },
-  { selector: '#skills', offset: -64 },
+  { selector: '#experience', offset: -24 },
+  { selector: '#project-01', offset: -92 },
+  { selector: '#project-02', offset: -92 },
+  { selector: '#project-03', offset: -215 },
+  { selector: '#skills', offset: -44 },
   { selector: '#education', offset: -64 },
-  { selector: '#contact', offset: -64 },
+  { selector: '#contact', offset: -20 },
 ];
+
+const JUMP_ALIAS_MAP: Record<string, { selector: string; offset: number }> = {
+  '#summary': { selector: '#summary', offset: 0 },
+  '#experience': { selector: '#experience', offset: -24 },
+  '#works': { selector: '#project-01', offset: -92 },
+  '#project-01': { selector: '#project-01', offset: -92 },
+  '#project-02': { selector: '#project-02', offset: -92 },
+  '#project-03': { selector: '#project-03', offset: -215 },
+  '#skills': { selector: '#skills', offset: -44 },
+  '#education': { selector: '#education', offset: -64 },
+  '#contact': { selector: '#contact', offset: -20 },
+};
+
+function getLayoutTop(el: HTMLElement): number {
+  let top = 0;
+  let curr: HTMLElement | null = el;
+  while (curr) {
+    top += curr.offsetTop;
+    curr = curr.offsetParent as HTMLElement | null;
+  }
+  return top;
+}
 
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
@@ -93,11 +115,12 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
         // Abort if modal is open (body overflow hidden)
         if (typeof document !== 'undefined' && document.body.style.overflow === 'hidden') return;
 
-        // Never fight the footer (within 80px of bottom)
+        // Abort if already settled at the very bottom of the page
         const scrollY = window.scrollY;
         const windowH = window.innerHeight;
         const docH = document.documentElement.scrollHeight;
-        if (scrollY + windowH >= docH - 80) return;
+        const maxScroll = Math.max(0, docH - windowH);
+        if (scrollY >= maxScroll - 4) return;
 
         // Find closest anchor within directional capture zone:
         // - Approaching anchor from above: 4 < diff <= 80px (gently pulls into frame)
@@ -107,10 +130,10 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
         let minDiff = Infinity;
 
         for (const anchor of SNAP_ANCHORS) {
-          const el = document.querySelector(anchor.selector);
+          const el = document.querySelector<HTMLElement>(anchor.selector);
           if (!el) continue;
-          const rect = el.getBoundingClientRect();
-          const targetY = rect.top + scrollY + anchor.offset;
+          const rawTargetY = getLayoutTop(el) + anchor.offset;
+          const targetY = Math.max(0, Math.min(rawTargetY, maxScroll));
           const diff = targetY - scrollY;
           const absDiff = Math.abs(diff);
 
@@ -183,7 +206,23 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       }, cooldownMs);
 
       if (lenisRef.current) {
-        lenisRef.current.scrollTo(target, options);
+        const resolved = typeof target === 'string' ? JUMP_ALIAS_MAP[target] : undefined;
+        const finalTarget = resolved ? resolved.selector : target;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+        if (typeof finalTarget === 'string' && resolved) {
+          const el = document.querySelector<HTMLElement>(finalTarget);
+          if (el) {
+            const targetY = Math.max(0, Math.min(getLayoutTop(el) + resolved.offset, maxScroll));
+            lenisRef.current.scrollTo(targetY, {
+              duration: options?.duration,
+              immediate: options?.immediate,
+            });
+            return;
+          }
+        }
+
+        lenisRef.current.scrollTo(finalTarget, options);
       } else {
         if (typeof target === 'string') {
           const el = document.querySelector(target);
