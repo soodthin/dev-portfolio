@@ -52,7 +52,7 @@ function PortfolioApp() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[var(--bg)] text-[var(--text)] transition-colors duration-300">
+    <div className="relative min-h-[100dvh] bg-[var(--bg)] text-[var(--text)] transition-colors duration-300">
       <GrainOverlay />
       <Header />
       <ScrollProgress />

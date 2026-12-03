@@ -1,0 +1,18 @@
+{
+  "name": "Thai Do Thinh — Software Engineer & FinTech Automation",
+  "short_name": "Thai Do Thinh",
+  "description": "Portfolio of Thai Do Thinh. Specializing in FinTech automation, AI-driven reconciliation pipelines, and high-throughput backend systems with Java, Spring Boot, FastAPI, Django REST, React, and Next.js.",
+  "start_url": "/dev-portfolio/",
+  "scope": "/dev-portfolio/",
+  "display": "standalone",
+  "theme_color": "#03060C",
+  "background_color": "#03060C",
+  "icons": [
+    {
+      "src": "/dev-portfolio/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

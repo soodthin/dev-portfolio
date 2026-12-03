@@ -21,8 +21,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 html {
-  scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: clip;
 }
 
 :root,
@@ -53,6 +53,7 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   line-height: 1.625;
+  overflow-x: clip;
 }
 
 .no-scrollbar::-webkit-scrollbar {

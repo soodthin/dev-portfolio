@@ -56,7 +56,7 @@ export function EducationSection() {
               <div className="space-y-4">
                 {languages.map((langItem) => (
                   <div key={langItem.language} className="space-y-1">
-                    <div className="flex items-baseline justify-between gap-2">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <span className="font-serif font-semibold text-base text-[var(--text)]">
                         {langItem.language}
                       </span>

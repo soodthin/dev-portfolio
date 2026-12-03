@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
-import { motion } from 'motion/react';
+import React, { useEffect, useRef } from 'react';
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
 
 interface MagneticButtonProps {
   children: React.ReactNode;
@@ -10,6 +10,8 @@ interface MagneticButtonProps {
   onClick?: (e: React.MouseEvent<HTMLDivElement>) => void;
 }
 
+const SPRING_CONFIG = { stiffness: 180, damping: 15, mass: 0.1 };
+
 export function MagneticButton({
   children,
   className = '',
@@ -17,23 +19,43 @@ export function MagneticButton({
   onClick,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const canHoverFineRef = useRef(false);
+  const prefersReducedMotion = useReducedMotion();
+
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const x = useSpring(rawX, SPRING_CONFIG);
+  const y = useSpring(rawY, SPRING_CONFIG);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const syncCapability = () => {
+      canHoverFineRef.current = mq.matches && !prefersReducedMotion;
+      if (!canHoverFineRef.current) {
+        rawX.set(0);
+        rawY.set(0);
+      }
+    };
+
+    syncCapability();
+    mq.addEventListener('change', syncCapability);
+    return () => mq.removeEventListener('change', syncCapability);
+  }, [prefersReducedMotion, rawX, rawY]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!ref.current) return;
+    if (!canHoverFineRef.current || !ref.current) return;
     const { clientX, clientY } = e;
     const { left, top, width, height } = ref.current.getBoundingClientRect();
     const centerX = left + width / 2;
     const centerY = top + height / 2;
 
-    const x = (clientX - centerX) * strength;
-    const y = (clientY - centerY) * strength;
-
-    setPosition({ x, y });
+    rawX.set((clientX - centerX) * strength);
+    rawY.set((clientY - centerY) * strength);
   };
 
   const handleMouseLeave = () => {
-    setPosition({ x: 0, y: 0 });
+    rawX.set(0);
+    rawY.set(0);
   };
 
   return (
@@ -42,8 +64,7 @@ export function MagneticButton({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       onClick={onClick}
-      animate={{ x: position.x, y: position.y }}
-      transition={{ type: 'spring', stiffness: 180, damping: 15, mass: 0.1 }}
+      style={{ x, y }}
       className={`inline-block ${className}`}
     >
       {children}

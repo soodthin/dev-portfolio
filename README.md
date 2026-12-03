@@ -1,15 +1,14 @@
-# Developer Portfolio — Modern Minimalist Edition
+# Developer Portfolio — Abyssal Void Edition
 
-A minimalist, high-performance web developer portfolio built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4**, and **Lucide React**.
+A dark-only, high-performance software engineer portfolio built with **Next.js 16 (App Router, Static Export)**, **React 19**, **TypeScript (strict)**, **Tailwind CSS v4**, **Motion**, and **Lenis**.
 
-Designed following the **Editorial / Modern Minimalist** philosophy:
-* **Minimalist & Expressive Typography**: Clean layout, sharp editorial typography, and high information density.
-* **Lucide React & Micro-interactions**: Lightweight, clean vector icons for navigation, actions, and media.
-* **Architectural Avatar Frame**: Dedicated personal portrait display with clean alignment.
-* **Dual Theme & Bilingual Support**: Seamless Light / Dark modes and instant English / Vietnamese locale toggling.
-* **Command Palette (Cmd+K)**: Instant keyboard-driven navigation across sections and projects.
-* **Strict Type Safety**: Comprehensive TypeScript data modeling with zero `any` usage.
-* **Automated GitHub Pages CI/CD**: Automatic static site generation (SSG) and global deployment via GitHub Actions.
+Designed around the dark-only **Abyssal Void (`#03060C`) + Electric Ice-Cyan (`#0EA5E9`)** visual system:
+* **Abyssal Void Dark Palette**: Dedicated dark-only design tokens (`#03060C` canvas, `#0A1120` surface, `#F0F7FF` text, `#0EA5E9` accent) calibrated for WCAG AA/AAA contrast with a server-rendered `html.dark` root and zero flash.
+* **Bilingual EN / VI Support**: Instant English / Vietnamese locale toggling with `localStorage` persistence (`soodfolio-lang`) and synchronized `Newsreader`, `Be Vietnam Pro`, and `JetBrains Mono` typography.
+* **GPU-Composited Motion & Smooth Scroll**: `motion/react` animations with `prefers-reduced-motion` support paired with `lenis` smooth scrolling and modal scroll-lock synchronization.
+* **Interactive Product Showcases**: 5-stage BW Industrial FinTech pipeline visualization, interactive `ProjectLightbox` screenshot gallery, live Saigon clock, and contextual skills matrix.
+* **Cross-Platform Metadata, PWA & SEO**: `Viewport`, `OpenGraph`, `Twitter` (`summary_large_image`), `Person` JSON-LD structured data, `manifest.webmanifest`, `icon.svg`, `robots.txt`, and `sitemap.xml` configured for `/dev-portfolio/`.
+* **Automated GitHub Pages CI/CD**: Static site generation (`output: 'export'`, `basePath: '/dev-portfolio'`) deployed via GitHub Actions.
 
 ---
 
@@ -19,30 +18,63 @@ Designed following the **Editorial / Modern Minimalist** philosophy:
 dev-portfolio/
 ├── .github/
 │   └── workflows/
-│       └── deploy.yml          # GitHub Actions CI/CD to deploy to GitHub Pages
+│       └── deploy.yml                  # GitHub Actions CI/CD to deploy ./out to GitHub Pages
 ├── app/
-│   ├── layout.tsx              # Root Layout + SEO Metadata + Inline Theme Script
-│   ├── page.tsx                # Composition of portfolio sections
-│   └── globals.css             # Tailwind v4 configuration + Custom animations
+│   ├── globals.css                     # Tailwind v4 @theme Abyssal Void tokens & animations
+│   ├── layout.tsx                      # Root Layout, Viewport, OG/Twitter/PWA metadata & Person JSON-LD
+│   └── page.tsx                        # Main portfolio composition & lightbox state
 ├── components/
-│   └── deck/
-│       ├── CommandPalette.tsx    # Cmd+K quick navigation & action modal
-│       ├── ProjectImageStack.tsx # Interactive multi-screenshot deck with captions
-│       └── VerticalStackDeck.tsx # Primary vertical presentation deck
+│   ├── layout/
+│   │   ├── BackToTop.tsx               # Floating return-to-top control
+│   │   ├── Footer.tsx                  # Editorial footer with live Saigon clock
+│   │   ├── Header.tsx                  # Responsive sticky navigation & EN/VI toggle
+│   │   └── SectionTracker.tsx          # Active section indicator synced with scroll-spy
+│   ├── motion/
+│   │   ├── GrainOverlay.tsx            # Subtle tactile film-grain overlay
+│   │   ├── MagneticButton.tsx          # Pointer-reactive magnetic CTA wrapper
+│   │   ├── MotionConfigProvider.tsx    # Global Motion reduced-motion configuration
+│   │   ├── RollingCounter.tsx          # Viewport-triggered numeric counter
+│   │   ├── ScrollDepthWrapper.tsx      # Section scroll depth parallax wrapper
+│   │   └── ScrollProgress.tsx          # Top scroll progress indicator
+│   ├── providers/
+│   │   ├── PortfolioProvider.tsx       # EN/VI locale state, toast, and scroll-spy context
+│   │   └── SmoothScrollProvider.tsx    # Lenis smooth scroll lifecycle
+│   ├── sections/
+│   │   ├── CapabilitiesSection.tsx     # Categorized technical skills & usage contexts
+│   │   ├── ContactSection.tsx          # Direct email copy, print/PDF resume & social links
+│   │   ├── EducationSection.tsx        # HCMCOU degree, coursework & language proficiency
+│   │   ├── FlexiConnectShowcase.tsx    # Featured FlexiConnect Web showcase card
+│   │   ├── HeroSection.tsx             # Hero identity, video/poster banner & portrait frame
+│   │   ├── SelectedWorksSection.tsx    # Project showcase cards & gallery triggers
+│   │   └── WorkHistorySection.tsx      # BW Industrial experience & 5-stage pipeline
+│   └── ui/
+│       ├── GlobalToast.tsx             # Accessible toast notification banner
+│       ├── Icons.tsx                   # Lucide React UI icons
+│       ├── ProjectLightbox.tsx         # Full-screen screenshot viewer with keyboard & touch nav
+│       ├── SaigonLiveClock.tsx         # Real-time GMT+7 Ho Chi Minh City clock
+│       ├── SectionHeading.tsx          # Numbered editorial section header
+│       ├── SpotlightSurface.tsx        # Pointer-tracked subtle surface sheen
+│       └── TechIcons.tsx               # Simple Icons technology badges
 ├── data/
-│   └── portfolio-data.ts       # Single Source of Truth for all content
+│   └── portfolio-data.ts               # Centralized EN/VI portfolio content
+├── docs/
+│   ├── images/                         # Reference screenshots
+│   ├── reviews/                        # Responsive UX & cross-device audit reports
+│   └── security/                       # Pre-deploy security audit report
 ├── lib/
-│   ├── asset.ts                # Base path helper for GitHub Pages static assets
-│   ├── i18n.ts                 # Full English & Vietnamese dictionary
-│   └── sound.ts                # Audio feedback utilities
-├── types/
-│   └── portfolio.ts            # Strict TypeScript interfaces & models
+│   ├── asset.ts                        # getAssetPath helper for /dev-portfolio basePath
+│   └── i18n.ts                         # English & Vietnamese UI dictionary
 ├── public/
-│   └── images/
-│       ├── avatar.png          # Circular developer portrait photo
-│       ├── flexiconnect/       # FlexiConnect Web screenshots
-│       └── restaurant/         # Restaurant Booking app screenshots
-└── next.config.ts              # Next.js static export ('output: export')
+│   ├── docs/                           # Static resume PDF assets
+│   ├── images/                         # Avatar, hero poster, FlexiConnect & restaurant screenshots
+│   ├── videos/                         # Hero ambient video
+│   ├── icon.svg                        # Abyssal Void SVG favicon & PWA icon
+│   ├── manifest.webmanifest            # Static PWA manifest scoped to /dev-portfolio/
+│   ├── robots.txt                      # Search crawler directives
+│   └── sitemap.xml                     # Canonical XML sitemap
+├── types/
+│   └── portfolio.ts                    # Strict TypeScript interfaces & models
+└── next.config.ts                      # Next.js static export ('output: export', '/dev-portfolio')
 ```
 
 ---
@@ -50,7 +82,7 @@ dev-portfolio/
 ## Getting Started Locally
 
 ### Prerequisites
-* **Node.js** v20+ or v22+
+* **Node.js** v20+ (CI uses Node 24)
 * **npm**
 
 ### Installation & Run
@@ -68,36 +100,36 @@ npm run dev
 
 Open [http://localhost:3002](http://localhost:3002) with your browser to view the application.
 
-### Build Production Export
+### Verification & Production Build
 ```bash
+npm run lint
+npx tsc --noEmit
 npm run build
 ```
-This compiles the application and generates a standalone, static HTML export inside the `out/` directory.
+`npm run build` generates the static HTML/CSS/JS export inside `out/` with `/dev-portfolio/` asset prefixes.
 
 ---
 
 ## How to Personalize Your Portfolio
 
 All personal information, links, projects, and skills are organized into:
-* [`data/portfolio-data.ts`](data/portfolio-data.ts): Profile details, projects, education, and skills.
-* [`lib/i18n.ts`](lib/i18n.ts): English and Vietnamese localized copy and section titles.
+* [`data/portfolio-data.ts`](data/portfolio-data.ts): Profile details, experience pipeline stages, projects, education, and skills (`en` and `vi`).
+* [`lib/i18n.ts`](lib/i18n.ts): English and Vietnamese UI copy and section labels.
 
-1. **Avatar Image**: Drop your portrait photo into `public/images/avatar.png`, then update `avatarUrl: "/images/avatar.png"` in `data/portfolio-data.ts`.
-2. **Projects**: Add or edit projects in the `projects` array with your actual GitHub links and live demos.
-3. **Skills & Experiences**: Update the `skills` and `experiences` arrays to showcase your personal journey.
+1. **Avatar & Media**: Place portrait and project images in `public/images/` and reference them with leading slashes (e.g. `'/images/avatar-cutout.webp'`) via `getAssetPath`.
+2. **Projects**: Add or edit entries in `projects` with live demo URLs, GitHub repositories, metrics, and screenshots.
+3. **Skills & Experiences**: Update `skills` and `experiences` in both `portfolioDataEn` and `portfolioDataVi`.
 
 ---
 
 ## Deploying to GitHub Pages
 
-1. Push all changes to the `main` branch of your GitHub repository:
+1. Push changes to the `main` branch:
    ```bash
    git add .
-   git commit -m "feat: complete modern minimalist dev portfolio"
+   git commit -m "feat: update portfolio"
    git push origin main
    ```
-2. On GitHub, go to your repository:
-   * Navigate to **Settings** > **Pages**.
-   * Under **Build and deployment** > **Source**, select **GitHub Actions**.
-3. Every push to `main` will now automatically build and publish your portfolio at:
+2. On GitHub, open **Settings > Pages** and set **Source** to **GitHub Actions**.
+3. Every push to `main` builds `./out` via `.github/workflows/deploy.yml` and publishes to:
    `https://soodthin.github.io/dev-portfolio/`

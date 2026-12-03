@@ -17,26 +17,56 @@ const SmoothScrollContext = createContext<SmoothScrollContextValue>({
   scrollTo: () => {},
 });
 
-const SNAP_ANCHORS: { selector: string; offset: number }[] = [
+interface AnchorEntry {
+  selector: string;
+  offset: number;
+  offsetMode?: 'project' | 'header';
+}
+
+const DEFAULT_HEADER_HEIGHT = 64;
+
+function getHeaderHeight(): number {
+  if (typeof document === 'undefined') return DEFAULT_HEADER_HEIGHT;
+  const header = document.querySelector('header');
+  return header ? header.getBoundingClientRect().height : DEFAULT_HEADER_HEIGHT;
+}
+
+function getProjectHeaderOffset(): number {
+  const headerHeight = getHeaderHeight();
+  const breathingGap = typeof window !== 'undefined' && window.innerWidth < 640 ? 16 : 28;
+  return -(headerHeight + breathingGap);
+}
+
+function resolveAnchorOffset(entry: AnchorEntry): number {
+  if (entry.offsetMode === 'project') {
+    return getProjectHeaderOffset();
+  }
+  if (entry.offsetMode === 'header') {
+    return -getHeaderHeight();
+  }
+  return entry.offset;
+}
+
+const SNAP_ANCHORS: AnchorEntry[] = [
   { selector: '#summary', offset: 0 },
   { selector: '#experience', offset: -24 },
-  { selector: '#project-01', offset: -92 },
-  { selector: '#project-02', offset: -92 },
-  { selector: '#project-03', offset: -215 },
+  { selector: '#project-01', offset: -92, offsetMode: 'project' },
+  { selector: '#project-02', offset: -92, offsetMode: 'project' },
+  { selector: '#project-03', offset: -92, offsetMode: 'project' },
   { selector: '#skills', offset: -44 },
-  { selector: '#education', offset: -64 },
+  { selector: '#education', offset: -64, offsetMode: 'header' },
   { selector: '#contact', offset: -20 },
 ];
 
-const JUMP_ALIAS_MAP: Record<string, { selector: string; offset: number }> = {
+const JUMP_ALIAS_MAP: Record<string, AnchorEntry> = {
   '#summary': { selector: '#summary', offset: 0 },
   '#experience': { selector: '#experience', offset: -24 },
-  '#works': { selector: '#project-01', offset: -92 },
-  '#project-01': { selector: '#project-01', offset: -92 },
-  '#project-02': { selector: '#project-02', offset: -92 },
-  '#project-03': { selector: '#project-03', offset: -215 },
+  '#works': { selector: '#project-01', offset: -92, offsetMode: 'project' },
+  '#project-01': { selector: '#project-01', offset: -92, offsetMode: 'project' },
+  '#project-02': { selector: '#project-02', offset: -92, offsetMode: 'project' },
+  '#project-03': { selector: '#project-03', offset: -92, offsetMode: 'project' },
   '#skills': { selector: '#skills', offset: -44 },
-  '#education': { selector: '#education', offset: -64 },
+  '#education': { selector: '#education', offset: -64, offsetMode: 'header' },
   '#contact': { selector: '#contact', offset: -20 },
 };
 
@@ -60,9 +90,10 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
   const programmaticTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    // Respect OS level prefers-reduced-motion
+    // Respect OS level prefers-reduced-motion and enable Lenis only on fine-pointer devices
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
+    const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+    if (prefersReducedMotion || !hasFinePointer) {
       return;
     }
 
@@ -132,7 +163,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
         for (const anchor of SNAP_ANCHORS) {
           const el = document.querySelector<HTMLElement>(anchor.selector);
           if (!el) continue;
-          const rawTargetY = getLayoutTop(el) + anchor.offset;
+          const rawTargetY = getLayoutTop(el) + resolveAnchorOffset(anchor);
           const targetY = Math.max(0, Math.min(rawTargetY, maxScroll));
           const diff = targetY - scrollY;
           const absDiff = Math.abs(diff);
@@ -205,31 +236,39 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
         isProgrammaticRef.current = false;
       }, cooldownMs);
 
-      if (lenisRef.current) {
-        const resolved = typeof target === 'string' ? JUMP_ALIAS_MAP[target] : undefined;
-        const finalTarget = resolved ? resolved.selector : target;
-        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const resolved = typeof target === 'string' ? JUMP_ALIAS_MAP[target] : undefined;
+      const finalTarget = resolved ? resolved.selector : target;
+      const el =
+        typeof finalTarget === 'string'
+          ? document.querySelector<HTMLElement>(finalTarget)
+          : finalTarget;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
 
-        if (typeof finalTarget === 'string' && resolved) {
-          const el = document.querySelector<HTMLElement>(finalTarget);
-          if (el) {
-            const targetY = Math.max(0, Math.min(getLayoutTop(el) + resolved.offset, maxScroll));
-            lenisRef.current.scrollTo(targetY, {
-              duration: options?.duration,
-              immediate: options?.immediate,
-            });
-            return;
-          }
+      if (lenisRef.current) {
+        if (el && (resolved || options?.offset !== undefined)) {
+          const effectiveOffset = resolved
+            ? resolveAnchorOffset(resolved)
+            : (options?.offset ?? -getHeaderHeight());
+          const targetY = Math.max(0, Math.min(getLayoutTop(el) + effectiveOffset, maxScroll));
+          lenisRef.current.scrollTo(targetY, {
+            duration: options?.duration,
+            immediate: options?.immediate,
+          });
+          return;
         }
 
         lenisRef.current.scrollTo(finalTarget, options);
       } else {
-        if (typeof target === 'string') {
-          const el = document.querySelector(target);
-          el?.scrollIntoView({ behavior: 'smooth' });
-        } else if (target) {
-          target.scrollIntoView({ behavior: 'smooth' });
-        }
+        if (!el) return;
+        const effectiveOffset = resolved
+          ? resolveAnchorOffset(resolved)
+          : (options?.offset ?? -getHeaderHeight());
+        const targetY = Math.max(0, Math.min(getLayoutTop(el) + effectiveOffset, maxScroll));
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({
+          top: targetY,
+          behavior: prefersReducedMotion || options?.immediate ? 'auto' : 'smooth',
+        });
       }
     },
     []

@@ -17,7 +17,7 @@ export function GlobalToast() {
     <div
       aria-live="polite"
       aria-atomic="true"
-      className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none select-none"
+      className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-50 pointer-events-none select-none"
     >
       <AnimatePresence mode="wait">
         {toast && (

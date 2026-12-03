@@ -29,6 +29,18 @@ function useIsDesktop(): boolean {
   );
 }
 
+function useIsSmUp(): boolean {
+  return useSyncExternalStore(
+    (callback) => {
+      const mql = window.matchMedia('(min-width: 640px)');
+      mql.addEventListener('change', callback);
+      return () => mql.removeEventListener('change', callback);
+    },
+    () => window.matchMedia('(min-width: 640px)').matches,
+    () => false
+  );
+}
+
 function parseHighlight(raw: string): { title: string; body: string } {
   const colonIdx = raw.indexOf(':');
   if (colonIdx === -1) {
@@ -138,7 +150,7 @@ function HighlightExplorer({
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveIdx(idx)}
-              className={`relative px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+              className={`relative min-h-[44px] lg:min-h-0 px-3 py-2 lg:py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                 isActive
                   ? 'text-[var(--text)]'
                   : 'text-[var(--text-muted)] hover:text-[var(--text)] border border-[var(--hairline)] bg-[var(--surface-1)]'
@@ -160,8 +172,8 @@ function HighlightExplorer({
         })}
       </div>
 
-      {/* Active Highlight Detail Panel with strictly fixed height to prevent layout shifts */}
-      <SpotlightSurface className="rounded-xl border border-[var(--hairline)] bg-[var(--surface-1)] p-5 h-[200px] sm:h-[175px] lg:h-[170px] overflow-hidden flex flex-col justify-start shadow-[var(--surface-shadow)]">
+      {/* Active Highlight Detail Panel with flexible min-height so Vietnamese copy never clips */}
+      <SpotlightSurface className="rounded-xl border border-[var(--hairline)] bg-[var(--surface-1)] p-5 min-h-[180px] sm:min-h-[168px] flex flex-col justify-start shadow-[var(--surface-shadow)]">
         <AnimatePresence mode="wait">
           <motion.div
             key={safeIdx}
@@ -184,6 +196,112 @@ function HighlightExplorer({
   );
 }
 
+function KitchenDispatchLaptopMockup({ lang }: { lang: 'en' | 'vi' }) {
+  return (
+    <>
+      {/* Laptop Screen Bezel */}
+      <div className="relative rounded-t-xl sm:rounded-t-2xl p-2 sm:p-2.5 pb-0 bg-[#0F141C] border border-[var(--hairline-strong)] shadow-2xl">
+        {/* Top Camera Dot */}
+        <div className="absolute top-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#1C2533] border border-white/10" />
+
+        {/* Display Inner Canvas */}
+        <div className="relative aspect-[16/10] w-full rounded-t-md sm:rounded-t-lg overflow-hidden bg-[#0A0E14] flex flex-col border border-white/5">
+          {/* macOS Title Bar */}
+          <div className="h-6 sm:h-7 px-2.5 bg-[#121822] border-b border-white/10 flex items-center justify-between shrink-0">
+            <div className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#FF5F56]/80" />
+              <span className="w-2 h-2 rounded-full bg-[#FFBD2E]/80" />
+              <span className="w-2 h-2 rounded-full bg-[#27C93F]/80" />
+            </div>
+            <div className="px-2 py-0.5 rounded bg-[#0A0E14] border border-white/10 font-mono text-[9px] sm:text-[10px] text-slate-400 truncate max-w-[180px] sm:max-w-[220px]">
+              saigonsavory.internal/kitchen-portal
+            </div>
+            <div className="flex items-center gap-1 text-[9px] font-mono text-emerald-400">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              <span className="hidden sm:inline">14 Tables</span>
+            </div>
+          </div>
+
+          {/* Kitchen Dashboard Content */}
+          <div className="p-2 sm:p-3 flex-1 flex flex-col justify-between text-left font-sans overflow-hidden">
+            <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
+              <div>
+                <div className="text-[10px] sm:text-[11px] font-bold text-white tracking-wide uppercase">
+                  {lang === 'vi' ? 'ĐIỀU PHỐI BẾP & ĐƠN HÀNG' : 'KITCHEN DISPATCH CONSOLE'}
+                </div>
+                <div className="text-[8px] sm:text-[9px] font-mono text-slate-400">
+                  Django REST · 26 APIs · WebSocket Live
+                </div>
+              </div>
+              <div className="flex items-center gap-1 font-mono text-[9px]">
+                <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  18 Active
+                </span>
+              </div>
+            </div>
+
+            {/* 3 Active Orders Row */}
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-2 my-auto">
+              {/* Order 1 */}
+              <div className="rounded border border-amber-500/30 bg-amber-500/10 p-1.5">
+                <div className="flex items-center justify-between text-[8px] sm:text-[9px] font-mono text-amber-300">
+                  <span>#1048</span>
+                  <span className="text-[7px] sm:text-[8px] px-1 rounded bg-amber-400/20">Bàn 03</span>
+                </div>
+                <div className="text-[9px] sm:text-[10px] font-semibold text-white truncate mt-0.5">
+                  Cơm Tấm Sườn
+                </div>
+                <div className="text-[7px] sm:text-[8px] text-amber-200/80 font-mono mt-0.5">
+                  Cooking · 8m
+                </div>
+              </div>
+
+              {/* Order 2 */}
+              <div className="rounded border border-teal-500/30 bg-teal-500/10 p-1.5">
+                <div className="flex items-center justify-between text-[8px] sm:text-[9px] font-mono text-teal-300">
+                  <span>#1049</span>
+                  <span className="text-[7px] sm:text-[8px] px-1 rounded bg-teal-400/20">MoMo ✓</span>
+                </div>
+                <div className="text-[9px] sm:text-[10px] font-semibold text-white truncate mt-0.5">
+                  Phở Bò Tái
+                </div>
+                <div className="text-[7px] sm:text-[8px] text-teal-200/80 font-mono mt-0.5">
+                  Ready · Pack
+                </div>
+              </div>
+
+              {/* Order 3 */}
+              <div className="rounded border border-slate-700 bg-slate-800/60 p-1.5">
+                <div className="flex items-center justify-between text-[8px] sm:text-[9px] font-mono text-slate-300">
+                  <span>#1050</span>
+                  <span className="text-[7px] sm:text-[8px] px-1 rounded bg-slate-700">Bàn 07</span>
+                </div>
+                <div className="text-[9px] sm:text-[10px] font-semibold text-slate-200 truncate mt-0.5">
+                  Gỏi Cuốn Tôm
+                </div>
+                <div className="text-[7px] sm:text-[8px] text-emerald-400 font-mono mt-0.5">
+                  Served
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Telemetry Ticker */}
+            <div className="pt-1 border-t border-white/5 flex items-center justify-between text-[7px] sm:text-[8px] font-mono text-slate-400">
+              <span className="truncate">✓ MoMo & Stripe Webhooks Online (0 errors)</span>
+              <span className="text-[var(--accent)] font-semibold shrink-0">90d Rev +28.4%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Laptop Base (MacBook Chassis Notch) */}
+      <div className="relative -mt-px w-[104%] -left-[2%] h-3 sm:h-3.5 rounded-b-lg sm:rounded-b-xl bg-gradient-to-b from-[#252E3B] to-[#121822] border-t border-white/20 shadow-xl flex items-start justify-center">
+        <div className="w-14 sm:w-16 h-1 sm:h-1.5 rounded-b-md bg-[#374454]" />
+      </div>
+    </>
+  );
+}
+
 interface SelectedWorksSectionProps {
   onOpenLightbox: (images: ProjectImage[], index: number, title: string) => void;
 }
@@ -192,6 +310,7 @@ export function SelectedWorksSection({ onOpenLightbox }: SelectedWorksSectionPro
   const { data, t, lang } = usePortfolio();
   const prefersReducedMotion = useReducedMotion();
   const isDesktop = useIsDesktop();
+  const isSmUp = useIsSmUp();
 
   const [, proj2, proj3] = data.projects;
 
@@ -211,6 +330,17 @@ export function SelectedWorksSection({ onOpenLightbox }: SelectedWorksSectionPro
   const [p2FocusedDevice, setP2FocusedDevice] = useState<'none' | 'laptop' | 'tablet' | 'phone'>('none');
 
   const p2Images = proj2?.imagesList || [];
+  const mobileActiveDevice = p2FocusedDevice === 'none' ? 'laptop' : p2FocusedDevice;
+  const mobileLightboxIndex =
+    mobileActiveDevice === 'laptop' ? 2 : mobileActiveDevice === 'tablet' ? 0 : 1;
+
+  const handleSelectP2Device = (device: 'laptop' | 'tablet' | 'phone') => {
+    if (!isSmUp) {
+      setP2FocusedDevice(device);
+      return;
+    }
+    setP2FocusedDevice((prev) => (prev === device ? 'none' : device));
+  };
 
   // Project 03: layoutId hover indicator
   const [hoveredArchIndex, setHoveredArchIndex] = useState<number>(0);
@@ -230,12 +360,15 @@ export function SelectedWorksSection({ onOpenLightbox }: SelectedWorksSectionPro
             className="mb-8 md:mb-10 lg:mb-12"
           />
         </ScrollDepthWrapper>
+      </div>
 
-        <div className="space-y-16 md:space-y-20 lg:space-y-24">
-          {/* ================================================================= */}
-          {/* PROJECT 01: FlexiConnect Web (Orbital Horizon Arc Coverflow)      */}
-          {/* ================================================================= */}
-          <FlexiConnectShowcase onOpenLightbox={onOpenLightbox} />
+      <div className="space-y-16 md:space-y-20 lg:space-y-24">
+        {/* ================================================================= */}
+        {/* PROJECT 01: FlexiConnect Web (Orbital Horizon Arc Coverflow)      */}
+        {/* ================================================================= */}
+        <FlexiConnectShowcase onOpenLightbox={onOpenLightbox} />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 md:space-y-20 lg:space-y-24">
 
           {/* ================================================================= */}
           {/* PROJECT 02: Saigon Savory App (Media Left, Text Right)            */}
@@ -323,21 +456,32 @@ export function SelectedWorksSection({ onOpenLightbox }: SelectedWorksSectionPro
                   <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 pb-1">
                     <button
                       type="button"
-                      onClick={() => setP2FocusedDevice(p2FocusedDevice === 'laptop' ? 'none' : 'laptop')}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono whitespace-nowrap transition-all cursor-pointer shrink-0 ${
+                      onClick={() => handleSelectP2Device('laptop')}
+                      className={`inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-0 px-3 py-2 lg:px-2.5 lg:py-1 rounded-full text-xs font-mono whitespace-nowrap transition-all cursor-pointer shrink-0 ${
                         p2FocusedDevice === 'laptop'
                           ? 'bg-[var(--accent)] text-white shadow-sm'
-                          : 'border border-[var(--hairline)] bg-[var(--surface-1)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--hairline-strong)]'
+                          : p2FocusedDevice === 'none'
+                            ? 'border border-[var(--hairline)] bg-[var(--surface-1)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--hairline-strong)] max-sm:bg-[var(--accent)] max-sm:text-white max-sm:border-[var(--accent)] max-sm:shadow-sm'
+                            : 'border border-[var(--hairline)] bg-[var(--surface-1)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--hairline-strong)]'
                       }`}
                     >
-                      <Laptop size={12} className={p2FocusedDevice === 'laptop' ? 'text-white' : 'text-[var(--accent)]'} />
+                      <Laptop
+                        size={12}
+                        className={
+                          p2FocusedDevice === 'laptop'
+                            ? 'text-white'
+                            : p2FocusedDevice === 'none'
+                              ? 'text-[var(--accent)] max-sm:text-white'
+                              : 'text-[var(--accent)]'
+                        }
+                      />
                       <span>{lang === 'vi' ? 'Laptop · Bếp' : 'Laptop · Kitchen'}</span>
                     </button>
 
                     <button
                       type="button"
-                      onClick={() => setP2FocusedDevice(p2FocusedDevice === 'tablet' ? 'none' : 'tablet')}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono whitespace-nowrap transition-all cursor-pointer shrink-0 ${
+                      onClick={() => handleSelectP2Device('tablet')}
+                      className={`inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-0 px-3 py-2 lg:px-2.5 lg:py-1 rounded-full text-xs font-mono whitespace-nowrap transition-all cursor-pointer shrink-0 ${
                         p2FocusedDevice === 'tablet'
                           ? 'bg-[var(--accent)] text-white shadow-sm'
                           : 'border border-[var(--hairline)] bg-[var(--surface-1)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--hairline-strong)]'
@@ -349,8 +493,8 @@ export function SelectedWorksSection({ onOpenLightbox }: SelectedWorksSectionPro
 
                     <button
                       type="button"
-                      onClick={() => setP2FocusedDevice(p2FocusedDevice === 'phone' ? 'none' : 'phone')}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono whitespace-nowrap transition-all cursor-pointer shrink-0 ${
+                      onClick={() => handleSelectP2Device('phone')}
+                      className={`inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-0 px-3 py-2 lg:px-2.5 lg:py-1 rounded-full text-xs font-mono whitespace-nowrap transition-all cursor-pointer shrink-0 ${
                         p2FocusedDevice === 'phone'
                           ? 'bg-[var(--accent)] text-white shadow-sm'
                           : 'border border-[var(--hairline)] bg-[var(--surface-1)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--hairline-strong)]'
@@ -361,8 +505,83 @@ export function SelectedWorksSection({ onOpenLightbox }: SelectedWorksSectionPro
                     </button>
                   </div>
 
-                  {/* Multi-Device Stage Container */}
-                  <div className="relative w-full max-w-[560px] mx-auto h-[370px] sm:h-[430px] lg:h-[470px] flex items-center justify-center select-none">
+                  {/* Mobile (<640px): Single Full-Width Readable Device Preview + Explicit Lightbox Trigger */}
+                  <div className="sm:hidden space-y-3 select-none">
+                    <div className="flex items-center justify-center py-1">
+                      {mobileActiveDevice === 'laptop' && (
+                        <div
+                          onClick={() => onOpenLightbox(p2Images, 2, proj2.title)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              onOpenLightbox(p2Images, 2, proj2.title);
+                            }
+                          }}
+                          role="button"
+                          tabIndex={0}
+                          aria-label="Saigon Savory Kitchen Dispatch Web Portal (Laptop)"
+                          className="w-full max-w-[360px] mx-auto cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] rounded-xl"
+                        >
+                          <KitchenDispatchLaptopMockup lang={lang} />
+                        </div>
+                      )}
+
+                      {mobileActiveDevice === 'tablet' && p2Images[0] && (
+                        <button
+                          type="button"
+                          onClick={() => onOpenLightbox(p2Images, 0, proj2.title)}
+                          aria-label="Digital Menu & Table Booking (Tablet)"
+                          className="w-full max-w-[300px] mx-auto aspect-[3/4] rounded-2xl p-2 bg-[#1A222D] border border-[var(--hairline-strong)] shadow-2xl shadow-black/60 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                        >
+                          <div className="relative w-full h-full rounded-[0.95rem] overflow-hidden bg-black">
+                            <div className="absolute top-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-black/60 border border-white/20 z-10" />
+                            <Image
+                              src={getAssetPath(p2Images[0].src)}
+                              alt={p2Images[0].title}
+                              fill
+                              sizes="300px"
+                              unoptimized
+                              className="object-cover object-top"
+                            />
+                          </div>
+                        </button>
+                      )}
+
+                      {mobileActiveDevice === 'phone' && p2Images[1] && (
+                        <button
+                          type="button"
+                          onClick={() => onOpenLightbox(p2Images, 1, proj2.title)}
+                          aria-label="Customer Mobile App (Smartphone)"
+                          className="w-full max-w-[230px] mx-auto aspect-[9/19] max-h-[440px] rounded-[1.5rem] p-1.5 bg-[#1A222D] border border-[var(--hairline-strong)] shadow-2xl shadow-black/70 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                        >
+                          <div className="relative w-full h-full rounded-[1.2rem] overflow-hidden bg-black">
+                            <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-8 h-2.5 rounded-full bg-black border border-white/10 z-20" />
+                            <Image
+                              src={getAssetPath(p2Images[1].src)}
+                              alt={p2Images[1].title}
+                              fill
+                              sizes="230px"
+                              unoptimized
+                              className="object-cover object-top"
+                            />
+                            <div className="absolute bottom-1 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-full bg-white/40 z-20" />
+                          </div>
+                        </button>
+                      )}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => onOpenLightbox(p2Images, mobileLightboxIndex, proj2.title)}
+                      className="min-h-[44px] w-full max-w-[360px] mx-auto flex items-center justify-center gap-2 rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-1)] hover:border-[var(--accent)] hover:text-[var(--accent)] px-4 py-2.5 text-xs font-mono font-medium text-[var(--text)] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                    >
+                      <span>{lang === 'vi' ? 'Phóng to ảnh màn hình' : 'Open full-screen preview'}</span>
+                      <ExternalLink size={14} className="text-[var(--accent)]" aria-hidden="true" />
+                    </button>
+                  </div>
+
+                  {/* Tablet & Desktop (>=640px): 3-Device Layered Multi-Device Stage */}
+                  <div className="hidden sm:flex relative w-full max-w-[560px] mx-auto h-[430px] lg:h-[470px] items-center justify-center select-none">
                     {/* DEVICE 1: LAPTOP (MacBook Pro Mockup - Kitchen Dispatch Portal) */}
                     <motion.div
                       style={
@@ -378,110 +597,18 @@ export function SelectedWorksSection({ onOpenLightbox }: SelectedWorksSectionPro
                       whileHover={prefersReducedMotion ? undefined : { y: -8, scale: 1.02, zIndex: 40 }}
                       transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
                       onClick={() => onOpenLightbox(p2Images, 2, proj2.title)}
-                      className="absolute top-1 sm:top-3 left-1/2 -translate-x-1/2 w-[88%] sm:w-[86%] cursor-pointer will-change-transform group/laptop"
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          onOpenLightbox(p2Images, 2, proj2.title);
+                        }
+                      }}
+                      className="absolute top-3 left-1/2 -translate-x-1/2 w-[86%] cursor-pointer will-change-transform group/laptop rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
                       role="button"
                       tabIndex={0}
                       aria-label="Saigon Savory Kitchen Dispatch Web Portal (Laptop)"
                     >
-                      {/* Laptop Screen Bezel */}
-                      <div className="relative rounded-t-xl sm:rounded-t-2xl p-2 sm:p-2.5 pb-0 bg-[#0F141C] border border-[var(--hairline-strong)] shadow-2xl">
-                        {/* Top Camera Dot */}
-                        <div className="absolute top-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#1C2533] border border-white/10" />
-
-                        {/* Display Inner Canvas */}
-                        <div className="relative aspect-[16/10] w-full rounded-t-md sm:rounded-t-lg overflow-hidden bg-[#0A0E14] flex flex-col border border-white/5">
-                          {/* macOS Title Bar */}
-                          <div className="h-6 sm:h-7 px-2.5 bg-[#121822] border-b border-white/10 flex items-center justify-between shrink-0">
-                            <div className="flex items-center gap-1.5">
-                              <span className="w-2 h-2 rounded-full bg-[#FF5F56]/80" />
-                              <span className="w-2 h-2 rounded-full bg-[#FFBD2E]/80" />
-                              <span className="w-2 h-2 rounded-full bg-[#27C93F]/80" />
-                            </div>
-                            <div className="px-2 py-0.5 rounded bg-[#0A0E14] border border-white/10 font-mono text-[9px] sm:text-[10px] text-slate-400 truncate max-w-[180px] sm:max-w-[220px]">
-                              saigonsavory.internal/kitchen-portal
-                            </div>
-                            <div className="flex items-center gap-1 text-[9px] font-mono text-emerald-400">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                              <span className="hidden sm:inline">14 Tables</span>
-                            </div>
-                          </div>
-
-                          {/* Kitchen Dashboard Content */}
-                          <div className="p-2 sm:p-3 flex-1 flex flex-col justify-between text-left font-sans overflow-hidden">
-                            <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
-                              <div>
-                                <div className="text-[10px] sm:text-[11px] font-bold text-white tracking-wide uppercase">
-                                  {lang === 'vi' ? 'ĐIỀU PHỐI BẾP & ĐƠN HÀNG' : 'KITCHEN DISPATCH CONSOLE'}
-                                </div>
-                                <div className="text-[8px] sm:text-[9px] font-mono text-slate-400">
-                                  Django REST · 26 APIs · WebSocket Live
-                                </div>
-                              </div>
-                              <div className="flex items-center gap-1 font-mono text-[9px]">
-                                <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                                  18 Active
-                                </span>
-                              </div>
-                            </div>
-
-                            {/* 3 Active Orders Row */}
-                            <div className="grid grid-cols-3 gap-1.5 sm:gap-2 my-auto">
-                              {/* Order 1 */}
-                              <div className="rounded border border-amber-500/30 bg-amber-500/10 p-1.5">
-                                <div className="flex items-center justify-between text-[8px] sm:text-[9px] font-mono text-amber-300">
-                                  <span>#1048</span>
-                                  <span className="text-[7px] sm:text-[8px] px-1 rounded bg-amber-400/20">Bàn 03</span>
-                                </div>
-                                <div className="text-[9px] sm:text-[10px] font-semibold text-white truncate mt-0.5">
-                                  Cơm Tấm Sườn
-                                </div>
-                                <div className="text-[7px] sm:text-[8px] text-amber-200/80 font-mono mt-0.5">
-                                  Cooking · 8m
-                                </div>
-                              </div>
-
-                              {/* Order 2 */}
-                              <div className="rounded border border-teal-500/30 bg-teal-500/10 p-1.5">
-                                <div className="flex items-center justify-between text-[8px] sm:text-[9px] font-mono text-teal-300">
-                                  <span>#1049</span>
-                                  <span className="text-[7px] sm:text-[8px] px-1 rounded bg-teal-400/20">MoMo ✓</span>
-                                </div>
-                                <div className="text-[9px] sm:text-[10px] font-semibold text-white truncate mt-0.5">
-                                  Phở Bò Tái
-                                </div>
-                                <div className="text-[7px] sm:text-[8px] text-teal-200/80 font-mono mt-0.5">
-                                  Ready · Pack
-                                </div>
-                              </div>
-
-                              {/* Order 3 */}
-                              <div className="rounded border border-slate-700 bg-slate-800/60 p-1.5">
-                                <div className="flex items-center justify-between text-[8px] sm:text-[9px] font-mono text-slate-300">
-                                  <span>#1050</span>
-                                  <span className="text-[7px] sm:text-[8px] px-1 rounded bg-slate-700">Bàn 07</span>
-                                </div>
-                                <div className="text-[9px] sm:text-[10px] font-semibold text-slate-200 truncate mt-0.5">
-                                  Gỏi Cuốn Tôm
-                                </div>
-                                <div className="text-[7px] sm:text-[8px] text-emerald-400 font-mono mt-0.5">
-                                  Served
-                                </div>
-                              </div>
-                            </div>
-
-                            {/* Bottom Telemetry Ticker */}
-                            <div className="pt-1 border-t border-white/5 flex items-center justify-between text-[7px] sm:text-[8px] font-mono text-slate-400">
-                              <span className="truncate">✓ MoMo & Stripe Webhooks Online (0 errors)</span>
-                              <span className="text-[var(--accent)] font-semibold shrink-0">90d Rev +28.4%</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Laptop Base (MacBook Chassis Notch) */}
-                      <div className="relative -mt-px w-[104%] -left-[2%] h-3 sm:h-3.5 rounded-b-lg sm:rounded-b-xl bg-gradient-to-b from-[#252E3B] to-[#121822] border-t border-white/20 shadow-xl flex items-start justify-center">
-                        <div className="w-14 sm:w-16 h-1 sm:h-1.5 rounded-b-md bg-[#374454]" />
-                      </div>
+                      <KitchenDispatchLaptopMockup lang={lang} />
                     </motion.div>
 
                     {/* DEVICE 2: TABLET (iPad Mockup - In-Restaurant Menu Catalog) */}

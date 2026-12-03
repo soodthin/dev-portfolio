@@ -36,11 +36,19 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   // Centralized scroll-spy keeping Header and SectionTracker 100% in sync across all screens
   useEffect(() => {
     const handleScroll = () => {
+      const docHeight = document.documentElement.scrollHeight;
+      if (window.innerHeight + window.scrollY >= docHeight - 24) {
+        setActiveSection((prev) => (prev !== 'contact' ? 'contact' : prev));
+        return;
+      }
+
       const scrollPosition = window.scrollY + 220;
       for (let i = TRACKED_SECTIONS.length - 1; i >= 0; i--) {
         const id = TRACKED_SECTIONS[i];
         const section = document.getElementById(id);
-        if (section && scrollPosition >= section.offsetTop) {
+        if (!section) continue;
+        const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+        if (scrollPosition >= sectionTop) {
           setActiveSection((prev) => (prev !== id ? id : prev));
           break;
         }
@@ -51,6 +59,11 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Sync html lang attribute with active locale
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   // Initialize lang from localStorage and enforce dark mode
   useEffect(() => {

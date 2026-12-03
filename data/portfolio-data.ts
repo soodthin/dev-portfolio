@@ -226,7 +226,7 @@ export const portfolioDataEn: PortfolioData = {
     // resumeUrl: Set to a static PDF path (e.g., '/docs/version2.1.pdf') when hosted.
     // When left empty (""), the Resume CTA triggers window.print() with a 2-page print stylesheet.
     resumeUrl: '',
-    avatarUrl: '/images/avatar.webp', // Switch back to '/images/avatar.png' if WebP not yet generated
+    avatarUrl: '/images/avatar-cutout.webp', // Switch back to '/images/avatar.png' if WebP not yet generated
     aboutParagraphs: [
       'I am a final-year Computer Science student at Ho Chi Minh City Open University with backend and full-stack engineering experience across Python, Java, and TypeScript.',
       'During my 6-month internship at BW Industrial Development Joint Stock Company, I built automated financial pipelines with FastAPI, PostgreSQL, Redis, and Docker that cut manual statement processing and reconciliation from 1 day to 2 hours. Skilled in high-concurrency RESTful APIs, unit testing with JUnit 5/Mockito, and AI workflows, I am eager to build scalable, real-world software.',
@@ -494,8 +494,8 @@ export const portfolioDataEn: PortfolioData = {
       id: 'project-03',
       number: '03',
       title: 'Dev Portfolio Engine',
-      subtitle: 'Static-Export Architecture & Bilingual Typography',
-      description: 'Static-export developer portfolio built with Next.js 16, React 19, and Tailwind CSS v4. Compiled to static HTML/CSS/JS bundles and deployed automatically via GitHub Actions.',
+      subtitle: 'Static-Export Architecture & Multi-Platform Dark UI',
+      description: 'Dark-only Abyssal Void developer portfolio engineered with Next.js 16, React 19, and Tailwind CSS v4. Compiled to static HTML/CSS/JS bundles with cross-platform OG/PWA/SEO metadata and deployed automatically via GitHub Actions.',
       tags: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Lenis', 'Motion', 'GitHub Actions', 'GitHub Pages'],
       demoUrl: 'https://soodthin.github.io/dev-portfolio/',
       githubUrl: 'https://github.com/soodthin/dev-portfolio',
@@ -509,14 +509,14 @@ export const portfolioDataEn: PortfolioData = {
       ],
       keyHighlights: [
         'Static Export Pipeline: Configured with Next.js static output (output: export) and automatic GitHub Pages subpath prefixing via getAssetPath.',
-        'Bilingual Typography & Themes: Pairs Newsreader display headings, Be Vietnam Pro UI copy, and JetBrains Mono indices across WCAG AA/AAA dark and light themes.',
+        'Abyssal Void & Bilingual Typography: Pairs Newsreader display headings, Be Vietnam Pro UI copy, and JetBrains Mono indices on a dark-only Abyssal Void (#03060C) palette calibrated for WCAG AA/AAA contrast.',
         'GPU-Composited Motion: Uses motion/react and Lenis smooth scrolling with reduced-motion fallbacks and modal scroll-lock synchronization.',
         'Structured Data Layer: Centralized EN/VI portfolio data and translation dictionaries with strict TypeScript interfaces.',
       ],
       architectureNotes: [
-        'Tailwind CSS v4 @theme tokens for dark and light modes.',
-        'Inline pre-hydration theme script preventing flash of unstyled theme.',
-        'Automated CI/CD deployment to GitHub Pages.',
+        'Tailwind CSS v4 @theme design tokens for the dark-only Abyssal Void (#03060C) palette.',
+        'Responsive multi-platform layout with safe-area insets, dynamic 100dvh viewports, and zero-flash server-rendered dark root.',
+        'Cross-platform OpenGraph/Twitter/PWA/JSON-LD metadata and automated CI/CD deployment to GitHub Pages.',
       ],
     },
   ],
@@ -555,7 +555,7 @@ export const portfolioDataVi: PortfolioData = {
     email: 'thinhthai963@gmail.com',
     phone: '(+84) 869 922 096',
     resumeUrl: '',
-    avatarUrl: '/images/avatar.webp', // Giữ '/images/avatar.png' nếu chưa chuyển sang WebP
+    avatarUrl: '/images/avatar-cutout.webp', // Giữ '/images/avatar.png' nếu chưa chuyển sang WebP
     aboutParagraphs: [
       'Tôi là sinh viên năm cuối chuyên ngành Khoa học Máy tính tại Trường Đại học Mở TP. Hồ Chí Minh với kinh nghiệm kỹ thuật backend và full-stack thực tế trên Python, Java và TypeScript.',
       'Trong kỳ thực tập 6 tháng tại Công ty Cổ phần Phát triển Công nghiệp BW, tôi trực tiếp xây dựng các đường ống tự động hóa tài chính bằng FastAPI, PostgreSQL, Redis và Docker, giúp rút ngắn thời gian xử lý và đối soát sao kê từ 1 ngày làm việc xuống còn 2 giờ. Tôi kết hợp nền tảng kỹ thuật vững vàng với các quy trình AI hiện đại để phát triển phần mềm tin cậy, chuẩn mực và sẵn sàng mở rộng.',
@@ -823,8 +823,8 @@ export const portfolioDataVi: PortfolioData = {
       id: 'project-03',
       number: '03',
       title: 'Dev Portfolio Engine',
-      subtitle: 'Kiến trúc Xuất Tĩnh & Thiết kế Song ngữ',
-      description: 'Portfolio cá nhân xây dựng bằng Next.js 16, React 19 và Tailwind CSS v4, biên dịch tĩnh SSG hoàn toàn và triển khai tự động qua GitHub Actions.',
+      subtitle: 'Kiến trúc Xuất Tĩnh & Giao diện Tối Đa nền tảng',
+      description: 'Portfolio cá nhân tông tối Abyssal Void xây dựng bằng Next.js 16, React 19 và Tailwind CSS v4, biên dịch tĩnh SSG hoàn toàn kèm metadata OpenGraph/PWA/SEO đa nền tảng và triển khai tự động qua GitHub Actions.',
       tags: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Lenis', 'Motion', 'GitHub Actions', 'GitHub Pages'],
       demoUrl: 'https://soodthin.github.io/dev-portfolio/',
       githubUrl: 'https://github.com/soodthin/dev-portfolio',
@@ -838,14 +838,14 @@ export const portfolioDataVi: PortfolioData = {
       ],
       keyHighlights: [
         'Xuất tĩnh Static Export: Tương thích hoàn toàn với output: export của Next.js và tự động ghép subpath GitHub Pages qua getAssetPath.',
-        'Kiểu chữ & Chủ đề Song ngữ: Kết hợp Newsreader, Be Vietnam Pro và JetBrains Mono đầy đủ dấu tiếng Việt với 2 chế độ Sáng/Tối đạt chuẩn tương phản.',
+        'Kiểu chữ Song ngữ & Bảng màu Abyssal Void: Kết hợp Newsreader, Be Vietnam Pro và JetBrains Mono đầy đủ dấu tiếng Việt trên chủ đề tối Abyssal Void (#03060C) đạt chuẩn tương phản WCAG AA/AAA.',
         'Chuyển động Tối ưu GPU: Sử dụng motion/react và Lenis cuộn mượt, tự động tạm dừng khi mở modal và tôn trọng cài đặt giảm chuyển động.',
         'Dữ liệu Tập trung: Quản lý đồng bộ song ngữ EN/VI với TypeScript strict, không có chuỗi văn bản gán cứng.',
       ],
       architectureNotes: [
-        'Hệ thống token Tailwind CSS v4 @theme cho 2 chế độ Sáng/Tối.',
-        'Script đồng bộ dark mode trước khi render giúp tránh chớp giao diện.',
-        'Quy trình CI/CD triển khai tự động lên GitHub Pages.',
+        'Hệ thống token @theme Tailwind CSS v4 cho bảng màu tối độc tôn Abyssal Void (#03060C).',
+        'Bố cục đa nền tảng (mobile, tablet, desktop) hỗ trợ safe-area, 100dvh và thẻ html.dark đồng bộ ngay từ HTML tĩnh.',
+        'Metadata OpenGraph/Twitter/PWA/JSON-LD đa nền tảng và quy trình CI/CD triển khai tự động lên GitHub Pages.',
       ],
     },
   ],

@@ -8,6 +8,7 @@ import { usePortfolio } from '@/components/providers/PortfolioProvider';
 import { MagneticButton } from '@/components/motion/MagneticButton';
 import { SaigonLiveClock } from '@/components/ui/SaigonLiveClock';
 import { ScrollDepthWrapper } from '@/components/motion/ScrollDepthWrapper';
+import { getAssetPath } from '@/lib/asset';
 
 interface DepthStar {
   x: number;
@@ -60,19 +61,21 @@ function GitHubIcon({ size = 16, className = '' }: { size?: number; className?: 
   );
 }
 
-function getSocialIcon(label: string) {
-  switch (label.toLowerCase()) {
-    case 'linkedin':
-      return <LinkedInIcon size={16} className="shrink-0" />;
-    case 'github':
-      return <GitHubIcon size={16} className="shrink-0" />;
-    case 'email':
-      return <Mail size={16} strokeWidth={1.75} className="shrink-0" />;
-    case 'phone':
-      return <Phone size={16} strokeWidth={1.75} className="shrink-0" />;
-    default:
-      return null;
+function getSocialIcon(url: string) {
+  const lower = url.toLowerCase();
+  if (lower.startsWith('mailto:')) {
+    return <Mail size={16} strokeWidth={1.75} className="shrink-0" />;
   }
+  if (lower.startsWith('tel:')) {
+    return <Phone size={16} strokeWidth={1.75} className="shrink-0" />;
+  }
+  if (lower.includes('github.com')) {
+    return <GitHubIcon size={16} className="shrink-0" />;
+  }
+  if (lower.includes('linkedin.com')) {
+    return <LinkedInIcon size={16} className="shrink-0" />;
+  }
+  return null;
 }
 
 /**
@@ -270,9 +273,21 @@ export function ContactSection() {
 
     const resize = () => {
       const rect = container.getBoundingClientRect();
+      const nextWidth = rect.width;
+      const nextHeight = rect.height;
+      if (nextWidth <= 0 || nextHeight <= 0) return;
+
+      if (
+        stars.length > 0 &&
+        nextWidth === width &&
+        Math.abs(nextHeight - height) <= 140
+      ) {
+        return;
+      }
+
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
+      width = nextWidth;
+      height = nextHeight;
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -386,6 +401,20 @@ export function ContactSection() {
   };
 
   const handlePrintResume = () => {
+    const resumePath = data.profile.resumeUrl?.trim();
+    if (resumePath) {
+      const url = getAssetPath(resumePath);
+      if (typeof window !== 'undefined') {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+      return;
+    }
+
+    showToast(
+      lang === 'vi'
+        ? 'Đang mở hộp thoại in / lưu CV PDF...'
+        : 'Opening print / save as PDF dialog...'
+    );
     if (typeof window !== 'undefined') {
       window.print();
     }
@@ -408,7 +437,7 @@ export function ContactSection() {
     <section
       id="contact"
       ref={sectionRef}
-      className="relative bg-[var(--bg-alt)] chapter-divider-sheen min-h-[75vh] lg:min-h-[85vh] w-full flex flex-col justify-between pt-20 pb-16 md:pt-28 md:pb-24 border-t border-[var(--hairline)] overflow-x-clip"
+      className="relative bg-[var(--bg-alt)] chapter-divider-sheen min-h-[75svh] lg:min-h-[85svh] w-full flex flex-col justify-between pt-20 pb-[calc(4rem+env(safe-area-inset-bottom))] md:pt-28 md:pb-[calc(6rem+env(safe-area-inset-bottom))] border-t border-[var(--hairline)] overflow-x-clip"
     >
       {/* Full-Width Deep Starfield (3-Layer Z-Parallax & Meteors) Canvas Background */}
       <canvas
@@ -451,11 +480,11 @@ export function ContactSection() {
           {/* Unified Horizontal Action Bar: Copy Email + Print Resume | LinkedIn + GitHub + Email + Phone */}
           <div className="flex flex-wrap items-center gap-3.5 sm:gap-4 pt-4 sm:pt-6 no-print">
             {/* Primary Action: Copy Email */}
-            <MagneticButton strength={0.2}>
+            <MagneticButton strength={0.2} className="w-full sm:w-auto">
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[var(--accent-deep)] text-[var(--accent-cta-text)] hover:brightness-110 text-sm font-semibold transition-all cursor-pointer shadow-lg shadow-[var(--accent)]/10 min-w-[144px]"
+                className="w-full inline-flex items-center justify-center gap-2.5 px-7 py-3.5 min-h-[44px] rounded-full bg-[var(--accent-deep)] text-[var(--accent-cta-text)] hover:brightness-110 text-sm font-semibold transition-all cursor-pointer shadow-lg shadow-[var(--accent)]/10 min-w-[144px]"
               >
                 <AnimatePresence mode="wait" initial={false}>
                   {copiedEmail ? (
@@ -488,12 +517,12 @@ export function ContactSection() {
             </MagneticButton>
 
             {/* Secondary Action: Print / Save Resume */}
-            <MagneticButton strength={0.2}>
+            <MagneticButton strength={0.2} className="w-full sm:w-auto">
               <button
                 type="button"
                 onClick={handlePrintResume}
                 title={t.contact.printHint}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-[var(--hairline)] bg-[var(--surface-1)]/90 hover:border-[var(--hairline-strong)] text-[var(--text)] text-sm font-medium transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[44px] rounded-full border border-[var(--hairline)] bg-[var(--surface-1)]/90 hover:border-[var(--hairline-strong)] text-[var(--text)] text-sm font-medium transition-colors cursor-pointer"
               >
                 <Printer size={16} strokeWidth={1.75} className="text-[var(--accent)]" />
                 <span>{t.contact.printResume}</span>
@@ -507,7 +536,7 @@ export function ContactSection() {
             />
 
             {/* Direct Social Channels (LinkedIn, GitHub, Email, Phone) */}
-            <div className="flex flex-wrap items-center gap-3 sm:gap-3.5">
+            <div className="w-full sm:w-auto grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3.5">
               {data.socials.map((soc) => {
                 const isExternal = soc.url.startsWith('http');
                 return (
@@ -516,13 +545,13 @@ export function ContactSection() {
                     href={soc.url}
                     target={isExternal ? '_blank' : undefined}
                     rel={isExternal ? 'noopener noreferrer' : undefined}
-                    className="group inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full border border-[var(--hairline)] bg-[var(--surface-1)]/75 hover:bg-[var(--surface-2)] hover:border-[var(--accent)] text-[var(--text)] text-sm font-medium transition-all duration-200"
+                    className="group inline-flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2.5 px-3.5 sm:px-5 py-3 sm:py-3.5 min-h-[44px] rounded-full border border-[var(--hairline)] bg-[var(--surface-1)]/75 hover:bg-[var(--surface-2)] hover:border-[var(--accent)] text-[var(--text)] text-sm font-medium transition-all duration-200 whitespace-nowrap"
                     title={`${soc.label}: ${soc.handle}`}
                   >
                     <span className="text-[var(--text-muted)] group-hover:text-[var(--accent)] group-hover:scale-110 transition-all">
-                      {getSocialIcon(soc.label)}
+                      {getSocialIcon(soc.url)}
                     </span>
-                    <span className="font-serif font-semibold text-sm group-hover:text-[var(--accent)] transition-colors">
+                    <span className="font-serif font-semibold text-[13px] sm:text-sm group-hover:text-[var(--accent)] transition-colors">
                       {soc.label}
                     </span>
                     {isExternal && (
