@@ -465,36 +465,35 @@ export function FlexiConnectShowcase({
                   </div>
                 </div>
 
-                <div className="mt-3 flex items-center justify-center gap-4">
-                  <button
-                    type="button"
-                    onClick={() => step(-1)}
-                    aria-label={prevLabel}
-                    className="w-11 h-11 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-1)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-                  >
-                    <ChevronLeft size={18} aria-hidden="true" />
-                  </button>
-
-                  <span
-                    aria-hidden="true"
-                    className="font-mono text-xs tabular-nums text-[var(--text-muted)] min-w-[56px] text-center"
-                  >
-                    {String(activeIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-                  </span>
-
-                  <button
-                    type="button"
-                    onClick={() => step(1)}
-                    aria-label={nextLabel}
-                    className="w-11 h-11 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-1)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-                  >
-                    <ChevronRight size={18} aria-hidden="true" />
-                  </button>
-                </div>
               </div>
             </div>
 
             <div className="w-full lg:w-72 xl:w-80 shrink-0 order-3 lg:border-l lg:border-[var(--hairline)] lg:pl-6">
+              <div className="flex items-center gap-3 mb-2.5">
+                <span className="font-mono text-xs sm:text-[13px] text-[var(--accent)] tabular-nums">
+                  {String(activeIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+                </span>
+
+                <div className="hidden sm:flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => step(-1)}
+                    aria-label={prevLabel}
+                    className="w-7 h-7 inline-flex items-center justify-center rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-1)] text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                  >
+                    <ChevronLeft size={14} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => step(1)}
+                    aria-label={nextLabel}
+                    className="w-7 h-7 inline-flex items-center justify-center rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-1)] text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                  >
+                    <ChevronRight size={14} aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeIndex}
@@ -504,9 +503,6 @@ export function FlexiConnectShowcase({
                   transition={{ duration: 0.22, ease: EASE_GLIDE }}
                   className="space-y-2.5"
                 >
-                  <span className="font-mono text-xs sm:text-[13px] text-[var(--accent)] tabular-nums">
-                    {String(activeIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-                  </span>
                   <h4 className="font-serif text-2xl sm:text-[26px] font-bold text-[var(--text)] leading-snug">
                     {cur.title}
                   </h4>
