@@ -468,7 +468,7 @@ export function FlexiConnectShowcase({
               </div>
             </div>
 
-            <div className="w-full lg:w-72 xl:w-80 shrink-0 order-3 lg:border-l lg:border-[var(--hairline)] lg:pl-6">
+            <div className="w-full lg:w-72 xl:w-80 shrink-0 order-3 lg:border-l lg:border-[var(--hairline)] lg:pl-6 min-h-[176px] sm:min-h-[192px] lg:min-h-[220px]">
               <div className="flex items-center gap-3 mb-2.5">
                 <span className="font-mono text-xs sm:text-[13px] text-[var(--accent)] tabular-nums">
                   {String(activeIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
