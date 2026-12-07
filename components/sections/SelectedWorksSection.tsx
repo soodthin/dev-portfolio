@@ -453,11 +453,13 @@ export function SelectedWorksSection({ onOpenLightbox }: SelectedWorksSectionPro
                 {/* Left (6 cols): Multi-Device Composition (Laptop + Tablet + Phone) */}
                 <div className="lg:col-span-6 space-y-4">
                   {/* Device Selector Pill Bar */}
-                  <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 pb-1">
+                  <div className="flex items-center justify-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 pb-1">
                     <button
                       type="button"
                       onClick={() => handleSelectP2Device('laptop')}
-                      className={`inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-0 px-3 py-2 lg:px-2.5 lg:py-1 rounded-full text-xs font-mono whitespace-nowrap transition-all cursor-pointer shrink-0 ${
+                      aria-label={lang === 'vi' ? 'Laptop · Bếp' : 'Laptop · Kitchen'}
+                      title={lang === 'vi' ? 'Laptop · Bếp' : 'Laptop · Kitchen'}
+                      className={`inline-flex items-center justify-center min-h-[44px] min-w-[44px] lg:min-h-0 lg:min-w-0 p-2.5 lg:p-2 rounded-full transition-all cursor-pointer shrink-0 ${
                         p2FocusedDevice === 'laptop'
                           ? 'bg-[var(--accent)] text-white shadow-sm'
                           : p2FocusedDevice === 'none'
@@ -466,7 +468,7 @@ export function SelectedWorksSection({ onOpenLightbox }: SelectedWorksSectionPro
                       }`}
                     >
                       <Laptop
-                        size={12}
+                        size={15}
                         className={
                           p2FocusedDevice === 'laptop'
                             ? 'text-white'
@@ -475,33 +477,34 @@ export function SelectedWorksSection({ onOpenLightbox }: SelectedWorksSectionPro
                               : 'text-[var(--accent)]'
                         }
                       />
-                      <span>{lang === 'vi' ? 'Laptop · Bếp' : 'Laptop · Kitchen'}</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => handleSelectP2Device('tablet')}
-                      className={`inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-0 px-3 py-2 lg:px-2.5 lg:py-1 rounded-full text-xs font-mono whitespace-nowrap transition-all cursor-pointer shrink-0 ${
+                      aria-label="Tablet · Menu"
+                      title="Tablet · Menu"
+                      className={`inline-flex items-center justify-center min-h-[44px] min-w-[44px] lg:min-h-0 lg:min-w-0 p-2.5 lg:p-2 rounded-full transition-all cursor-pointer shrink-0 ${
                         p2FocusedDevice === 'tablet'
                           ? 'bg-[var(--accent)] text-white shadow-sm'
                           : 'border border-[var(--hairline)] bg-[var(--surface-1)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--hairline-strong)]'
                       }`}
                     >
-                      <Tablet size={12} className={p2FocusedDevice === 'tablet' ? 'text-white' : 'text-[var(--accent)]'} />
-                      <span>{lang === 'vi' ? 'Tablet · Menu' : 'Tablet · Menu'}</span>
+                      <Tablet size={15} className={p2FocusedDevice === 'tablet' ? 'text-white' : 'text-[var(--accent)]'} />
                     </button>
 
                     <button
                       type="button"
                       onClick={() => handleSelectP2Device('phone')}
-                      className={`inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-0 px-3 py-2 lg:px-2.5 lg:py-1 rounded-full text-xs font-mono whitespace-nowrap transition-all cursor-pointer shrink-0 ${
+                      aria-label={lang === 'vi' ? 'Điện thoại · App' : 'Phone · App'}
+                      title={lang === 'vi' ? 'Điện thoại · App' : 'Phone · App'}
+                      className={`inline-flex items-center justify-center min-h-[44px] min-w-[44px] lg:min-h-0 lg:min-w-0 p-2.5 lg:p-2 rounded-full transition-all cursor-pointer shrink-0 ${
                         p2FocusedDevice === 'phone'
                           ? 'bg-[var(--accent)] text-white shadow-sm'
                           : 'border border-[var(--hairline)] bg-[var(--surface-1)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--hairline-strong)]'
                       }`}
                     >
-                      <Smartphone size={12} className={p2FocusedDevice === 'phone' ? 'text-white' : 'text-[var(--accent)]'} />
-                      <span>{lang === 'vi' ? 'Điện thoại · App' : 'Phone · App'}</span>
+                      <Smartphone size={15} className={p2FocusedDevice === 'phone' ? 'text-white' : 'text-[var(--accent)]'} />
                     </button>
                   </div>
 

@@ -28,8 +28,8 @@ const PROJECT_FILTERS: ProjectFilterOption[] = [
   { key: 'all', labelEn: 'All', labelVi: 'Tất cả', matchTokens: [] },
   {
     key: 'bw-industrial',
-    labelEn: 'BW Industrial',
-    labelVi: 'BW Industrial',
+    labelEn: 'Finance Data Processing Web',
+    labelVi: 'Finance Data Processing Web',
     matchTokens: ['bw industrial', 'bwid'],
   },
   {

@@ -88,7 +88,7 @@ export const translations: Record<Locale, Translations> = {
     nav: {
       summary: 'Summary',
       experience: 'Experience',
-      works: 'Selected Works',
+      works: 'Projects',
       skills: 'Capabilities',
       education: 'Education',
       contact: 'Contact',
@@ -118,8 +118,8 @@ export const translations: Record<Locale, Translations> = {
       techStackTitle: 'Core Stack',
     },
     works: {
-      eyebrow: 'Work Experience',
-      title: 'Shipped Systems',
+      eyebrow: 'Projects',
+      title: 'Featured Projects',
       subtitle:
         'Three full-stack production systems built for transaction integrity, clear architecture, and measurable outcomes.',
       sourceCodeBtn: 'Source Code',
@@ -202,8 +202,8 @@ export const translations: Record<Locale, Translations> = {
       techStackTitle: 'Công nghệ Ứng dụng',
     },
     works: {
-      eyebrow: 'Dự án Tiêu biểu',
-      title: 'Hệ thống Đã Triển khai',
+      eyebrow: 'Dự án',
+      title: 'Dự án Tiêu biểu',
       subtitle:
         'Ba hệ thống full-stack hoàn chỉnh chú trọng tính toàn vẹn giao dịch, kiến trúc rõ ràng và số liệu thực tế.',
       sourceCodeBtn: 'Mã nguồn',

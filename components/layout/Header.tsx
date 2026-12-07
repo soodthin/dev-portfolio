@@ -10,7 +10,7 @@ import { MagneticButton } from '@/components/motion/MagneticButton';
 const CHAPTER_MAP: Record<string, { number: string; labelEn: string; labelVi: string }> = {
   summary: { number: '01', labelEn: 'Summary', labelVi: 'Tổng quan' },
   experience: { number: '02', labelEn: 'BW Industrial', labelVi: 'BW Industrial' },
-  works: { number: '03', labelEn: 'Selected Works', labelVi: 'Dự án' },
+  works: { number: '03', labelEn: 'Projects', labelVi: 'Dự án' },
   skills: { number: '04', labelEn: 'Technical Matrix', labelVi: 'Ma trận Công nghệ' },
   education: { number: '05', labelEn: 'Education', labelVi: 'Học vấn' },
   contact: { number: '06', labelEn: 'Contact', labelVi: 'Liên hệ' },

@@ -21,6 +21,7 @@ const COMMON_SKILL_CONTEXTS = {
   SQL: [
     { type: 'exp' as const, label: 'BW Industrial Dev JSC (PostgreSQL)' },
     { type: 'project' as const, label: 'FlexiConnect Web (MySQL)' },
+    { type: 'project' as const, label: 'Saigon Savory App (MySQL)' },
   ],
   'Spring Boot': [
     { type: 'project' as const, label: 'FlexiConnect Web' },
@@ -63,6 +64,7 @@ const COMMON_SKILL_CONTEXTS = {
   ],
   MySQL: [
     { type: 'project' as const, label: 'FlexiConnect Web (23 tables)' },
+    { type: 'project' as const, label: 'Saigon Savory App' },
   ],
   Redis: [
     { type: 'exp' as const, label: 'BW Industrial Dev JSC (Caching & SSO)' },
@@ -103,16 +105,18 @@ const COMMON_SKILL_CONTEXTS = {
     { type: 'project' as const, label: 'FlexiConnect Web' },
   ],
   Render: [
+    { type: 'exp' as const, label: 'BW Industrial Dev JSC' },
     { type: 'project' as const, label: 'FlexiConnect Web (Cloud Host)' },
   ],
   'Claude Code': [
-    { type: 'project' as const, label: 'Dev Portfolio Engine' },
     { type: 'exp' as const, label: 'BW Industrial Dev JSC' },
+    { type: 'project' as const, label: 'Saigon Savory App' },
   ],
   Codex: [
-    { type: 'project' as const, label: 'Dev Portfolio Engine' },
+    { type: 'exp' as const, label: 'BW Industrial Dev JSC' },
   ],
   'Antigravity (IDE)': [
+    { type: 'project' as const, label: 'Saigon Savory App' },
     { type: 'project' as const, label: 'Dev Portfolio Engine' },
   ],
   'Prompt Engineering': [
@@ -467,7 +471,7 @@ export const portfolioDataEn: PortfolioData = {
       title: 'Saigon Savory App',
       subtitle: 'Food Delivery & Restaurant Booking App',
       description: 'Cross-platform mobile application combining real-time food delivery ordering, restaurant table reservations, dish customization, and dual-portal kitchen staff management workflows.',
-      tags: ['React Native', 'Expo', 'Python', 'Django REST Framework', 'RESTful API', 'MoMo', 'Stripe', 'Firebase'],
+      tags: ['React Native', 'Expo', 'Python', 'Django REST Framework', 'RESTful API', 'MySQL', 'MoMo', 'Stripe', 'Firebase'],
       githubUrl: 'https://github.com/soodthin/T-Restaurant-App',
       featured: true,
       screenshots: COMMON_PROJECT_SCREENSHOTS.restaurant.map((item) => item.src),
@@ -796,7 +800,7 @@ export const portfolioDataVi: PortfolioData = {
       title: 'Saigon Savory App',
       subtitle: 'Ứng dụng Giao đồ ăn & Đặt bàn Nhà hàng Di động',
       description: 'Ứng dụng di động đa nền tảng kết hợp đặt món giao hàng tận nơi, đặt bàn trước tại nhà hàng, tùy biến khẩu phần và giao diện xử lý đơn hàng chuyên biệt cho đầu bếp.',
-      tags: ['React Native', 'Expo', 'Python', 'Django REST Framework', 'RESTful API', 'MoMo', 'Stripe', 'Firebase'],
+      tags: ['React Native', 'Expo', 'Python', 'Django REST Framework', 'RESTful API', 'MySQL', 'MoMo', 'Stripe', 'Firebase'],
       githubUrl: 'https://github.com/soodthin/T-Restaurant-App',
       featured: true,
       screenshots: COMMON_PROJECT_SCREENSHOTS.restaurant.map((item) => item.src),

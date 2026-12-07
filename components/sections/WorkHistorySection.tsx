@@ -430,35 +430,32 @@ export function WorkHistorySection() {
           </div>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start pt-1 min-h-[270px] sm:min-h-[240px] lg:min-h-[232px]">
-          <div className="w-full sm:w-60 lg:w-56 shrink-0 flex items-center justify-center lg:justify-start lg:self-center">
-            <div className="w-full min-h-[132px] rounded-2xl bg-[var(--surface-1)] border border-[var(--hairline-strong)] shadow-[var(--surface-shadow)] flex flex-col items-center justify-center text-center px-6 py-5 transition-all duration-300">
-              <span className="font-mono text-[11px] text-[var(--accent)] font-semibold tracking-wider">
-                {cur.step} / 0{stages.length}
-              </span>
-              <span className="font-mono text-xl sm:text-2xl font-bold text-[var(--text)] mt-1.5 tabular-nums tracking-tight">
-                {cur.metric}
-              </span>
-              <span className="text-xs text-[var(--text-muted)] mt-1 text-center leading-snug">
-                {cur.name}
-              </span>
+        <div className="pt-1 min-h-[270px] sm:min-h-[240px] lg:min-h-[232px]">
+          <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start lg:items-center">
+            <div className="w-full sm:w-60 lg:w-56 shrink-0 flex items-center justify-center lg:justify-start">
+              <div className="w-full min-h-[132px] rounded-2xl bg-[var(--surface-1)] border border-[var(--hairline-strong)] shadow-[var(--surface-shadow)] flex flex-col items-center justify-center text-center px-6 py-5 transition-all duration-300">
+                <span className="font-mono text-[11px] text-[var(--accent)] font-semibold tracking-wider">
+                  {cur.step} / 0{stages.length}
+                </span>
+                <span className="font-mono text-xl sm:text-2xl font-bold text-[var(--text)] mt-1.5 tabular-nums tracking-tight">
+                  {cur.metric}
+                </span>
+                <span className="text-xs text-[var(--text-muted)] mt-1 text-center leading-snug">
+                  {cur.name}
+                </span>
+              </div>
             </div>
-          </div>
-          <div className="flex-1 min-w-0 space-y-2.5">
-            <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-medium text-[var(--accent)] bg-[var(--surface-2)] border border-[var(--hairline)]">
-                {lang === 'vi' ? `Giai đoạn ${cur.step}` : `Stage ${cur.step}`} · {cur.metric}
-              </span>
+            <div className="flex-1 min-w-0 space-y-2.5">
+              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--text)] tracking-[-0.01em]">
+                {title}
+              </h3>
+              <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+                {body}
+              </p>
+              <p className="font-mono text-xs text-[var(--accent)] pt-0.5">
+                {cur.title} — {cur.detail}
+              </p>
             </div>
-            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--text)] tracking-[-0.01em]">
-              {title}
-            </h3>
-            <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
-              {body}
-            </p>
-            <p className="font-mono text-xs text-[var(--accent)] pt-0.5">
-              {cur.title} — {cur.detail}
-            </p>
           </div>
         </div>
       </ScrollDepthWrapper>
