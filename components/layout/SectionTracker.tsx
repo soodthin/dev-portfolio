@@ -4,15 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { usePortfolio } from '@/components/providers/PortfolioProvider';
 import { useSmoothScroll } from '@/components/providers/SmoothScrollProvider';
-
-const SECTIONS = [
-  { id: 'summary', number: '01', labelEn: 'Summary', labelVi: 'Tổng quan' },
-  { id: 'experience', number: '02', labelEn: 'Experience', labelVi: 'Kinh nghiệm' },
-  { id: 'works', number: '03', labelEn: 'Projects', labelVi: 'Dự án' },
-  { id: 'skills', number: '04', labelEn: 'Capabilities', labelVi: 'Năng lực' },
-  { id: 'education', number: '05', labelEn: 'Education', labelVi: 'Học vấn' },
-  { id: 'contact', number: '06', labelEn: 'Contact', labelVi: 'Liên hệ' },
-];
+import { CHAPTERS } from '@/lib/chapters';
 
 const SCROLL_IDLE_HIDE_MS = 800;
 
@@ -69,7 +61,7 @@ export function SectionTracker() {
       }}
       className="hidden 2xl:flex fixed right-6 top-1/2 z-30 flex-col gap-2 py-2.5 px-1.5 rounded-full bg-[var(--surface-1)] border border-[var(--hairline)] shadow-[var(--surface-shadow)] select-none no-print"
     >
-          {SECTIONS.map((sec) => {
+          {CHAPTERS.map((sec) => {
             const isActive = activeSection === sec.id;
             const label = lang === 'vi' ? sec.labelVi : sec.labelEn;
 

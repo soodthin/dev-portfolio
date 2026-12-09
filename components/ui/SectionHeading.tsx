@@ -37,7 +37,7 @@ export function SectionHeading({
     <div ref={containerRef} className={`relative ${className}`}>
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-end pb-5 sm:pb-6">
         {/* Left: Chapter Index + Eyebrow + Display Title */}
-        <div className={rightElement ? 'lg:col-span-5 xl:col-span-4 space-y-3' : 'lg:col-span-7 space-y-3'}>
+        <div className={rightElement ? 'lg:col-span-6 xl:col-span-5 space-y-3' : 'lg:col-span-7 space-y-3'}>
           <div className="flex items-center gap-3">
             <span className="font-mono text-xs tabular-nums font-semibold text-[var(--accent)]">
               {index}
@@ -54,7 +54,11 @@ export function SectionHeading({
               whileInView={{ y: '0%', opacity: 1 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.75, ease: EASE_OUT_EXPO }}
-              className="font-serif font-semibold text-3xl sm:text-5xl md:text-[3.5rem] tracking-[-0.025em] text-[var(--text)] leading-[1.06]"
+              className={`font-serif font-semibold ${
+                rightElement
+                  ? 'text-3xl sm:text-5xl lg:text-[2.25rem] xl:text-[2.75rem] lg:whitespace-nowrap'
+                  : 'text-3xl sm:text-5xl md:text-[3.5rem]'
+              } tracking-[-0.025em] text-[var(--text)] leading-[1.06]`}
             >
               {title}
             </motion.h2>
@@ -63,7 +67,7 @@ export function SectionHeading({
 
         {/* Right: Custom Element (e.g. Filters) or Subtitle */}
         {rightElement ? (
-          <div className="lg:col-span-7 xl:col-span-8 lg:flex lg:justify-end pb-1">
+          <div className="lg:col-span-6 xl:col-span-7 lg:flex lg:justify-end pb-1">
             {rightElement}
           </div>
         ) : subtitle ? (

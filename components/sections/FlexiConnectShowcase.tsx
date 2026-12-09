@@ -1,11 +1,10 @@
 'use client';
 
 import React, { useEffect, useState, useRef } from 'react';
-import Image from 'next/image';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { usePortfolio } from '@/components/providers/PortfolioProvider';
-import { getAssetPath } from '@/lib/asset';
+import { ResponsiveImg } from '@/components/ui/ResponsiveImg';
 import { GithubIcon } from '@/components/ui/Icons';
 import { TechIcon } from '@/components/ui/TechIcons';
 import { ScrollDepthWrapper } from '@/components/motion/ScrollDepthWrapper';
@@ -327,14 +326,11 @@ export function FlexiConnectShowcase({
                     }}
                     className="w-full aspect-[16/10] rounded-[14px] overflow-hidden border border-[var(--accent)]/60 bg-[var(--surface-1)] relative select-none cursor-pointer shadow-[var(--surface-shadow)]"
                   >
-                    <Image
-                      src={getAssetPath(cur.src)}
+                    <ResponsiveImg
+                      src={cur.src}
                       alt={cur.title}
-                      fill
                       sizes="(max-width: 639px) 92vw, 600px"
-                      unoptimized
-                      priority={activeIndex === 0}
-                      className="object-cover object-top select-none pointer-events-none"
+                      className="w-full h-full object-cover object-top select-none pointer-events-none"
                       style={{ imageRendering: '-webkit-optimize-contrast' }}
                     />
                   </div>
@@ -449,14 +445,11 @@ export function FlexiConnectShowcase({
                               : 'border-[var(--hairline-strong)]'
                           }`}
                         >
-                          <Image
-                            src={getAssetPath(img.src)}
+                          <ResponsiveImg
+                            src={img.src}
                             alt={img.title}
-                            fill
                             sizes="(max-width:1024px) 90vw, 1200px"
-                            unoptimized
-                            priority={idx === 0}
-                            className="object-cover object-top select-none pointer-events-none"
+                            className="w-full h-full object-cover object-top select-none pointer-events-none"
                             style={{ imageRendering: '-webkit-optimize-contrast' }}
                           />
                         </div>

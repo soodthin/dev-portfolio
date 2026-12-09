@@ -130,49 +130,49 @@ const COMMON_SKILL_CONTEXTS = {
 const COMMON_PROJECT_SCREENSHOTS = {
   flexiconnect: [
     {
-      src: '/images/flexiconnect/1-job-search.png',
+      src: '/images/flexiconnect/1-job-search.webp',
       captionEn: 'Dynamic faceted search across locations, categories, and salary ranges with real-time query optimization.',
       captionVi: 'Bộ lọc và tìm kiếm việc làm đa tiêu chí theo địa điểm, ngành nghề và mức lương với truy vấn tối ưu thời gian thực.',
       title: 'Job Search & Filter Engine',
     },
     {
-      src: '/images/flexiconnect/2-job-detail-map.png',
+      src: '/images/flexiconnect/2-job-detail-map.webp',
       captionEn: 'Interactive vacancy specification with Leaflet job map and OSM Nominatim geocoding fallback.',
       captionVi: 'Chi tiết vị trí tuyển dụng tích hợp bản đồ Leaflet định vị địa lý OSM Nominatim tương tác.',
       title: 'Job Detail & Interactive Location Map',
     },
     {
-      src: '/images/flexiconnect/3-candidate-profile.png',
+      src: '/images/flexiconnect/3-candidate-profile.webp',
       captionEn: 'Candidate profile with Cloudinary CV upload and automated CV section parsing synced into application records.',
       captionVi: 'Hồ sơ ứng viên tích hợp tải CV lên Cloudinary và tự động bóc tách các mục trong CV đồng bộ vào hồ sơ.',
       title: 'Candidate Profile & CV Storage',
     },
     {
-      src: '/images/flexiconnect/4-ai-interview.png',
+      src: '/images/flexiconnect/4-ai-interview.webp',
       captionEn: 'Turn-based mock interview workflow powered by n8n AI webhooks scored across 4 core competencies.',
       captionVi: 'Quy trình mô phỏng phỏng vấn thử theo lượt qua n8n AI webhook chấm điểm trên 4 tiêu chí năng lực.',
       title: 'AI Mock Interview Module',
     },
     {
-      src: '/images/flexiconnect/5-ai-feedback.png',
+      src: '/images/flexiconnect/5-ai-feedback.webp',
       captionEn: 'Granular evaluation report analyzing communication, technical depth, and actionable growth feedback across 4 metrics.',
       captionVi: 'Báo cáo đánh giá chi tiết phân tích độ sâu kỹ thuật, khả năng giao tiếp và gợi ý cải thiện trên 4 tiêu chí.',
       title: 'AI Evaluation & Performance Scoring',
     },
     {
-      src: '/images/flexiconnect/6-admin-dashboard.png',
+      src: '/images/flexiconnect/6-admin-dashboard.webp',
       captionEn: 'Role-based administrative controls with Pageable pagination for users, jobs, and transactions.',
       captionVi: 'Cổng quản trị phân quyền đa cấp, phân trang dữ liệu người dùng, bài đăng và giao dịch.',
       title: 'Enterprise Administration Portal',
     },
     {
-      src: '/images/flexiconnect/7-post-job.png',
+      src: '/images/flexiconnect/7-post-job.webp',
       captionEn: 'Employer portal to draft vacancies, manage applicant pipelines, and track job analytics.',
       captionVi: 'Giao diện nhà tuyển dụng đăng tin, quản lý hồ sơ ứng viên và theo dõi thống kê hiệu suất.',
       title: 'Employer Job Publishing Portal',
     },
     {
-      src: '/images/flexiconnect/8-auth-portal.png',
+      src: '/images/flexiconnect/8-auth-portal.webp',
       captionEn: 'Multi-role JWT login gateway with BCrypt password hashing and session authorization.',
       captionVi: 'Cổng xác thực đa vai trò Spring Security với mã hóa BCrypt và phân quyền phiên bằng JWT.',
       title: 'Spring Security & JWT Authentication',
@@ -180,37 +180,37 @@ const COMMON_PROJECT_SCREENSHOTS = {
   ],
   restaurant: [
     {
-      src: '/images/restaurant/1-menu-home.jpg',
+      src: '/images/restaurant/1-menu-home.webp',
       captionEn: 'Categorized menu browsing with price filtering, dish comparisons, and chef specials.',
       captionVi: 'Khám phá thực đơn theo danh mục, lọc theo mức giá, so sánh món ăn và gợi ý từ đầu bếp.',
       title: 'Interactive Menu & Dish Discovery',
     },
     {
-      src: '/images/restaurant/2-dish-detail.png',
+      src: '/images/restaurant/2-dish-detail.webp',
       captionEn: 'Customizable meal options, dietary preferences, ingredient notes, and review scores.',
       captionVi: 'Tùy chọn khẩu phần, yêu cầu chế biến theo khẩu vị và điểm xếp hạng thực tế.',
       title: 'Dish Customization & Portions',
     },
     {
-      src: '/images/restaurant/3-cart-checkout.png',
+      src: '/images/restaurant/3-cart-checkout.webp',
       captionEn: 'Dual-mode ordering supporting immediate delivery and advance dining table reservation.',
       captionVi: 'Đặt hàng linh hoạt hai chế độ: giao hàng tận nơi hoặc đặt bàn trước tại nhà hàng.',
       title: 'Cart & Table Reservation Engine',
     },
     {
-      src: '/images/restaurant/4-order-momo.png',
+      src: '/images/restaurant/4-order-momo.webp',
       captionEn: 'Deep payment integration with MoMo e-wallet and Stripe with automated webhook verification.',
       captionVi: 'Tích hợp cổng thanh toán ví điện tử MoMo và Stripe qua webhook xác thực tự động.',
       title: 'Automated MoMo & Stripe Checkout',
     },
     {
-      src: '/images/restaurant/5-reviews.png',
+      src: '/images/restaurant/5-reviews.webp',
       captionEn: 'Transparent customer rating and photo feedback system linked directly to completed orders.',
       captionVi: 'Hệ thống xếp hạng và phản hồi ảnh thực tế gắn liền với đơn hàng đã hoàn tất.',
       title: 'Verified Customer Reviews',
     },
     {
-      src: '/images/restaurant/6-auth-login.png',
+      src: '/images/restaurant/6-auth-login.webp',
       captionEn: 'Secure mobile login directing users to customer booking flow or kitchen staff order fulfillment.',
       captionVi: 'Xác thực di động phân luồng cho khách đặt hàng và nhân viên bếp theo dõi đơn thực tế.',
       title: 'Dual-Role Customer & Kitchen Access',
@@ -222,17 +222,16 @@ export const portfolioDataEn: PortfolioData = {
   profile: {
     name: 'Thai Do Thinh',
     title: 'Software Engineer · FinTech Automation',
-    roleDescription: 'Final-year Computer Science student with backend and full-stack experience in Python, Java, and TypeScript. During a 6-month internship at BW Industrial, built automated pipelines with FastAPI, PostgreSQL, Redis, and Docker that cut manual work from 1 day to 2 hours. Skilled in RESTful APIs, unit testing, and AI workflows, eager to build scalable, real-world software.',
+    roleDescription: 'Computer Science student graduating Dec 2026 with backend and full-stack experience in Python, Java, and TypeScript. During a 6-month internship at BW Industrial, built automated pipelines with FastAPI, PostgreSQL, Redis, and Docker that cut manual work from 1 day to 2 hours. Skilled in RESTful APIs, unit testing, and AI workflows, eager to build scalable, real-world software.',
     statusText: 'Available for Software Engineering Roles · Ho Chi Minh City',
     location: 'Ho Chi Minh City, Vietnam (GMT+7)',
     email: 'thinhthai963@gmail.com',
     phone: '(+84) 869 922 096',
-    // resumeUrl: Set to a static PDF path (e.g., '/docs/version2.1.pdf') when hosted.
-    // When left empty (""), the Resume CTA triggers window.print() with a 2-page print stylesheet.
-    resumeUrl: '',
+    // Static CV PDF served from public/docs/cv.pdf (prefixed via getAssetPath in components).
+    resumeUrl: '/docs/cv.pdf',
     avatarUrl: '/images/avatar-cutout.webp', // Switch back to '/images/avatar.png' if WebP not yet generated
     aboutParagraphs: [
-      'I am a final-year Computer Science student at Ho Chi Minh City Open University with backend and full-stack engineering experience across Python, Java, and TypeScript.',
+      'I am a Computer Science student graduating Dec 2026 at Ho Chi Minh City Open University with backend and full-stack engineering experience across Python, Java, and TypeScript.',
       'During my 6-month internship at BW Industrial Development Joint Stock Company, I built automated financial pipelines with FastAPI, PostgreSQL, Redis, and Docker that cut manual statement processing and reconciliation from 1 day to 2 hours. Skilled in high-concurrency RESTful APIs, unit testing with JUnit 5/Mockito, and AI workflows, I am eager to build scalable, real-world software.',
     ],
     meta: {
@@ -258,7 +257,7 @@ export const portfolioDataEn: PortfolioData = {
     {
       value: 104,
       suffix: '+',
-      label: 'Production REST APIs',
+      label: 'REST APIs Built',
       description: '78 FlexiConnect Spring Boot, 26 Saigon Savory Django REST, and BWID FastAPI endpoints.',
     },
     {
@@ -273,9 +272,9 @@ export const portfolioDataEn: PortfolioData = {
     school: 'Ho Chi Minh City Open University (HCMCOU)',
     degree: 'Bachelor of Science in Computer Science',
     major: 'Computer Science',
-    period: 'Oct 2022 — Dec 2026 (Expected)',
+    period: 'Oct 2022 — Dec 2026 · Degree awarded Jan 2027',
     gpa: 'Good Standing',
-    status: 'Final Year Senior',
+    status: 'Graduating Dec 2026',
     coursework: [
       'Software Engineering',
       'Web System Development',
@@ -553,15 +552,15 @@ export const portfolioDataVi: PortfolioData = {
   profile: {
     name: 'Thái Đỗ Thịnh',
     title: 'Kỹ sư Phần mềm · Tự động hóa FinTech',
-    roleDescription: 'Sinh viên năm cuối ngành Khoa học Máy tính có kinh nghiệm backend và full-stack với Python, Java và TypeScript. Trong kỳ thực tập 6 tháng tại BW Industrial, đã xây dựng các đường ống tự động hóa bằng FastAPI, PostgreSQL, Redis và Docker giúp cắt giảm thời gian xử lý thủ công từ 1 ngày xuống còn 2 giờ. Thành thạo RESTful API, unit testing và quy trình AI, sẵn sàng xây dựng các hệ thống phần mềm thực tế, tối ưu và mở rộng.',
+    roleDescription: 'Sinh viên ngành Khoa học Máy tính tốt nghiệp 12/2026 có kinh nghiệm backend và full-stack với Python, Java và TypeScript. Trong kỳ thực tập 6 tháng tại BW Industrial, đã xây dựng các đường ống tự động hóa bằng FastAPI, PostgreSQL, Redis và Docker giúp cắt giảm thời gian xử lý thủ công từ 1 ngày xuống còn 2 giờ. Thành thạo RESTful API, unit testing và quy trình AI, sẵn sàng xây dựng các hệ thống phần mềm thực tế, tối ưu và mở rộng.',
     statusText: 'Sẵn sàng cho vị trí Kỹ sư Phần mềm · TP. Hồ Chí Minh',
     location: 'TP. Hồ Chí Minh, Việt Nam (GMT+7)',
     email: 'thinhthai963@gmail.com',
     phone: '(+84) 869 922 096',
-    resumeUrl: '',
+    resumeUrl: '/docs/cv.pdf',
     avatarUrl: '/images/avatar-cutout.webp', // Giữ '/images/avatar.png' nếu chưa chuyển sang WebP
     aboutParagraphs: [
-      'Tôi là sinh viên năm cuối chuyên ngành Khoa học Máy tính tại Trường Đại học Mở TP. Hồ Chí Minh với kinh nghiệm kỹ thuật backend và full-stack thực tế trên Python, Java và TypeScript.',
+      'Tôi là sinh viên chuyên ngành Khoa học Máy tính tốt nghiệp 12/2026 tại Trường Đại học Mở TP. Hồ Chí Minh với kinh nghiệm kỹ thuật backend và full-stack thực tế trên Python, Java và TypeScript.',
       'Trong kỳ thực tập 6 tháng tại Công ty Cổ phần Phát triển Công nghiệp BW, tôi trực tiếp xây dựng các đường ống tự động hóa tài chính bằng FastAPI, PostgreSQL, Redis và Docker, giúp rút ngắn thời gian xử lý và đối soát sao kê từ 1 ngày làm việc xuống còn 2 giờ. Tôi kết hợp nền tảng kỹ thuật vững vàng với các quy trình AI hiện đại để phát triển phần mềm tin cậy, chuẩn mực và sẵn sàng mở rộng.',
     ],
     meta: {
@@ -587,7 +586,7 @@ export const portfolioDataVi: PortfolioData = {
     {
       value: 104,
       suffix: '+',
-      label: 'REST API Production',
+      label: 'REST API đã xây dựng',
       description: '78 endpoint FlexiConnect Spring Boot, 26 endpoint Saigon Savory Django REST và hệ thống BWID FastAPI.',
     },
     {
@@ -602,9 +601,9 @@ export const portfolioDataVi: PortfolioData = {
     school: 'Trường Đại học Mở TP. Hồ Chí Minh (HCMCOU)',
     degree: 'Cử nhân Khoa học Máy tính',
     major: 'Khoa học Máy tính',
-    period: 'Tháng 10/2022 — Tháng 12/2026 (Dự kiến)',
+    period: 'Tháng 10/2022 — Tháng 12/2026 · Nhận bằng tháng 01/2027',
     gpa: 'Khá Giỏi',
-    status: 'Sinh viên năm cuối',
+    status: 'Tốt nghiệp 12/2026',
     coursework: [
       'Kỹ thuật Phần mềm',
       'Phát triển Hệ thống Web',

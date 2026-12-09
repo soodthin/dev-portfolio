@@ -6,17 +6,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { usePortfolio } from '@/components/providers/PortfolioProvider';
 import { useSmoothScroll } from '@/components/providers/SmoothScrollProvider';
 import { MagneticButton } from '@/components/motion/MagneticButton';
-
-const CHAPTER_MAP: Record<string, { number: string; labelEn: string; labelVi: string }> = {
-  summary: { number: '01', labelEn: 'Summary', labelVi: 'Tổng quan' },
-  experience: { number: '02', labelEn: 'BW Industrial', labelVi: 'BW Industrial' },
-  works: { number: '03', labelEn: 'Projects', labelVi: 'Dự án' },
-  skills: { number: '04', labelEn: 'Technical Matrix', labelVi: 'Ma trận Công nghệ' },
-  education: { number: '05', labelEn: 'Education', labelVi: 'Học vấn' },
-  contact: { number: '06', labelEn: 'Contact', labelVi: 'Liên hệ' },
-};
-
-const CHAPTER_IDS = ['summary', 'experience', 'works', 'skills', 'education', 'contact'] as const;
+import { CHAPTERS, CHAPTER_MAP, type ChapterId } from '@/lib/chapters';
 
 function setBodyOverflow(value: string) {
   if (typeof document !== 'undefined') {
@@ -183,7 +173,7 @@ export function Header() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-[46] pt-[env(safe-area-inset-top)] h-[calc(4rem+env(safe-area-inset-top))] bg-[var(--bg)]/75 backdrop-blur-md border-b border-[var(--hairline)] transition-colors">
+      <header className="fixed top-0 left-0 right-0 z-[46] pt-[env(safe-area-inset-top)] h-[calc(4rem+env(safe-area-inset-top))] bg-[var(--bg)]/95 md:bg-[var(--bg)]/75 md:backdrop-blur-md border-b border-[var(--hairline)] transition-colors">
         <div className="max-w-7xl mx-auto h-full px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
           {/* Left: Clean Brand Identity + Interactive Rolling Chapter Pill */}
           <div className="flex items-center gap-2 min-w-0">
@@ -229,12 +219,12 @@ export function Header() {
                     className="inline-flex items-center gap-2 pl-2.5 border-l border-[var(--hairline)] text-xs text-left whitespace-nowrap"
                   >
                     <span className="font-mono text-[11px] font-semibold text-[var(--accent)] tabular-nums">
-                      {CHAPTER_MAP[activeSection]?.number || '01'}
+                      {CHAPTER_MAP[activeSection as ChapterId]?.number || '01'}
                     </span>
                     <span className="text-[var(--text-muted)]">
                       {lang === 'vi'
-                        ? CHAPTER_MAP[activeSection]?.labelVi
-                        : CHAPTER_MAP[activeSection]?.labelEn}
+                        ? CHAPTER_MAP[activeSection as ChapterId]?.headerLabelVi
+                        : CHAPTER_MAP[activeSection as ChapterId]?.headerLabelEn}
                     </span>
                   </motion.div>
                 )}
@@ -247,16 +237,15 @@ export function Header() {
             aria-label={lang === 'vi' ? 'Điều hướng chương' : 'Chapter navigation'}
             className="hidden lg:flex 2xl:hidden items-center gap-1"
           >
-            {CHAPTER_IDS.map((id) => {
-              const chapter = CHAPTER_MAP[id];
-              const isActive = activeSection === id;
-              const label = lang === 'vi' ? chapter.labelVi : chapter.labelEn;
+            {CHAPTERS.map((chapter) => {
+              const isActive = activeSection === chapter.id;
+              const label = lang === 'vi' ? chapter.headerLabelVi : chapter.headerLabelEn;
 
               return (
                 <button
-                  key={id}
+                  key={chapter.id}
                   type="button"
-                  onClick={() => scrollTo(`#${id}`, { offset: -64 })}
+                  onClick={() => scrollTo(`#${chapter.id}`, { offset: -64 })}
                   aria-label={`${chapter.number} · ${label}`}
                   aria-current={isActive ? 'true' : undefined}
                   className={`group relative inline-flex items-center justify-center px-2.5 py-1.5 rounded-full font-mono text-[11px] tabular-nums font-semibold transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
@@ -365,7 +354,7 @@ export function Header() {
               transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
               onClick={dismissMobileMenu}
               aria-hidden="true"
-              className="fixed inset-0 z-[42] lg:hidden bg-[#03060C]/70 backdrop-blur-sm no-print"
+              className="fixed inset-0 z-[42] lg:hidden bg-[#03060C]/90 md:bg-[#03060C]/70 md:backdrop-blur-sm no-print"
             />
 
             <motion.div
@@ -379,7 +368,7 @@ export function Header() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-x-0 top-[calc(4rem+env(safe-area-inset-top))] z-[45] lg:hidden max-h-[calc(100dvh-4rem-env(safe-area-inset-top))] overflow-y-auto bg-[var(--bg)]/95 backdrop-blur-xl border-b border-[var(--hairline)] pb-[env(safe-area-inset-bottom)] shadow-[0_20px_48px_rgba(0,0,0,0.55)] no-print focus:outline-none"
+              className="fixed inset-x-0 top-[calc(4rem+env(safe-area-inset-top))] z-[45] lg:hidden max-h-[calc(100dvh-4rem-env(safe-area-inset-top))] overflow-y-auto bg-[var(--bg)] md:bg-[var(--bg)]/95 md:backdrop-blur-xl border-b border-[var(--hairline)] pb-[env(safe-area-inset-bottom)] shadow-[0_20px_48px_rgba(0,0,0,0.55)] no-print focus:outline-none"
             >
               <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-3">
                 {/* Sheet Header with Explicit Close Button */}
@@ -400,16 +389,15 @@ export function Header() {
                 {/* 6 Chapter Links (#summary to #contact) */}
                 <nav aria-label={lang === 'vi' ? 'Danh sách chương' : 'Chapter list'}>
                   <ul className="space-y-1">
-                    {CHAPTER_IDS.map((id) => {
-                      const chapter = CHAPTER_MAP[id];
-                      const isActive = activeSection === id;
-                      const label = lang === 'vi' ? chapter.labelVi : chapter.labelEn;
+                    {CHAPTERS.map((chapter) => {
+                      const isActive = activeSection === chapter.id;
+                      const label = lang === 'vi' ? chapter.headerLabelVi : chapter.headerLabelEn;
 
                       return (
-                        <li key={id}>
+                        <li key={chapter.id}>
                           <button
                             type="button"
-                            onClick={() => handleMobileChapterSelect(id)}
+                            onClick={() => handleMobileChapterSelect(chapter.id)}
                             aria-current={isActive ? 'true' : undefined}
                             className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-3 text-left transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
                               isActive

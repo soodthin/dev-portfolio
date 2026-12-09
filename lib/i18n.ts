@@ -18,9 +18,23 @@ export interface Translations {
   };
   hero: {
     eyebrow: string;
+    roleHeadline: string;
+    readStoryLabel: string;
+    bioLeadPrefix: string;
+    bioLeadHighlight1: string;
+    bioLeadHighlight2: string;
+    bioLeadAnd: string;
+    bioLeadHighlight3: string;
+    bioLeadSuffix: string;
+    copyEmailTitle: string;
+    copyEmailToastPrefix: string;
+    copyEmailToastSuffix: string;
+    downloadCv: string;
+    downloadCvHint: string;
     viewWork: string;
     contactMe: string;
     metricsCaption: string;
+    metricsAriaLabel: string;
   };
   experience: {
     eyebrow: string;
@@ -42,6 +56,31 @@ export interface Translations {
     viewGallery: string;
     architectureTitle: string;
     specsTitle: string;
+    uiConceptBadge: string;
+    laptopMockup: {
+      windowTitle: string;
+      consoleTitle: string;
+      apiSummary: string;
+      stackLabel: string;
+      modulePortalsTitle: string;
+      modulePortalsDetail: string;
+      modulePaymentsTitle: string;
+      modulePaymentsDetail: string;
+      moduleChatTitle: string;
+      moduleChatDetail: string;
+      moduleAnalyticsTitle: string;
+      moduleAnalyticsDetail: string;
+    };
+    dividerAriaPrefix: string;
+    laptopSelectorLabel: string;
+    tabletSelectorLabel: string;
+    phoneSelectorLabel: string;
+    laptopAriaLabel: string;
+    tabletAriaLabel: string;
+    phoneAriaLabel: string;
+    openFullscreenPreview: string;
+    tabletBadgeLabel: string;
+    phoneBadgeLabel: string;
   };
   capabilities: {
     eyebrow: string;
@@ -72,10 +111,14 @@ export interface Translations {
     eyebrow: string;
     title: string;
     subtitle: string;
+    posterHeadlineLine1: string;
+    posterHeadlineLine2: string;
     copyEmail: string;
     emailCopied: string;
-    printResume: string;
-    printHint: string;
+    copyEmailToastPrefix: string;
+    copyEmailToastSuffix: string;
+    downloadCv: string;
+    downloadCvHint: string;
     saigonTime: string;
     networkTitle: string;
     backToTop: string;
@@ -102,9 +145,23 @@ export const translations: Record<Locale, Translations> = {
     },
     hero: {
       eyebrow: 'Summary',
+      roleHeadline: 'Software Engineer & FinTech Automation',
+      readStoryLabel: 'Background',
+      bioLeadPrefix: 'Computer Science engineer graduating Dec 2026 specializing in',
+      bioLeadHighlight1: 'full-stack systems',
+      bioLeadHighlight2: 'automated financial pipelines',
+      bioLeadAnd: 'and',
+      bioLeadHighlight3: 'high-concurrency RESTful backends',
+      bioLeadSuffix: 'Experienced with Java, Python, TypeScript, Spring Boot, FastAPI, and React.',
+      copyEmailTitle: 'Copy email address',
+      copyEmailToastPrefix: 'Copied',
+      copyEmailToastSuffix: 'to clipboard',
+      downloadCv: 'Download CV',
+      downloadCvHint: 'Open or download CV (PDF)',
       viewWork: 'Work Experience',
       contactMe: 'Get in Touch',
       metricsCaption: 'Engineering Impact',
+      metricsAriaLabel: 'Key metrics',
     },
     experience: {
       eyebrow: 'Work History',
@@ -127,6 +184,31 @@ export const translations: Record<Locale, Translations> = {
       viewGallery: 'Gallery',
       architectureTitle: 'Architecture Highlights',
       specsTitle: 'Technical Stack',
+      uiConceptBadge: 'UI concept',
+      laptopMockup: {
+        windowTitle: 'saigon-savory · django-rest-api',
+        consoleTitle: 'Saigon Savory System',
+        apiSummary: 'Django REST · 26 APIs',
+        stackLabel: 'Python · Django · MySQL',
+        modulePortalsTitle: 'Customer & Kitchen Portals',
+        modulePortalsDetail: 'React Native · Expo',
+        modulePaymentsTitle: 'MoMo & Stripe Webhooks',
+        modulePaymentsDetail: 'Signed Webhook Verification',
+        moduleChatTitle: 'Firebase Real-time Chat',
+        moduleChatDetail: 'Customer ↔ Kitchen',
+        moduleAnalyticsTitle: '90-Day Revenue Analytics',
+        moduleAnalyticsDetail: 'Django ORM · MySQL',
+      },
+      dividerAriaPrefix: 'Divider to project',
+      laptopSelectorLabel: 'Laptop · System',
+      tabletSelectorLabel: 'Tablet · Menu',
+      phoneSelectorLabel: 'Phone · App',
+      laptopAriaLabel: 'Saigon Savory System Architecture Preview (Laptop)',
+      tabletAriaLabel: 'Digital Menu & Table Booking (Tablet)',
+      phoneAriaLabel: 'Customer Mobile App (Smartphone)',
+      openFullscreenPreview: 'Open full-screen preview',
+      tabletBadgeLabel: 'Tablet · Digital Menu',
+      phoneBadgeLabel: 'Phone · Order App',
     },
     capabilities: {
       eyebrow: 'Capabilities',
@@ -157,10 +239,14 @@ export const translations: Record<Locale, Translations> = {
       eyebrow: 'Contact',
       title: 'Start a Conversation',
       subtitle: '',
+      posterHeadlineLine1: 'READY TO ARCHITECT',
+      posterHeadlineLine2: "WHAT'S NEXT.",
       copyEmail: 'Copy Email',
       emailCopied: 'Copied ✓',
-      printResume: 'Print / Save Resume',
-      printHint: 'Formatted for clean 2-page PDF export',
+      copyEmailToastPrefix: 'Copied',
+      copyEmailToastSuffix: 'to clipboard',
+      downloadCv: 'Download CV',
+      downloadCvHint: 'Open or download CV (PDF)',
       saigonTime: 'Ho Chi Minh City',
       networkTitle: 'Direct Channels',
       backToTop: 'Back to top',
@@ -186,9 +272,23 @@ export const translations: Record<Locale, Translations> = {
     },
     hero: {
       eyebrow: 'Tổng quan',
-      viewWork: 'Xem Dự án',
+      roleHeadline: 'Kỹ sư Phần mềm & Tự động hóa FinTech',
+      readStoryLabel: 'Tiểu sử',
+      bioLeadPrefix: 'Kỹ sư Khoa học Máy tính tốt nghiệp 12/2026 chuyên sâu về',
+      bioLeadHighlight1: 'hệ thống full-stack',
+      bioLeadHighlight2: 'đường ống tự động hóa tài chính',
+      bioLeadAnd: 'và',
+      bioLeadHighlight3: 'backend RESTful chịu tải cao',
+      bioLeadSuffix: 'Thành thạo Java, Python, TypeScript, Spring Boot, FastAPI và React.',
+      copyEmailTitle: 'Sao chép email',
+      copyEmailToastPrefix: 'Đã sao chép',
+      copyEmailToastSuffix: 'vào bộ nhớ tạm',
+      downloadCv: 'Tải CV (PDF)',
+      downloadCvHint: 'Mở hoặc tải xuống CV (PDF)',
+      viewWork: 'Kinh nghiệm làm việc',
       contactMe: 'Trao đổi trực tiếp',
       metricsCaption: 'Chỉ số Kỹ thuật',
+      metricsAriaLabel: 'Chỉ số chính',
     },
     experience: {
       eyebrow: 'Kinh nghiệm',
@@ -211,6 +311,31 @@ export const translations: Record<Locale, Translations> = {
       viewGallery: 'Xem ảnh',
       architectureTitle: 'Điểm nhấn Kiến trúc',
       specsTitle: 'Thông số Kỹ thuật',
+      uiConceptBadge: 'Mô phỏng UI',
+      laptopMockup: {
+        windowTitle: 'saigon-savory · django-rest-api',
+        consoleTitle: 'Hệ thống Saigon Savory',
+        apiSummary: 'Django REST · 26 APIs',
+        stackLabel: 'Python · Django · MySQL',
+        modulePortalsTitle: 'Cổng Khách hàng & Bếp',
+        modulePortalsDetail: 'React Native · Expo',
+        modulePaymentsTitle: 'Webhook MoMo & Stripe',
+        modulePaymentsDetail: 'Signed Webhook Verification',
+        moduleChatTitle: 'Chat thời gian thực Firebase',
+        moduleChatDetail: 'Khách hàng ↔ Bếp',
+        moduleAnalyticsTitle: 'Thống kê doanh thu 90 ngày',
+        moduleAnalyticsDetail: 'Django ORM · MySQL',
+      },
+      dividerAriaPrefix: 'Ngăn cách tới dự án',
+      laptopSelectorLabel: 'Laptop · Hệ thống',
+      tabletSelectorLabel: 'Tablet · Thực đơn',
+      phoneSelectorLabel: 'Điện thoại · App',
+      laptopAriaLabel: 'Xem trước Kiến trúc Hệ thống Saigon Savory (Laptop)',
+      tabletAriaLabel: 'Thực đơn số & Đặt bàn (Tablet)',
+      phoneAriaLabel: 'Ứng dụng Khách hàng (Điện thoại)',
+      openFullscreenPreview: 'Phóng to ảnh màn hình',
+      tabletBadgeLabel: 'Tablet · Thực đơn số',
+      phoneBadgeLabel: 'Phone · Đặt món',
     },
     capabilities: {
       eyebrow: 'Năng lực',
@@ -241,10 +366,14 @@ export const translations: Record<Locale, Translations> = {
       eyebrow: 'Liên hệ',
       title: 'Kết nối Trực tiếp',
       subtitle: '',
+      posterHeadlineLine1: 'SẴN SÀNG KIẾN TẠO',
+      posterHeadlineLine2: 'ĐỘT PHÁ MỚI.',
       copyEmail: 'Sao chép Email',
       emailCopied: 'Đã sao chép ✓',
-      printResume: 'In / Lưu CV (PDF)',
-      printHint: 'Định dạng sẵn cho bản in 2 trang gọn gàng',
+      copyEmailToastPrefix: 'Đã sao chép',
+      copyEmailToastSuffix: 'vào bộ nhớ tạm',
+      downloadCv: 'Tải CV (PDF)',
+      downloadCvHint: 'Mở hoặc tải xuống CV (PDF)',
       saigonTime: 'TP. Hồ Chí Minh',
       networkTitle: 'Kênh Liên hệ',
       backToTop: 'Lên đầu trang',

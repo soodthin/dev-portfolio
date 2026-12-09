@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useRef, useState, useCallback } from 'react';
 import Lenis from 'lenis';
+import { AnchorEntry, SNAP_ANCHORS, JUMP_ALIAS_MAP } from '@/lib/chapters';
 
 interface SmoothScrollContextValue {
   lenis: Lenis | null;
@@ -16,12 +17,6 @@ const SmoothScrollContext = createContext<SmoothScrollContextValue>({
   startScroll: () => {},
   scrollTo: () => {},
 });
-
-interface AnchorEntry {
-  selector: string;
-  offset: number;
-  offsetMode?: 'project' | 'header';
-}
 
 const DEFAULT_HEADER_HEIGHT = 64;
 
@@ -46,29 +41,6 @@ function resolveAnchorOffset(entry: AnchorEntry): number {
   }
   return entry.offset;
 }
-
-const SNAP_ANCHORS: AnchorEntry[] = [
-  { selector: '#summary', offset: 0 },
-  { selector: '#experience', offset: -24 },
-  { selector: '#project-01', offset: -92, offsetMode: 'project' },
-  { selector: '#project-02', offset: -92, offsetMode: 'project' },
-  { selector: '#project-03', offset: -92, offsetMode: 'project' },
-  { selector: '#skills', offset: -44 },
-  { selector: '#education', offset: -64, offsetMode: 'header' },
-  { selector: '#contact', offset: -20 },
-];
-
-const JUMP_ALIAS_MAP: Record<string, AnchorEntry> = {
-  '#summary': { selector: '#summary', offset: 0 },
-  '#experience': { selector: '#experience', offset: -24 },
-  '#works': { selector: '#project-01', offset: -92, offsetMode: 'project' },
-  '#project-01': { selector: '#project-01', offset: -92, offsetMode: 'project' },
-  '#project-02': { selector: '#project-02', offset: -92, offsetMode: 'project' },
-  '#project-03': { selector: '#project-03', offset: -92, offsetMode: 'project' },
-  '#skills': { selector: '#skills', offset: -44 },
-  '#education': { selector: '#education', offset: -64, offsetMode: 'header' },
-  '#contact': { selector: '#contact', offset: -20 },
-};
 
 function getLayoutTop(el: HTMLElement): number {
   let top = 0;

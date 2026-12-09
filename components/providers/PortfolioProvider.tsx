@@ -4,6 +4,7 @@ import React, { createContext, useContext, useEffect, useState, useMemo, useCall
 import { Locale, PortfolioData } from '@/types/portfolio';
 import { portfolioData } from '@/data/portfolio-data';
 import { translations, Translations } from '@/lib/i18n';
+import { TRACKED_SECTION_IDS } from '@/lib/chapters';
 
 export interface ToastState {
   id: number;
@@ -25,8 +26,6 @@ interface PortfolioContextValue {
 
 const PortfolioContext = createContext<PortfolioContextValue | null>(null);
 
-const TRACKED_SECTIONS = ['summary', 'experience', 'works', 'skills', 'education', 'contact'];
-
 export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Locale>('en');
   const [activeSection, setActiveSection] = useState<string>('summary');
@@ -43,8 +42,8 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
       }
 
       const scrollPosition = window.scrollY + 220;
-      for (let i = TRACKED_SECTIONS.length - 1; i >= 0; i--) {
-        const id = TRACKED_SECTIONS[i];
+      for (let i = TRACKED_SECTION_IDS.length - 1; i >= 0; i--) {
+        const id = TRACKED_SECTION_IDS[i];
         const section = document.getElementById(id);
         if (!section) continue;
         const sectionTop = section.getBoundingClientRect().top + window.scrollY;

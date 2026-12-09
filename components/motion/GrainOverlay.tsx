@@ -1,6 +1,16 @@
 'use client';
 
+import { useIsMdUp } from '@/lib/hooks/useMediaQuery';
+import { useDeviceCapabilities } from '@/lib/hooks/useCapabilities';
+
 export function GrainOverlay() {
+  const isMdUp = useIsMdUp();
+  const { isCoarsePointer } = useDeviceCapabilities();
+
+  if (!isMdUp || isCoarsePointer) {
+    return null;
+  }
+
   return (
     <div
       aria-hidden="true"

@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
-@theme {
+@theme inline {
   --font-serif: var(--font-newsreader), "Newsreader", "Times New Roman", serif;
-  --font-sans: var(--font-sans), "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: var(--font-be-vietnam), "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --color-bg: var(--bg);
   --color-bg-alt: var(--bg-alt);
@@ -51,7 +51,7 @@ html.dark {
 body {
   background-color: var(--bg);
   color: var(--text);
-  font-family: var(--font-sans);
+  font-family: var(--font-be-vietnam), "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   line-height: 1.625;
   overflow-x: clip;
 }
@@ -208,5 +208,10 @@ body {
   .print-page-break {
     page-break-before: always;
     break-before: page;
+  }
+
+  [style*="opacity"] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

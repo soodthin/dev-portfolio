@@ -39,10 +39,6 @@ export function EducationSection() {
               <p className="text-base font-medium text-[var(--accent)]">
                 {edu.degree}
               </p>
-
-              <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                {edu.major}
-              </p>
             </div>
 
             {/* Language Proficiencies */}

@@ -1,38 +1,11 @@
 'use client';
 
-import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { usePortfolio } from '@/components/providers/PortfolioProvider';
 import { ScrollDepthWrapper } from '@/components/motion/ScrollDepthWrapper';
 import { TechIcon } from '@/components/ui/TechIcons';
-
-function subscribeIsMdUp(callback: () => void): () => void {
-  const mql = window.matchMedia('(min-width: 768px)');
-  mql.addEventListener('change', callback);
-  return () => mql.removeEventListener('change', callback);
-}
-
-function getIsMdUp(): boolean {
-  return window.matchMedia('(min-width: 768px)').matches;
-}
-
-function useIsMdUp(): boolean {
-  return useSyncExternalStore(subscribeIsMdUp, getIsMdUp, () => false);
-}
-
-function subscribeReducedMotion(callback: () => void): () => void {
-  const mql = window.matchMedia('(prefers-reduced-motion: reduce)');
-  mql.addEventListener('change', callback);
-  return () => mql.removeEventListener('change', callback);
-}
-
-function getReducedMotion(): boolean {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-
-function usePrefersReducedMotion(): boolean {
-  return useSyncExternalStore(subscribeReducedMotion, getReducedMotion, () => false);
-}
+import { useIsMdUp, usePrefersReducedMotion } from '@/lib/hooks/useMediaQuery';
 
 const RIVER_PATH =
   'M 76 168 C 190 42, 278 46, 336 135 C 396 226, 488 224, 558 108 C 624 8, 718 24, 782 138 C 842 228, 916 202, 968 98';
@@ -51,7 +24,7 @@ const INITIAL_PATH_LEN = 1139.7;
  * Variant 01 — Classic Sinuous River (2 hạt dữ liệu chạy 60fps trên đường cong Bezier)
  */
 export function WorkHistorySection() {
-  const { data, t, lang } = usePortfolio();
+  const { data, t } = usePortfolio();
   const isMdUp = useIsMdUp();
   const prefersReducedMotion = usePrefersReducedMotion();
   const experience = data.experiences[0];

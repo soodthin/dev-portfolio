@@ -1,13 +1,14 @@
 'use client';
 
-import React, { useState, useRef, useSyncExternalStore } from 'react';
-import Image from 'next/image';
+import React, { useState, useRef } from 'react';
 import { ExternalLink, Laptop, Tablet, Smartphone } from 'lucide-react';
 import { FlexiConnectShowcase } from '@/components/sections/FlexiConnectShowcase';
-import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from 'motion/react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
 import { usePortfolio } from '@/components/providers/PortfolioProvider';
+import { useIsSmUp, useIsMdUp, usePrefersReducedMotion } from '@/lib/hooks/useMediaQuery';
+import type { Translations } from '@/lib/i18n';
 import { ProjectImage } from '@/types/portfolio';
-import { getAssetPath } from '@/lib/asset';
+import { ResponsiveImg } from '@/components/ui/ResponsiveImg';
 import { GithubIcon } from '@/components/ui/Icons';
 import { SpotlightSurface } from '@/components/ui/SpotlightSurface';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -16,30 +17,6 @@ import { MagneticButton } from '@/components/motion/MagneticButton';
 import { ScrollDepthWrapper } from '@/components/motion/ScrollDepthWrapper';
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
-function useIsDesktop(): boolean {
-  return useSyncExternalStore(
-    (callback) => {
-      const mql = window.matchMedia('(min-width: 768px)');
-      mql.addEventListener('change', callback);
-      return () => mql.removeEventListener('change', callback);
-    },
-    () => window.matchMedia('(min-width: 768px)').matches,
-    () => false
-  );
-}
-
-function useIsSmUp(): boolean {
-  return useSyncExternalStore(
-    (callback) => {
-      const mql = window.matchMedia('(min-width: 640px)');
-      mql.addEventListener('change', callback);
-      return () => mql.removeEventListener('change', callback);
-    },
-    () => window.matchMedia('(min-width: 640px)').matches,
-    () => false
-  );
-}
 
 function parseHighlight(raw: string): { title: string; body: string } {
   const colonIdx = raw.indexOf(':');
@@ -79,12 +56,20 @@ interface HighlightExplorerProps {
  * Architectural separator between featured projects.
  * Features a dual gradient hairline beam with a glowing junction node and index badge.
  */
-function ProjectDivider({ number, label }: { number: string; label: string }) {
+function ProjectDivider({
+  number,
+  label,
+  ariaPrefix,
+}: {
+  number: string;
+  label: string;
+  ariaPrefix: string;
+}) {
   return (
     <div
       className="relative w-full py-4 flex items-center justify-center select-none"
       role="separator"
-      aria-label={`Divider to project ${number}`}
+      aria-label={`${ariaPrefix} ${number}`}
     >
       {/* Left beam with gradient fade */}
       <div className="flex-1 h-px bg-gradient-to-r from-transparent via-[var(--hairline-strong)] to-[var(--accent)]/50" />
@@ -196,7 +181,9 @@ function HighlightExplorer({
   );
 }
 
-function KitchenDispatchLaptopMockup({ lang }: { lang: 'en' | 'vi' }) {
+function KitchenDispatchLaptopMockup({ works }: { works: Translations['works'] }) {
+  const { laptopMockup } = works;
+
   return (
     <>
       {/* Laptop Screen Bezel */}
@@ -207,88 +194,79 @@ function KitchenDispatchLaptopMockup({ lang }: { lang: 'en' | 'vi' }) {
         {/* Display Inner Canvas */}
         <div className="relative aspect-[16/10] w-full rounded-t-md sm:rounded-t-lg overflow-hidden bg-[#0A0E14] flex flex-col border border-white/5">
           {/* macOS Title Bar */}
-          <div className="h-6 sm:h-7 px-2.5 bg-[#121822] border-b border-white/10 flex items-center justify-between shrink-0">
-            <div className="flex items-center gap-1.5">
+          <div className="h-6 sm:h-7 px-2.5 bg-[#121822] border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 shrink-0">
               <span className="w-2 h-2 rounded-full bg-[#FF5F56]/80" />
               <span className="w-2 h-2 rounded-full bg-[#FFBD2E]/80" />
               <span className="w-2 h-2 rounded-full bg-[#27C93F]/80" />
             </div>
-            <div className="px-2 py-0.5 rounded bg-[#0A0E14] border border-white/10 font-mono text-[9px] sm:text-[10px] text-slate-400 truncate max-w-[180px] sm:max-w-[220px]">
-              saigonsavory.internal/kitchen-portal
+            <div className="px-2 py-0.5 rounded bg-[#0A0E14] border border-white/10 font-mono text-[9px] sm:text-[10px] text-slate-300 truncate max-w-[175px] sm:max-w-[230px]">
+              {laptopMockup.windowTitle}
             </div>
-            <div className="flex items-center gap-1 text-[9px] font-mono text-emerald-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-              <span className="hidden sm:inline">14 Tables</span>
-            </div>
+            <span className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 font-mono text-[8px] sm:text-[9px] text-slate-300 shrink-0">
+              {works.uiConceptBadge}
+            </span>
           </div>
 
-          {/* Kitchen Dashboard Content */}
-          <div className="p-2 sm:p-3 flex-1 flex flex-col justify-between text-left font-sans overflow-hidden">
-            <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
-              <div>
-                <div className="text-[10px] sm:text-[11px] font-bold text-white tracking-wide uppercase">
-                  {lang === 'vi' ? 'ĐIỀU PHỐI BẾP & ĐƠN HÀNG' : 'KITCHEN DISPATCH CONSOLE'}
+          {/* System Architecture Overview Content */}
+          <div className="p-2 sm:p-3 flex-1 min-h-0 flex flex-col justify-between gap-1.5 sm:gap-2 text-left font-sans overflow-hidden">
+            <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-1 sm:pb-1.5 shrink-0">
+              <div className="min-w-0">
+                <div className="text-[9.5px] sm:text-[11px] font-bold text-white tracking-wide leading-tight truncate">
+                  {laptopMockup.consoleTitle}
                 </div>
-                <div className="text-[8px] sm:text-[9px] font-mono text-slate-400">
-                  Django REST · 26 APIs · WebSocket Live
+                <div className="text-[7.5px] sm:text-[9px] font-mono text-slate-400 leading-tight truncate">
+                  {laptopMockup.apiSummary}
                 </div>
               </div>
-              <div className="flex items-center gap-1 font-mono text-[9px]">
-                <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                  18 Active
+              <div className="flex items-center gap-1 font-mono text-[7.5px] sm:text-[9px] shrink-0">
+                <span className="px-1.5 py-0.5 rounded bg-teal-500/15 text-teal-300 border border-teal-500/30">
+                  {laptopMockup.stackLabel}
                 </span>
               </div>
             </div>
 
-            {/* 3 Active Orders Row */}
-            <div className="grid grid-cols-3 gap-1.5 sm:gap-2 my-auto">
-              {/* Order 1 */}
-              <div className="rounded border border-amber-500/30 bg-amber-500/10 p-1.5">
-                <div className="flex items-center justify-between text-[8px] sm:text-[9px] font-mono text-amber-300">
-                  <span>#1048</span>
-                  <span className="text-[7px] sm:text-[8px] px-1 rounded bg-amber-400/20">Bàn 03</span>
+            {/* 4 Honest System Module Cards (2x2 Grid) */}
+            <div className="grid grid-cols-2 gap-1.5 sm:gap-2 flex-1 min-h-0">
+              <div className="rounded border border-teal-500/30 bg-teal-500/10 p-1.5 sm:p-2 flex flex-col justify-between min-w-0">
+                <div className="text-[7px] sm:text-[8px] font-mono text-teal-300 leading-none">01</div>
+                <div className="text-[8.5px] sm:text-[10px] font-semibold text-white leading-tight mt-0.5">
+                  {laptopMockup.modulePortalsTitle}
                 </div>
-                <div className="text-[9px] sm:text-[10px] font-semibold text-white truncate mt-0.5">
-                  Cơm Tấm Sườn
-                </div>
-                <div className="text-[7px] sm:text-[8px] text-amber-200/80 font-mono mt-0.5">
-                  Cooking · 8m
+                <div className="text-[7px] sm:text-[8px] text-teal-200/80 font-mono leading-tight mt-0.5">
+                  {laptopMockup.modulePortalsDetail}
                 </div>
               </div>
 
-              {/* Order 2 */}
-              <div className="rounded border border-teal-500/30 bg-teal-500/10 p-1.5">
-                <div className="flex items-center justify-between text-[8px] sm:text-[9px] font-mono text-teal-300">
-                  <span>#1049</span>
-                  <span className="text-[7px] sm:text-[8px] px-1 rounded bg-teal-400/20">MoMo ✓</span>
+              <div className="rounded border border-sky-500/30 bg-sky-500/10 p-1.5 sm:p-2 flex flex-col justify-between min-w-0">
+                <div className="text-[7px] sm:text-[8px] font-mono text-sky-300 leading-none">02</div>
+                <div className="text-[8.5px] sm:text-[10px] font-semibold text-white leading-tight mt-0.5">
+                  {laptopMockup.modulePaymentsTitle}
                 </div>
-                <div className="text-[9px] sm:text-[10px] font-semibold text-white truncate mt-0.5">
-                  Phở Bò Tái
-                </div>
-                <div className="text-[7px] sm:text-[8px] text-teal-200/80 font-mono mt-0.5">
-                  Ready · Pack
+                <div className="text-[7px] sm:text-[8px] text-sky-200/80 font-mono leading-tight mt-0.5">
+                  {laptopMockup.modulePaymentsDetail}
                 </div>
               </div>
 
-              {/* Order 3 */}
-              <div className="rounded border border-slate-700 bg-slate-800/60 p-1.5">
-                <div className="flex items-center justify-between text-[8px] sm:text-[9px] font-mono text-slate-300">
-                  <span>#1050</span>
-                  <span className="text-[7px] sm:text-[8px] px-1 rounded bg-slate-700">Bàn 07</span>
+              <div className="rounded border border-slate-700 bg-slate-800/60 p-1.5 sm:p-2 flex flex-col justify-between min-w-0">
+                <div className="text-[7px] sm:text-[8px] font-mono text-slate-300 leading-none">03</div>
+                <div className="text-[8.5px] sm:text-[10px] font-semibold text-slate-100 leading-tight mt-0.5">
+                  {laptopMockup.moduleChatTitle}
                 </div>
-                <div className="text-[9px] sm:text-[10px] font-semibold text-slate-200 truncate mt-0.5">
-                  Gỏi Cuốn Tôm
-                </div>
-                <div className="text-[7px] sm:text-[8px] text-emerald-400 font-mono mt-0.5">
-                  Served
+                <div className="text-[7px] sm:text-[8px] text-emerald-400 font-mono leading-tight mt-0.5">
+                  {laptopMockup.moduleChatDetail}
                 </div>
               </div>
-            </div>
 
-            {/* Bottom Telemetry Ticker */}
-            <div className="pt-1 border-t border-white/5 flex items-center justify-between text-[7px] sm:text-[8px] font-mono text-slate-400">
-              <span className="truncate">✓ MoMo & Stripe Webhooks Online (0 errors)</span>
-              <span className="text-[var(--accent)] font-semibold shrink-0">90d Rev +28.4%</span>
+              <div className="rounded border border-amber-500/30 bg-amber-500/10 p-1.5 sm:p-2 flex flex-col justify-between min-w-0">
+                <div className="text-[7px] sm:text-[8px] font-mono text-amber-300 leading-none">04</div>
+                <div className="text-[8.5px] sm:text-[10px] font-semibold text-white leading-tight mt-0.5">
+                  {laptopMockup.moduleAnalyticsTitle}
+                </div>
+                <div className="text-[7px] sm:text-[8px] text-amber-200/80 font-mono leading-tight mt-0.5">
+                  {laptopMockup.moduleAnalyticsDetail}
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -307,9 +285,9 @@ interface SelectedWorksSectionProps {
 }
 
 export function SelectedWorksSection({ onOpenLightbox }: SelectedWorksSectionProps) {
-  const { data, t, lang } = usePortfolio();
-  const prefersReducedMotion = useReducedMotion();
-  const isDesktop = useIsDesktop();
+  const { data, t } = usePortfolio();
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const isDesktop = useIsMdUp();
   const isSmUp = useIsSmUp();
 
   const [, proj2, proj3] = data.projects;
@@ -375,7 +353,7 @@ export function SelectedWorksSection({ onOpenLightbox }: SelectedWorksSectionPro
           {/* ================================================================= */}
           {proj2 && (
             <>
-              <ProjectDivider number={proj2.number} label={proj2.title} />
+              <ProjectDivider number={proj2.number} label={proj2.title} ariaPrefix={t.works.dividerAriaPrefix} />
               <ScrollDepthWrapper sectionId={proj2.id}>
                 <article
                   id={proj2.id}
@@ -457,8 +435,8 @@ export function SelectedWorksSection({ onOpenLightbox }: SelectedWorksSectionPro
                     <button
                       type="button"
                       onClick={() => handleSelectP2Device('laptop')}
-                      aria-label={lang === 'vi' ? 'Laptop · Bếp' : 'Laptop · Kitchen'}
-                      title={lang === 'vi' ? 'Laptop · Bếp' : 'Laptop · Kitchen'}
+                      aria-label={t.works.laptopSelectorLabel}
+                      title={t.works.laptopSelectorLabel}
                       className={`inline-flex items-center justify-center min-h-[44px] min-w-[44px] lg:min-h-0 lg:min-w-0 p-2.5 lg:p-2 rounded-full transition-all cursor-pointer shrink-0 ${
                         p2FocusedDevice === 'laptop'
                           ? 'bg-[var(--accent)] text-white shadow-sm'
@@ -482,8 +460,8 @@ export function SelectedWorksSection({ onOpenLightbox }: SelectedWorksSectionPro
                     <button
                       type="button"
                       onClick={() => handleSelectP2Device('tablet')}
-                      aria-label="Tablet · Menu"
-                      title="Tablet · Menu"
+                      aria-label={t.works.tabletSelectorLabel}
+                      title={t.works.tabletSelectorLabel}
                       className={`inline-flex items-center justify-center min-h-[44px] min-w-[44px] lg:min-h-0 lg:min-w-0 p-2.5 lg:p-2 rounded-full transition-all cursor-pointer shrink-0 ${
                         p2FocusedDevice === 'tablet'
                           ? 'bg-[var(--accent)] text-white shadow-sm'
@@ -496,8 +474,8 @@ export function SelectedWorksSection({ onOpenLightbox }: SelectedWorksSectionPro
                     <button
                       type="button"
                       onClick={() => handleSelectP2Device('phone')}
-                      aria-label={lang === 'vi' ? 'Điện thoại · App' : 'Phone · App'}
-                      title={lang === 'vi' ? 'Điện thoại · App' : 'Phone · App'}
+                      aria-label={t.works.phoneSelectorLabel}
+                      title={t.works.phoneSelectorLabel}
                       className={`inline-flex items-center justify-center min-h-[44px] min-w-[44px] lg:min-h-0 lg:min-w-0 p-2.5 lg:p-2 rounded-full transition-all cursor-pointer shrink-0 ${
                         p2FocusedDevice === 'phone'
                           ? 'bg-[var(--accent)] text-white shadow-sm'
@@ -522,10 +500,10 @@ export function SelectedWorksSection({ onOpenLightbox }: SelectedWorksSectionPro
                           }}
                           role="button"
                           tabIndex={0}
-                          aria-label="Saigon Savory Kitchen Dispatch Web Portal (Laptop)"
+                          aria-label={t.works.laptopAriaLabel}
                           className="w-full max-w-[360px] mx-auto cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] rounded-xl"
                         >
-                          <KitchenDispatchLaptopMockup lang={lang} />
+                          <KitchenDispatchLaptopMockup works={t.works} />
                         </div>
                       )}
 
@@ -533,18 +511,17 @@ export function SelectedWorksSection({ onOpenLightbox }: SelectedWorksSectionPro
                         <button
                           type="button"
                           onClick={() => onOpenLightbox(p2Images, 0, proj2.title)}
-                          aria-label="Digital Menu & Table Booking (Tablet)"
+                          aria-label={t.works.tabletAriaLabel}
                           className="w-full max-w-[300px] mx-auto aspect-[3/4] rounded-2xl p-2 bg-[#1A222D] border border-[var(--hairline-strong)] shadow-2xl shadow-black/60 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
                         >
                           <div className="relative w-full h-full rounded-[0.95rem] overflow-hidden bg-black">
                             <div className="absolute top-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-black/60 border border-white/20 z-10" />
-                            <Image
-                              src={getAssetPath(p2Images[0].src)}
+                            <ResponsiveImg
+                              src={p2Images[0].src}
                               alt={p2Images[0].title}
-                              fill
                               sizes="300px"
-                              unoptimized
-                              className="object-cover object-top"
+                              has640={false}
+                              className="w-full h-full object-cover object-top"
                             />
                           </div>
                         </button>
@@ -554,18 +531,17 @@ export function SelectedWorksSection({ onOpenLightbox }: SelectedWorksSectionPro
                         <button
                           type="button"
                           onClick={() => onOpenLightbox(p2Images, 1, proj2.title)}
-                          aria-label="Customer Mobile App (Smartphone)"
+                          aria-label={t.works.phoneAriaLabel}
                           className="w-full max-w-[230px] mx-auto aspect-[9/19] max-h-[440px] rounded-[1.5rem] p-1.5 bg-[#1A222D] border border-[var(--hairline-strong)] shadow-2xl shadow-black/70 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
                         >
                           <div className="relative w-full h-full rounded-[1.2rem] overflow-hidden bg-black">
                             <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-8 h-2.5 rounded-full bg-black border border-white/10 z-20" />
-                            <Image
-                              src={getAssetPath(p2Images[1].src)}
+                            <ResponsiveImg
+                              src={p2Images[1].src}
                               alt={p2Images[1].title}
-                              fill
                               sizes="230px"
-                              unoptimized
-                              className="object-cover object-top"
+                              has640={false}
+                              className="w-full h-full object-cover object-top"
                             />
                             <div className="absolute bottom-1 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-full bg-white/40 z-20" />
                           </div>
@@ -578,14 +554,14 @@ export function SelectedWorksSection({ onOpenLightbox }: SelectedWorksSectionPro
                       onClick={() => onOpenLightbox(p2Images, mobileLightboxIndex, proj2.title)}
                       className="min-h-[44px] w-full max-w-[360px] mx-auto flex items-center justify-center gap-2 rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-1)] hover:border-[var(--accent)] hover:text-[var(--accent)] px-4 py-2.5 text-xs font-mono font-medium text-[var(--text)] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                     >
-                      <span>{lang === 'vi' ? 'Phóng to ảnh màn hình' : 'Open full-screen preview'}</span>
+                      <span>{t.works.openFullscreenPreview}</span>
                       <ExternalLink size={14} className="text-[var(--accent)]" aria-hidden="true" />
                     </button>
                   </div>
 
                   {/* Tablet & Desktop (>=640px): 3-Device Layered Multi-Device Stage */}
                   <div className="hidden sm:flex relative w-full max-w-[560px] mx-auto h-[430px] lg:h-[470px] items-center justify-center select-none">
-                    {/* DEVICE 1: LAPTOP (MacBook Pro Mockup - Kitchen Dispatch Portal) */}
+                    {/* DEVICE 1: LAPTOP (MacBook Pro Mockup - Saigon Savory System) */}
                     <motion.div
                       style={
                         prefersReducedMotion || !isDesktop
@@ -593,25 +569,33 @@ export function SelectedWorksSection({ onOpenLightbox }: SelectedWorksSectionPro
                           : { y: p2LaptopY, scale: p2LaptopScale }
                       }
                       animate={{
-                        scale: p2FocusedDevice === 'laptop' ? 1.03 : 1,
-                        y: p2FocusedDevice === 'laptop' ? -10 : 0,
                         zIndex: p2FocusedDevice === 'laptop' ? 40 : 10,
                       }}
-                      whileHover={prefersReducedMotion ? undefined : { y: -8, scale: 1.02, zIndex: 40 }}
-                      transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
-                      onClick={() => onOpenLightbox(p2Images, 2, proj2.title)}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          onOpenLightbox(p2Images, 2, proj2.title);
-                        }
-                      }}
-                      className="absolute top-3 left-1/2 -translate-x-1/2 w-[86%] cursor-pointer will-change-transform group/laptop rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
-                      role="button"
-                      tabIndex={0}
-                      aria-label="Saigon Savory Kitchen Dispatch Web Portal (Laptop)"
+                      whileHover={{ zIndex: 40 }}
+                      transition={{ zIndex: { duration: 0 } }}
+                      className="absolute top-3 left-1/2 -translate-x-1/2 w-[86%] will-change-transform"
                     >
-                      <KitchenDispatchLaptopMockup lang={lang} />
+                      <motion.div
+                        animate={{
+                          scale: p2FocusedDevice === 'laptop' ? 1.03 : 1,
+                          y: p2FocusedDevice === 'laptop' ? -10 : 0,
+                        }}
+                        whileHover={prefersReducedMotion ? undefined : { y: -8, scale: 1.02 }}
+                        transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
+                        onClick={() => onOpenLightbox(p2Images, 2, proj2.title)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            onOpenLightbox(p2Images, 2, proj2.title);
+                          }
+                        }}
+                        className="w-full cursor-pointer will-change-transform group/laptop rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                        role="button"
+                        tabIndex={0}
+                        aria-label={t.works.laptopAriaLabel}
+                      >
+                        <KitchenDispatchLaptopMockup works={t.works} />
+                      </motion.div>
                     </motion.div>
 
                     {/* DEVICE 2: TABLET (iPad Mockup - In-Restaurant Menu Catalog) */}
@@ -635,22 +619,21 @@ export function SelectedWorksSection({ onOpenLightbox }: SelectedWorksSectionPro
                         whileHover={prefersReducedMotion ? undefined : { y: -10, scale: 1.03, zIndex: 40 }}
                         transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
                         className="absolute bottom-2 sm:bottom-4 left-0 sm:left-2 w-[41%] sm:w-[42%] aspect-[3/4] rounded-2xl sm:rounded-3xl p-1.5 sm:p-2 bg-[#1A222D] border border-[var(--hairline-strong)] shadow-2xl shadow-black/60 cursor-pointer will-change-transform group/tablet"
-                        aria-label="Digital Menu & Table Booking (Tablet)"
+                        aria-label={t.works.tabletAriaLabel}
                       >
                         <div className="relative w-full h-full rounded-[0.9rem] sm:rounded-[1.2rem] overflow-hidden bg-black">
                           {/* Tablet Front Camera */}
                           <div className="absolute top-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-black/60 border border-white/20 z-10" />
-                          <Image
-                            src={getAssetPath(p2Images[0].src)}
+                          <ResponsiveImg
+                            src={p2Images[0].src}
                             alt={p2Images[0].title}
-                            fill
                             sizes="240px"
-                            unoptimized
-                            className="object-cover object-top"
+                            has640={false}
+                            className="w-full h-full object-cover object-top"
                           />
                           {/* Subtle Device Badge */}
                           <div className="absolute bottom-1.5 inset-x-1.5 px-2 py-0.5 rounded bg-black/75 backdrop-blur-sm border border-white/10 flex items-center justify-between text-[8px] sm:text-[9px] font-mono text-white opacity-0 group-hover/tablet:opacity-100 transition-opacity">
-                            <span className="truncate">Tablet · {lang === 'vi' ? 'Thực đơn số' : 'Digital Menu'}</span>
+                            <span className="truncate">{t.works.tabletBadgeLabel}</span>
                             <ExternalLink size={10} className="shrink-0 text-[var(--accent)]" />
                           </div>
                         </div>
@@ -678,24 +661,23 @@ export function SelectedWorksSection({ onOpenLightbox }: SelectedWorksSectionPro
                         whileHover={prefersReducedMotion ? undefined : { y: -12, scale: 1.04, zIndex: 40 }}
                         transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
                         className="absolute bottom-0 sm:bottom-2 right-0 sm:right-2 w-[31%] sm:w-[32%] aspect-[9/19] rounded-[1.5rem] sm:rounded-[1.75rem] p-1.5 bg-[#1A222D] border border-[var(--hairline-strong)] shadow-2xl shadow-black/70 cursor-pointer will-change-transform group/phone"
-                        aria-label="Customer Mobile App (Smartphone)"
+                        aria-label={t.works.phoneAriaLabel}
                       >
                         <div className="relative w-full h-full rounded-[1.2rem] sm:rounded-[1.4rem] overflow-hidden bg-black">
                           {/* Dynamic Island */}
                           <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-8 sm:w-10 h-2.5 rounded-full bg-black border border-white/10 z-20" />
-                          <Image
-                            src={getAssetPath(p2Images[1].src)}
+                          <ResponsiveImg
+                            src={p2Images[1].src}
                             alt={p2Images[1].title}
-                            fill
                             sizes="192px"
-                            unoptimized
-                            className="object-cover object-top"
+                            has640={false}
+                            className="w-full h-full object-cover object-top"
                           />
                           {/* Home Indicator Bar */}
                           <div className="absolute bottom-1 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-full bg-white/40 z-20" />
                           {/* Subtle Device Badge */}
                           <div className="absolute bottom-3 inset-x-1 px-1.5 py-0.5 rounded bg-black/80 backdrop-blur-sm border border-white/10 flex items-center justify-between text-[7px] sm:text-[8px] font-mono text-white opacity-0 group-hover/phone:opacity-100 transition-opacity z-20">
-                            <span className="truncate">Phone · {lang === 'vi' ? 'Đặt món' : 'Order App'}</span>
+                            <span className="truncate">{t.works.phoneBadgeLabel}</span>
                             <ExternalLink size={9} className="shrink-0 text-[var(--accent)]" />
                           </div>
                         </div>
@@ -736,7 +718,7 @@ export function SelectedWorksSection({ onOpenLightbox }: SelectedWorksSectionPro
           {/* ================================================================= */}
           {proj3 && (
             <>
-              <ProjectDivider number={proj3.number} label={proj3.title} />
+              <ProjectDivider number={proj3.number} label={proj3.title} ariaPrefix={t.works.dividerAriaPrefix} />
               <ScrollDepthWrapper sectionId={proj3.id}>
                 <article id={proj3.id} className="scroll-mt-24">
                 <SpotlightSurface className="rounded-2xl border border-[var(--hairline)] bg-[var(--surface-1)] p-5 sm:p-7 lg:p-8 shadow-[var(--surface-shadow)]">

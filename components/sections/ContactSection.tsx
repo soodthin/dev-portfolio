@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { Copy, Check, Printer, ArrowUpRight, Mail, Phone } from 'lucide-react';
+import { Copy, Check, FileDown, ArrowUpRight, Mail, Phone } from 'lucide-react';
 import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from 'motion/react';
 import { siGithub } from 'simple-icons';
 import { usePortfolio } from '@/components/providers/PortfolioProvider';
@@ -89,7 +89,7 @@ function getSocialIcon(url: string) {
  * - Live Ho Chi Minh City / GMT+7 clock in the top bar.
  */
 export function ContactSection() {
-  const { data, t, lang, showToast } = usePortfolio();
+  const { data, t, showToast } = usePortfolio();
   const prefersReducedMotion = useReducedMotion();
   const [copiedEmail, setCopiedEmail] = useState(false);
 
@@ -387,9 +387,7 @@ export function ContactSection() {
       }
       setCopiedEmail(true);
       showToast(
-        lang === 'vi'
-          ? `Đã sao chép ${data.profile.email} vào bộ nhớ tạm`
-          : `Copied ${data.profile.email} to clipboard`
+        `${t.contact.copyEmailToastPrefix} ${data.profile.email} ${t.contact.copyEmailToastSuffix}`
       );
       if (copyTimerRef.current !== null) {
         window.clearTimeout(copyTimerRef.current);
@@ -400,38 +398,12 @@ export function ContactSection() {
     }
   };
 
-  const handlePrintResume = () => {
-    const resumePath = data.profile.resumeUrl?.trim();
-    if (resumePath) {
-      const url = getAssetPath(resumePath);
-      if (typeof window !== 'undefined') {
-        window.open(url, '_blank', 'noopener,noreferrer');
-      }
-      return;
-    }
-
-    showToast(
-      lang === 'vi'
-        ? 'Đang mở hộp thoại in / lưu CV PDF...'
-        : 'Opening print / save as PDF dialog...'
-    );
-    if (typeof window !== 'undefined') {
-      window.print();
-    }
-  };
-
-  const posterHeadline =
-    lang === 'vi' ? (
-      <>
-        SẴN SÀNG KIẾN TẠO <br className="hidden sm:inline" />
-        ĐỘT PHÁ MỚI.
-      </>
-    ) : (
-      <>
-        READY TO ARCHITECT <br className="hidden sm:inline" />
-        WHAT&apos;S NEXT.
-      </>
-    );
+  const posterHeadline = (
+    <>
+      {t.contact.posterHeadlineLine1} <br className="hidden sm:inline" />
+      {t.contact.posterHeadlineLine2}
+    </>
+  );
 
   return (
     <section
@@ -465,7 +437,7 @@ export function ContactSection() {
           <div className="py-1">
             <motion.h2
               style={prefersReducedMotion ? undefined : { x: kineticGlideX }}
-              className="font-serif font-bold text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] xl:text-[5.5rem] tracking-[-0.025em] text-[var(--text)] uppercase select-none will-change-transform leading-[1.06] text-balance max-w-5xl"
+              className="font-serif font-bold text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] xl:text-[5.5rem] tracking-[0.01em] text-[var(--text)] uppercase select-none will-change-transform leading-[1.06] text-balance max-w-5xl"
             >
               {posterHeadline}
             </motion.h2>
@@ -516,17 +488,18 @@ export function ContactSection() {
               </button>
             </MagneticButton>
 
-            {/* Secondary Action: Print / Save Resume */}
+            {/* Secondary Action: Download CV */}
             <MagneticButton strength={0.2} className="w-full sm:w-auto">
-              <button
-                type="button"
-                onClick={handlePrintResume}
-                title={t.contact.printHint}
+              <a
+                href={getAssetPath(data.profile.resumeUrl)}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={t.contact.downloadCvHint}
                 className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[44px] rounded-full border border-[var(--hairline)] bg-[var(--surface-1)]/90 hover:border-[var(--hairline-strong)] text-[var(--text)] text-sm font-medium transition-colors cursor-pointer"
               >
-                <Printer size={16} strokeWidth={1.75} className="text-[var(--accent)]" />
-                <span>{t.contact.printResume}</span>
-              </button>
+                <FileDown size={16} strokeWidth={1.75} className="text-[var(--accent)]" aria-hidden="true" />
+                <span>{t.contact.downloadCv}</span>
+              </a>
             </MagneticButton>
 
             {/* Vertical Divider "|" with Generous Spacing */}

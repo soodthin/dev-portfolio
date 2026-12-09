@@ -2,64 +2,24 @@
 
 import React, { useState, useRef, useEffect, useCallback, useSyncExternalStore } from 'react';
 import Image from 'next/image';
-import { ArrowRight, Check } from 'lucide-react';
-import { AnimatePresence, motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
+import { ArrowRight, Check, FileDown } from 'lucide-react';
+import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
 import { usePortfolio } from '@/components/providers/PortfolioProvider';
 import { useSmoothScroll } from '@/components/providers/SmoothScrollProvider';
 import { getAssetPath } from '@/lib/asset';
+import { useIsMdUp } from '@/lib/hooks/useMediaQuery';
+import { useDeviceCapabilities } from '@/lib/hooks/useCapabilities';
 import { RollingCounter } from '@/components/motion/RollingCounter';
 import { MagneticButton } from '@/components/motion/MagneticButton';
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-interface NetworkInformationLike {
-  saveData?: boolean;
-  addEventListener?: (type: string, listener: () => void) => void;
-  removeEventListener?: (type: string, listener: () => void) => void;
-}
+const subscribeNoop = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
 
-function getNetworkConnection(): NetworkInformationLike | undefined {
-  if (typeof navigator === 'undefined') return undefined;
-  return (navigator as Navigator & { connection?: NetworkInformationLike }).connection;
-}
-
-function subscribeIsMdUp(callback: () => void): () => void {
-  const mql = window.matchMedia('(min-width: 768px)');
-  mql.addEventListener('change', callback);
-  return () => mql.removeEventListener('change', callback);
-}
-
-function getIsMdUp(): boolean {
-  return window.matchMedia('(min-width: 768px)').matches;
-}
-
-function useIsMdUp(): boolean {
-  return useSyncExternalStore(subscribeIsMdUp, getIsMdUp, () => false);
-}
-
-function subscribeShouldPlayHeroVideo(callback: () => void): () => void {
-  const rmMql = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const conn = getNetworkConnection();
-  rmMql.addEventListener('change', callback);
-  conn?.addEventListener?.('change', callback);
-  return () => {
-    rmMql.removeEventListener('change', callback);
-    conn?.removeEventListener?.('change', callback);
-  };
-}
-
-function getShouldPlayHeroVideo(): boolean {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const saveData = Boolean(getNetworkConnection()?.saveData);
-  return !reducedMotion && !saveData;
-}
-
-function useShouldPlayHeroVideo(): boolean {
-  return useSyncExternalStore(
-    subscribeShouldPlayHeroVideo,
-    getShouldPlayHeroVideo,
-    () => false
-  );
+function useIsClient(): boolean {
+  return useSyncExternalStore(subscribeNoop, getClientSnapshot, getServerSnapshot);
 }
 
 // Mask hòa tan mượt phần thân dưới của chân dung tách nền vào nền hố đen
@@ -102,11 +62,14 @@ function FramelessOrbitEclipseAvatar({
 export function HeroSection() {
   const { data, t, lang, showToast } = usePortfolio();
   const { scrollTo } = useSmoothScroll();
-  const prefersReducedMotion = useReducedMotion();
+  const isClient = useIsClient();
   const isMdUp = useIsMdUp();
+  const { saveData, prefersReducedMotion } = useDeviceCapabilities();
   const [videoFallback, setVideoFallback] = useState(false);
-  const shouldPlayVideo =
-    useShouldPlayHeroVideo() && prefersReducedMotion !== true && !videoFallback;
+  const shouldPlayVideo = isClient && !prefersReducedMotion && !saveData && !videoFallback;
+  const videoSrc = getAssetPath(
+    isMdUp ? '/videos/hero-banner.mp4' : '/videos/hero-banner-mobile.mp4'
+  );
 
   const [bioOpen, setBioOpen] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -133,7 +96,7 @@ export function HeroSection() {
 
   useEffect(() => {
     const vid = videoRef.current;
-    if (!vid || !shouldPlayVideo) return;
+    if (!vid || !shouldPlayVideo || !videoSrc) return;
 
     if (isInViewRef.current) {
       attemptVideoPlay(vid);
@@ -157,7 +120,7 @@ export function HeroSection() {
 
     observer.observe(vid);
     return () => observer.disconnect();
-  }, [shouldPlayVideo, attemptVideoPlay]);
+  }, [shouldPlayVideo, videoSrc, attemptVideoPlay]);
 
   useEffect(() => {
     return () => {
@@ -191,9 +154,7 @@ export function HeroSection() {
 
       setCopiedEmail(true);
       showToast(
-        lang === 'vi'
-          ? `Đã sao chép ${data.profile.email} vào bộ nhớ tạm`
-          : `Copied ${data.profile.email} to clipboard`
+        `${t.hero.copyEmailToastPrefix} ${data.profile.email} ${t.hero.copyEmailToastSuffix}`
       );
       if (copyTimerRef.current !== null) {
         window.clearTimeout(copyTimerRef.current);
@@ -203,12 +164,6 @@ export function HeroSection() {
       // Clipboard access unavailable
     }
   };
-
-  const roleHeadline =
-    lang === 'vi'
-      ? 'Kỹ sư Phần mềm & Tự động hóa FinTech'
-      : 'Software Engineer & FinTech Automation';
-  const readStoryLabel = lang === 'vi' ? 'Tiểu sử' : 'Background';
 
   return (
     <section
@@ -223,7 +178,9 @@ export function HeroSection() {
       >
         {shouldPlayVideo ? (
           <video
+            key={videoSrc}
             ref={videoRef}
+            src={videoSrc}
             autoPlay
             loop
             muted
@@ -241,9 +198,7 @@ export function HeroSection() {
               attemptVideoPlay(e.currentTarget);
             }}
             className="w-full h-full object-cover object-center opacity-72 contrast-[1.06] saturate-[1.12]"
-          >
-            <source src={getAssetPath('/videos/hero-banner.mp4')} type="video/mp4" />
-          </video>
+          />
         ) : (
           <Image
             src={getAssetPath('/images/hero-banner-poster.webp')}
@@ -305,8 +260,15 @@ export function HeroSection() {
             }}
             className="mt-2.5 text-center text-base sm:text-xl font-medium tracking-[-0.01em] text-[var(--text)]/90"
           >
-            {roleHeadline}
+            {t.hero.roleHeadline}
           </motion.p>
+
+          {data.profile.statusText && (
+            <div className="mt-2.5 inline-flex items-center justify-center gap-2 max-w-full px-3 py-1 rounded-full border border-[var(--hairline)] bg-[var(--surface-1)]/70 backdrop-blur-sm text-xs font-mono text-[var(--text-muted)] text-center">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0" aria-hidden="true" />
+              <span>{data.profile.statusText}</span>
+            </div>
+          )}
         </div>
 
         {/* ================================================================= */}
@@ -338,23 +300,13 @@ export function HeroSection() {
                 }`}
               >
                 <p className="text-base sm:text-lg lg:text-[19px] text-[var(--text-muted)] leading-[1.75] w-full">
-                  {lang === 'vi' ? (
-                    <>
-                      Kỹ sư Khoa học Máy tính năm cuối chuyên sâu về{' '}
-                      <strong className="font-semibold text-[var(--text)]">hệ thống full-stack</strong>,{' '}
-                      <strong className="font-semibold text-[var(--text)]">đường ống tự động hóa tài chính</strong> và{' '}
-                      <strong className="font-semibold text-[var(--text)]">backend RESTful chịu tải cao</strong>.
-                      Thành thạo Java, Python, TypeScript, Spring Boot, FastAPI và React.
-                    </>
-                  ) : (
-                    <>
-                      Final-year Computer Science engineer specializing in{' '}
-                      <strong className="font-semibold text-[var(--text)]">full-stack systems</strong>,{' '}
-                      <strong className="font-semibold text-[var(--text)]">automated financial pipelines</strong>, and{' '}
-                      <strong className="font-semibold text-[var(--text)]">high-concurrency RESTful backends</strong>.
-                      Experienced with Java, Python, TypeScript, Spring Boot, FastAPI, and React.
-                    </>
-                  )}
+                  {t.hero.bioLeadPrefix}{' '}
+                  <strong className="font-semibold text-[var(--text)]">{t.hero.bioLeadHighlight1}</strong>,{' '}
+                  <strong className="font-semibold text-[var(--text)]">{t.hero.bioLeadHighlight2}</strong>
+                  {lang === 'en' ? ', ' : ' '}
+                  {t.hero.bioLeadAnd}{' '}
+                  <strong className="font-semibold text-[var(--text)]">{t.hero.bioLeadHighlight3}</strong>.{' '}
+                  {t.hero.bioLeadSuffix}
                 </p>
 
                 <div className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-3 pt-0.5 no-print">
@@ -366,7 +318,7 @@ export function HeroSection() {
                       aria-expanded={bioOpen}
                       className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-[var(--accent)] hover:text-[var(--text)] transition-colors duration-150 cursor-pointer"
                     >
-                      <span>{readStoryLabel}</span>
+                      <span>{t.hero.readStoryLabel}</span>
                       <span aria-hidden="true" className="font-mono">+</span>
                     </button>
                   )}
@@ -376,7 +328,7 @@ export function HeroSection() {
                     tabIndex={bioOpen ? -1 : 0}
                     onClick={handleCopyEmail}
                     className="inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-[var(--text)] underline decoration-transparent hover:decoration-current underline-offset-4 transition-colors duration-150 cursor-pointer"
-                    title={lang === 'vi' ? 'Sao chép email' : 'Copy email address'}
+                    title={t.hero.copyEmailTitle}
                   >
                     <span>{data.profile.email}</span>
                     {copiedEmail && (
@@ -387,6 +339,20 @@ export function HeroSection() {
                     )}
                   </button>
 
+                  {data.profile.resumeUrl && (
+                    <a
+                      href={getAssetPath(data.profile.resumeUrl)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      tabIndex={bioOpen ? -1 : 0}
+                      title={t.hero.downloadCvHint}
+                      className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-[var(--text)] hover:text-[var(--accent)] underline decoration-[var(--hairline-strong)] hover:decoration-[var(--accent)] underline-offset-4 transition-colors duration-150"
+                    >
+                      <FileDown size={15} strokeWidth={1.75} className="text-[var(--accent)]" aria-hidden="true" />
+                      <span>{t.hero.downloadCv}</span>
+                    </a>
+                  )}
+
                   <MagneticButton strength={0.18}>
                     <button
                       type="button"
@@ -394,7 +360,7 @@ export function HeroSection() {
                       onClick={() => scrollTo('#experience', { offset: -64 })}
                       className="inline-flex items-center gap-2.5 min-h-[44px] px-6 py-2.5 rounded-md bg-[var(--text)] text-[var(--bg)] hover:opacity-90 text-sm font-semibold transition-opacity duration-150 cursor-pointer"
                     >
-                      <span>{lang === 'vi' ? 'Kinh nghiệm làm việc' : 'Work Experience'}</span>
+                      <span>{t.hero.viewWork}</span>
                       <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
                     </button>
                   </MagneticButton>
@@ -429,7 +395,7 @@ export function HeroSection() {
                       aria-expanded={bioOpen}
                       className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-[var(--accent)] hover:text-[var(--text)] transition-colors duration-150 cursor-pointer"
                     >
-                      <span>{readStoryLabel}</span>
+                      <span>{t.hero.readStoryLabel}</span>
                       <span aria-hidden="true" className="font-mono">−</span>
                     </button>
                   </div>
@@ -448,23 +414,13 @@ export function HeroSection() {
                   className="flex flex-col justify-between"
                 >
                   <p className="text-base sm:text-lg text-[var(--text-muted)] leading-[1.75] w-full">
-                    {lang === 'vi' ? (
-                      <>
-                        Kỹ sư Khoa học Máy tính năm cuối chuyên sâu về{' '}
-                        <strong className="font-semibold text-[var(--text)]">hệ thống full-stack</strong>,{' '}
-                        <strong className="font-semibold text-[var(--text)]">đường ống tự động hóa tài chính</strong> và{' '}
-                        <strong className="font-semibold text-[var(--text)]">backend RESTful chịu tải cao</strong>.
-                        Thành thạo Java, Python, TypeScript, Spring Boot, FastAPI và React.
-                      </>
-                    ) : (
-                      <>
-                        Final-year Computer Science engineer specializing in{' '}
-                        <strong className="font-semibold text-[var(--text)]">full-stack systems</strong>,{' '}
-                        <strong className="font-semibold text-[var(--text)]">automated financial pipelines</strong>, and{' '}
-                        <strong className="font-semibold text-[var(--text)]">high-concurrency RESTful backends</strong>.
-                        Experienced with Java, Python, TypeScript, Spring Boot, FastAPI, and React.
-                      </>
-                    )}
+                    {t.hero.bioLeadPrefix}{' '}
+                    <strong className="font-semibold text-[var(--text)]">{t.hero.bioLeadHighlight1}</strong>,{' '}
+                    <strong className="font-semibold text-[var(--text)]">{t.hero.bioLeadHighlight2}</strong>
+                    {lang === 'en' ? ', ' : ' '}
+                    {t.hero.bioLeadAnd}{' '}
+                    <strong className="font-semibold text-[var(--text)]">{t.hero.bioLeadHighlight3}</strong>.{' '}
+                    {t.hero.bioLeadSuffix}
                   </p>
 
                   <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-0.5 no-print">
@@ -475,7 +431,7 @@ export function HeroSection() {
                         aria-expanded={bioOpen}
                         className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-[var(--accent)] hover:text-[var(--text)] transition-colors duration-150 cursor-pointer"
                       >
-                        <span>{readStoryLabel}</span>
+                        <span>{t.hero.readStoryLabel}</span>
                         <span aria-hidden="true" className="font-mono">+</span>
                       </button>
                     )}
@@ -484,7 +440,7 @@ export function HeroSection() {
                       type="button"
                       onClick={handleCopyEmail}
                       className="inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-[var(--text)] underline decoration-transparent hover:decoration-current underline-offset-4 transition-colors duration-150 cursor-pointer"
-                      title={lang === 'vi' ? 'Sao chép email' : 'Copy email address'}
+                      title={t.hero.copyEmailTitle}
                     >
                       <span>{data.profile.email}</span>
                       {copiedEmail && (
@@ -495,13 +451,26 @@ export function HeroSection() {
                       )}
                     </button>
 
+                    {data.profile.resumeUrl && (
+                      <a
+                        href={getAssetPath(data.profile.resumeUrl)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={t.hero.downloadCvHint}
+                        className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-[var(--text)] hover:text-[var(--accent)] underline decoration-[var(--hairline-strong)] hover:decoration-[var(--accent)] underline-offset-4 transition-colors duration-150"
+                      >
+                        <FileDown size={15} strokeWidth={1.75} className="text-[var(--accent)]" aria-hidden="true" />
+                        <span>{t.hero.downloadCv}</span>
+                      </a>
+                    )}
+
                     <MagneticButton strength={0.18}>
                       <button
                         type="button"
                         onClick={() => scrollTo('#experience', { offset: -64 })}
                         className="inline-flex items-center gap-2.5 min-h-[44px] px-6 py-2.5 rounded-md bg-[var(--text)] text-[var(--bg)] hover:opacity-90 text-sm font-semibold transition-opacity duration-150 cursor-pointer"
                       >
-                        <span>{lang === 'vi' ? 'Kinh nghiệm làm việc' : 'Work Experience'}</span>
+                        <span>{t.hero.viewWork}</span>
                         <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
                       </button>
                     </MagneticButton>
@@ -530,7 +499,7 @@ export function HeroSection() {
                       aria-expanded={bioOpen}
                       className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-[var(--accent)] hover:text-[var(--text)] transition-colors duration-150 cursor-pointer"
                     >
-                      <span>{readStoryLabel}</span>
+                      <span>{t.hero.readStoryLabel}</span>
                       <span aria-hidden="true" className="font-mono">−</span>
                     </button>
                   </div>
@@ -544,7 +513,7 @@ export function HeroSection() {
         {/* 3. KEY METRICS STRIP (SWISS GRID)                                 */}
         {/* ================================================================= */}
         <div
-          aria-label="Key metrics"
+          aria-label={t.hero.metricsAriaLabel}
           className="border-t border-[var(--hairline)] py-5 sm:py-6.5"
         >
           <div className="grid grid-cols-2 md:grid-cols-4 gap-y-8">
