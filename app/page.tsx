@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import dynamic from 'next/dynamic';
 import { PortfolioProvider } from '@/components/providers/PortfolioProvider';
 import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvider';
 import { MotionConfigProvider } from '@/components/motion/MotionConfigProvider';
@@ -9,10 +10,15 @@ import { ScrollProgress } from '@/components/motion/ScrollProgress';
 import { Header } from '@/components/layout/Header';
 import { SectionTracker } from '@/components/layout/SectionTracker';
 import { BackToTop } from '@/components/layout/BackToTop';
+import { MobileDock } from '@/components/layout/MobileDock';
 import { Footer } from '@/components/layout/Footer';
-import { ProjectLightbox } from '@/components/ui/ProjectLightbox';
 import { GlobalToast } from '@/components/ui/GlobalToast';
 import { ProjectImage } from '@/types/portfolio';
+
+const ProjectLightbox = dynamic(
+  () => import('@/components/ui/ProjectLightbox').then((m) => m.ProjectLightbox),
+  { ssr: false }
+);
 
 import { HeroSection } from '@/components/sections/HeroSection';
 import { WorkHistorySection } from '@/components/sections/WorkHistorySection';
@@ -22,6 +28,7 @@ import { EducationSection } from '@/components/sections/EducationSection';
 import { ContactSection } from '@/components/sections/ContactSection';
 
 function PortfolioApp() {
+  const [hasOpenedLightbox, setHasOpenedLightbox] = useState(false);
   const [lightboxState, setLightboxState] = useState<{
     isOpen: boolean;
     images: ProjectImage[];
@@ -39,6 +46,7 @@ function PortfolioApp() {
     index: number,
     projectTitle: string
   ) => {
+    setHasOpenedLightbox(true);
     setLightboxState({
       isOpen: true,
       images,
@@ -70,14 +78,17 @@ function PortfolioApp() {
 
       <Footer />
       <BackToTop />
+      <MobileDock hidden={lightboxState.isOpen} />
 
-      <ProjectLightbox
-        isOpen={lightboxState.isOpen}
-        onClose={handleCloseLightbox}
-        images={lightboxState.images}
-        initialIndex={lightboxState.initialIndex}
-        projectTitle={lightboxState.projectTitle}
-      />
+      {(hasOpenedLightbox || lightboxState.isOpen) && (
+        <ProjectLightbox
+          isOpen={lightboxState.isOpen}
+          onClose={handleCloseLightbox}
+          images={lightboxState.images}
+          initialIndex={lightboxState.initialIndex}
+          projectTitle={lightboxState.projectTitle}
+        />
+      )}
 
       <GlobalToast />
     </div>

@@ -46,6 +46,8 @@ export interface Translations {
     pipelineSubtitle: string;
     deliverablesTitle: string;
     techStackTitle: string;
+    automationEyebrow: string;
+    automationSubtitle: string;
   };
   works: {
     eyebrow: string;
@@ -81,6 +83,9 @@ export interface Translations {
     openFullscreenPreview: string;
     tabletBadgeLabel: string;
     phoneBadgeLabel: string;
+    tapToZoom: string;
+    prevScreenshot: string;
+    nextScreenshot: string;
   };
   capabilities: {
     eyebrow: string;
@@ -97,6 +102,9 @@ export interface Translations {
     projectSingular: string;
     projectPlural: string;
     clearFilter: string;
+    filterByProjectAria: string;
+    categoriesTablistAria: string;
+    matchedSkillsAria: string;
   };
   education: {
     eyebrow: string;
@@ -123,6 +131,21 @@ export interface Translations {
     networkTitle: string;
     backToTop: string;
     colophon: string;
+  };
+  mobileDock: {
+    dockAriaLabel: string;
+    openSheetLabel: string;
+    closeSheetLabel: string;
+    sheetTitle: string;
+    quickActionsTitle: string;
+    downloadCv: string;
+    contact: string;
+    shareLink: string;
+    shareCopied: string;
+    shareToast: string;
+    languageLabel: string;
+    toggleLangAria: string;
+    backToTopAria: string;
   };
 }
 
@@ -173,6 +196,8 @@ export const translations: Record<Locale, Translations> = {
       pipelineSubtitle: 'Automated Statement Extraction & Ledger Matching',
       deliverablesTitle: 'Key Deliverables',
       techStackTitle: 'Core Stack',
+      automationEyebrow: 'Power Automate Workflows',
+      automationSubtitle: 'Business Process Automations at BW Industrial',
     },
     works: {
       eyebrow: 'Projects',
@@ -209,6 +234,9 @@ export const translations: Record<Locale, Translations> = {
       openFullscreenPreview: 'Open full-screen preview',
       tabletBadgeLabel: 'Tablet · Digital Menu',
       phoneBadgeLabel: 'Phone · Order App',
+      tapToZoom: 'Tap to zoom',
+      prevScreenshot: 'Previous screenshot',
+      nextScreenshot: 'Next screenshot',
     },
     capabilities: {
       eyebrow: 'Capabilities',
@@ -225,6 +253,9 @@ export const translations: Record<Locale, Translations> = {
       projectSingular: 'project',
       projectPlural: 'projects',
       clearFilter: 'Reset',
+      filterByProjectAria: 'Filter skills by project',
+      categoriesTablistAria: 'Skill categories',
+      matchedSkillsAria: 'matched skills',
     },
     education: {
       eyebrow: 'Education',
@@ -252,6 +283,21 @@ export const translations: Record<Locale, Translations> = {
       backToTop: 'Back to top',
       colophon:
         'Built with Next.js 16, React 19, Motion, and Lenis · Deployed via GitHub Pages.',
+    },
+    mobileDock: {
+      dockAriaLabel: 'Mobile quick navigation',
+      openSheetLabel: 'Open chapter navigation and quick actions',
+      closeSheetLabel: 'Close navigation sheet',
+      sheetTitle: 'Chapters · 01–06',
+      quickActionsTitle: 'Quick Actions',
+      downloadCv: 'Download CV',
+      contact: 'Contact',
+      shareLink: 'Share link',
+      shareCopied: 'Copied',
+      shareToast: 'Copied portfolio link to clipboard',
+      languageLabel: 'Language',
+      toggleLangAria: 'Switch language',
+      backToTopAria: 'Scroll to top',
     },
   },
   vi: {
@@ -300,6 +346,8 @@ export const translations: Record<Locale, Translations> = {
       pipelineSubtitle: 'Bóc tách Sao kê & Khớp Sổ cái Tự động',
       deliverablesTitle: 'Hạng mục Triển khai',
       techStackTitle: 'Công nghệ Ứng dụng',
+      automationEyebrow: 'Quy trình Power Automate',
+      automationSubtitle: 'Tự động hóa quy trình nghiệp vụ tại BW Industrial',
     },
     works: {
       eyebrow: 'Dự án',
@@ -336,6 +384,9 @@ export const translations: Record<Locale, Translations> = {
       openFullscreenPreview: 'Phóng to ảnh màn hình',
       tabletBadgeLabel: 'Tablet · Thực đơn số',
       phoneBadgeLabel: 'Phone · Đặt món',
+      tapToZoom: 'Chạm để phóng to',
+      prevScreenshot: 'Ảnh trước',
+      nextScreenshot: 'Ảnh tiếp theo',
     },
     capabilities: {
       eyebrow: 'Năng lực',
@@ -352,6 +403,9 @@ export const translations: Record<Locale, Translations> = {
       projectSingular: 'dự án',
       projectPlural: 'dự án',
       clearFilter: 'Đặt lại',
+      filterByProjectAria: 'Lọc kỹ năng theo dự án',
+      categoriesTablistAria: 'Nhóm kỹ năng',
+      matchedSkillsAria: 'kỹ năng phù hợp',
     },
     education: {
       eyebrow: 'Học vấn',
@@ -379,6 +433,21 @@ export const translations: Record<Locale, Translations> = {
       backToTop: 'Lên đầu trang',
       colophon:
         'Xây dựng với Next.js 16, React 19, Motion và Lenis · Triển khai trên GitHub Pages.',
+    },
+    mobileDock: {
+      dockAriaLabel: 'Điều hướng nhanh trên di động',
+      openSheetLabel: 'Mở danh sách chương và tác vụ nhanh',
+      closeSheetLabel: 'Đóng bảng điều hướng',
+      sheetTitle: 'Mục lục · 01–06',
+      quickActionsTitle: 'Tác vụ nhanh',
+      downloadCv: 'Tải CV (PDF)',
+      contact: 'Liên hệ',
+      shareLink: 'Chia sẻ liên kết',
+      shareCopied: 'Đã sao chép',
+      shareToast: 'Đã sao chép liên kết hồ sơ vào bộ nhớ tạm',
+      languageLabel: 'Ngôn ngữ',
+      toggleLangAria: 'Chuyển đổi ngôn ngữ',
+      backToTopAria: 'Cuộn lên đầu trang',
     },
   },
 };

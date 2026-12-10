@@ -31,7 +31,7 @@ import {
   siGoogle,
   siGooglegemini,
 } from 'simple-icons';
-import { Database, FlaskConical, Terminal } from 'lucide-react';
+import { Cloud, Database, FlaskConical, TableProperties, Terminal, Workflow } from 'lucide-react';
 
 interface TechIconProps {
   name: string;
@@ -74,6 +74,7 @@ const SIMPLE_ICON_MAP: Record<string, SimpleIcon> = {
   GitHub: siGithub,
   'Google OAuth2': siGoogle,
   'Gemini AI': siGooglegemini,
+  'Gemini API': siGooglegemini,
   Google: siGoogle,
   Gemini: siGooglegemini,
 };
@@ -194,6 +195,18 @@ export function TechIcon({ name, size = 15, className = '' }: TechIconProps) {
   }
   if (name === 'Codex') {
     return <Terminal size={size} strokeWidth={1.5} className={`shrink-0 ${className}`} aria-hidden="true" />;
+  }
+  if (name === 'Power Automate') {
+    return <Workflow size={size} strokeWidth={1.5} className={`shrink-0 ${className}`} aria-hidden="true" />;
+  }
+  if (name === 'PowerShell') {
+    return <Terminal size={size} strokeWidth={1.5} className={`shrink-0 ${className}`} aria-hidden="true" />;
+  }
+  if (name === 'OneDrive') {
+    return <Cloud size={size} strokeWidth={1.5} className={`shrink-0 ${className}`} aria-hidden="true" />;
+  }
+  if (name === 'SharePoint Lists') {
+    return <TableProperties size={size} strokeWidth={1.5} className={`shrink-0 ${className}`} aria-hidden="true" />;
   }
 
   return <ConceptualIcon name={name} size={size} className={`shrink-0 ${className}`} />;

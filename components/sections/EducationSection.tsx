@@ -42,27 +42,33 @@ export function EducationSection() {
             </div>
 
             {/* Language Proficiencies */}
-            <div className="space-y-4">
+            <div className="space-y-2">
               <div className="flex items-baseline justify-between pb-3 border-b border-[var(--hairline)]">
                 <h4 className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
                   {t.education.languagesTitle}
                 </h4>
               </div>
 
-              <div className="space-y-4">
+              <div className="divide-y divide-[var(--hairline)]">
                 {languages.map((langItem) => (
-                  <div key={langItem.language} className="space-y-1">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <div key={langItem.language} className="py-3.5 space-y-2">
+                    <div className="flex items-baseline justify-between gap-3">
                       <span className="font-serif font-semibold text-base text-[var(--text)]">
                         {langItem.language}
                       </span>
-                      <span className="font-mono text-xs text-[var(--accent)]">
+                      <span className="font-mono text-xs text-[var(--accent)] text-right">
                         {langItem.proficiency}
                       </span>
                     </div>
-                    <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                      {langItem.description}
-                    </p>
+                    <div
+                      className="h-[2px] w-full rounded-full bg-[var(--hairline)] overflow-hidden"
+                      aria-hidden="true"
+                    >
+                      <div
+                        className="h-full rounded-full bg-[var(--accent)]"
+                        style={{ width: `${langItem.levelPercent}%` }}
+                      />
+                    </div>
                   </div>
                 ))}
               </div>
@@ -75,9 +81,6 @@ export function EducationSection() {
               <h4 className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
                 {t.education.courseworkTitle}
               </h4>
-              <span className="font-mono text-xs tabular-nums text-[var(--text-muted)]">
-                01–0{edu.coursework.length}
-              </span>
             </div>
 
             <div className="divide-y divide-[var(--hairline)]">

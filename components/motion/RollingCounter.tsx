@@ -17,7 +17,7 @@ export function RollingCounter({
   className = '',
 }: RollingCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, margin: '-50px' });
+  const isInView = useInView(ref, { once: true, margin: '-50px 0px' });
   const [displayValue, setDisplayValue] = useState<number>(0);
 
   useEffect(() => {

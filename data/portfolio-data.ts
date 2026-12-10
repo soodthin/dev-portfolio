@@ -108,6 +108,12 @@ const COMMON_SKILL_CONTEXTS = {
     { type: 'exp' as const, label: 'BW Industrial Dev JSC' },
     { type: 'project' as const, label: 'FlexiConnect Web (Cloud Host)' },
   ],
+  'Power Automate': [
+    { type: 'exp' as const, label: 'BW Industrial Dev JSC (NetSuite & Tax Flows)' },
+  ],
+  PowerShell: [
+    { type: 'exp' as const, label: 'BW Industrial Dev JSC (NetSuite Ledger Export)' },
+  ],
   'Claude Code': [
     { type: 'exp' as const, label: 'BW Industrial Dev JSC' },
     { type: 'project' as const, label: 'Saigon Savory App' },
@@ -162,7 +168,7 @@ const COMMON_PROJECT_SCREENSHOTS = {
     {
       src: '/images/flexiconnect/6-admin-dashboard.webp',
       captionEn: 'Role-based administrative controls with Pageable pagination for users, jobs, and transactions.',
-      captionVi: 'Cổng quản trị phân quyền đa cấp, phân trang dữ liệu người dùng, bài đăng và giao dịch.',
+      captionVi: 'Cổng quản trị phân quyền đa cấp với phân trang Pageable cho người dùng, bài đăng và giao dịch.',
       title: 'Enterprise Administration Portal',
     },
     {
@@ -222,7 +228,7 @@ export const portfolioDataEn: PortfolioData = {
   profile: {
     name: 'Thai Do Thinh',
     title: 'Software Engineer · FinTech Automation',
-    roleDescription: 'Computer Science student graduating Dec 2026 with backend and full-stack experience in Python, Java, and TypeScript. During a 6-month internship at BW Industrial, built automated pipelines with FastAPI, PostgreSQL, Redis, and Docker that cut manual work from 1 day to 2 hours. Skilled in RESTful APIs, unit testing, and AI workflows, eager to build scalable, real-world software.',
+    roleDescription: 'Computer Science student graduating Dec 2026 with 6 months of internship experience building internal web apps, automating business workflows, and supporting end-users. Experienced with Python, Java, TypeScript, Spring Boot, FastAPI, PostgreSQL, Redis, Docker, ReactJS, and Power Automate, plus hands-on work in bug fixing, unit testing, and writing Python-generated Word user guides.',
     statusText: 'Available for Software Engineering Roles · Ho Chi Minh City',
     location: 'Ho Chi Minh City, Vietnam (GMT+7)',
     email: 'thinhthai963@gmail.com',
@@ -232,7 +238,7 @@ export const portfolioDataEn: PortfolioData = {
     avatarUrl: '/images/avatar-cutout.webp', // Switch back to '/images/avatar.png' if WebP not yet generated
     aboutParagraphs: [
       'I am a Computer Science student graduating Dec 2026 at Ho Chi Minh City Open University with backend and full-stack engineering experience across Python, Java, and TypeScript.',
-      'During my 6-month internship at BW Industrial Development Joint Stock Company, I built automated financial pipelines with FastAPI, PostgreSQL, Redis, and Docker that cut manual statement processing and reconciliation from 1 day to 2 hours. Skilled in high-concurrency RESTful APIs, unit testing with JUnit 5/Mockito, and AI workflows, I am eager to build scalable, real-world software.',
+      'During my 6-month internship at BW Industrial Development Joint Stock Company, I built internal web apps with FastAPI, PostgreSQL, Redis, and Docker that cut manual statement reconciliation from 1 day to 2 hours, automated NetSuite and tax workflows with Power Automate and PowerShell, fixed user-reported bugs, and wrote Python scripts to generate Word user guides. Skilled in RESTful APIs, JUnit 5/Mockito unit testing, and AI workflows, I am ready to maintain and build scalable in-house systems.',
     ],
     meta: {
       title: 'Thai Do Thinh — Software Engineer & FinTech Automation Specialist',
@@ -244,7 +250,7 @@ export const portfolioDataEn: PortfolioData = {
   metrics: [
     {
       value: 13,
-      suffix: '+',
+      suffix: '',
       label: 'Banks Integrated',
       description: 'Automated statement parsers & OCR fallback for Vietnamese financial institutions.',
     },
@@ -272,7 +278,7 @@ export const portfolioDataEn: PortfolioData = {
     school: 'Ho Chi Minh City Open University (HCMCOU)',
     degree: 'Bachelor of Science in Computer Science',
     major: 'Computer Science',
-    period: 'Oct 2022 — Dec 2026 · Degree awarded Jan 2027',
+    period: 'Oct 2022 — Dec 2026',
     gpa: 'Good Standing',
     status: 'Graduating Dec 2026',
     coursework: [
@@ -352,6 +358,8 @@ export const portfolioDataEn: PortfolioData = {
         { name: 'Mockito', level: 'Advanced', contexts: COMMON_SKILL_CONTEXTS.Mockito },
         { name: 'Postman', level: 'Advanced', contexts: COMMON_SKILL_CONTEXTS.Postman },
         { name: 'Render', level: 'Proficient', contexts: COMMON_SKILL_CONTEXTS.Render },
+        { name: 'Power Automate', level: 'Proficient', contexts: COMMON_SKILL_CONTEXTS['Power Automate'] },
+        { name: 'PowerShell', level: 'Proficient', contexts: COMMON_SKILL_CONTEXTS.PowerShell },
       ],
     },
     {
@@ -384,9 +392,9 @@ export const portfolioDataEn: PortfolioData = {
         'Cash Report Automation: Built a Python/PostgreSQL pipeline reconciling 500–3,000 rows per run using 50-row AI classification batches with rule-based fallback, cutting processing time for 3+ finance users from 1 day to 2 hours.',
         'Performance & Caching: Built an async Redis cache service (redis.asyncio) with SHA-256 content hashing, mget/pipeline bulk operations, 7-day TTL, and graceful degradation when Redis is unavailable.',
         'Security & Auth: Secured APIs with domain-restricted Google OAuth2 SSO, JWT refresh-token rotation, and RBAC across 2 roles, limiting each user to 5 concurrent sessions.',
-        'Frontend & DevOps: Built the React, TypeScript, and Tailwind CSS UI with SSE real-time progress, an Axios 401 refresh-queue interceptor, and per-call AI token usage tracking; containerized the backend with Docker.',
+        'Frontend & Support: Built the React/TypeScript and Tailwind CSS UI with an Axios 401 refresh-queue interceptor, SSE progress with state restore, and per-call AI token usage tracking; containerized the backend with Docker; fixed user-reported bugs and wrote Python scripts that generate Word user guides.',
       ],
-      technologies: ['FastAPI', 'Python', 'React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Redis', 'Docker', 'Google OAuth2', 'Gemini AI'],
+      technologies: ['FastAPI', 'Python', 'React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Redis', 'Docker', 'Google OAuth2', 'Gemini AI', 'Power Automate', 'PowerShell'],
       pipelineStages: [
         {
           step: '01',
@@ -422,11 +430,31 @@ export const portfolioDataEn: PortfolioData = {
         },
         {
           step: '05',
-          name: 'Frontend & DevOps',
-          title: 'React UI + SSE Telemetry + Docker',
-          description: 'React, TypeScript, and Tailwind CSS UI with SSE real-time progress, Axios 401 refresh-queue interceptor, and live AI token usage tracking.',
-          detail: 'Axios 401 refresh-queue interceptor, per-call AI token telemetry, and full Docker containerization.',
-          metric: 'Docker',
+          name: 'Frontend & Support',
+          title: 'React UI + SSE State Restore + Docker & Docs',
+          description: 'React/TypeScript UI with SSE progress with state restore, Axios 401 refresh-queue interceptor, and per-call AI token usage tracking.',
+          detail: 'Containerized backend with Docker; fixed user-reported bugs and wrote Python scripts that generate Word user guides.',
+          metric: 'Docker & Docs',
+        },
+      ],
+      automationWorkflows: [
+        {
+          id: 'netsuite-ap-ledger',
+          index: '01',
+          title: 'NetSuite AP Detail Ledger Report Automation',
+          metric: '152 Subsidiaries · ~3h/cycle',
+          description:
+            'Built an email-triggered Power Automate (Cloud & Desktop) and PowerShell flow that exports Excel ledger reports for 152 subsidiaries and files them in OneDrive with retry handling, saving ~3 hours per cycle.',
+          stack: ['Power Automate', 'PowerShell', 'OneDrive'],
+        },
+        {
+          id: 'tax-email-processor',
+          index: '02',
+          title: 'Automated Tax Email Processor',
+          metric: '10–15 emails/wk · Gemini + SharePoint',
+          description:
+            'Built a Power Automate flow that reads tax emails (XML, PDF, text), extracts data with the Gemini API, matches the legal entity, and stores it in SharePoint Lists (~10–15 emails per week).',
+          stack: ['Power Automate', 'Gemini API', 'SharePoint Lists'],
         },
       ],
     },
@@ -452,7 +480,8 @@ export const portfolioDataEn: PortfolioData = {
         { label: 'User Roles', value: '3' },
       ],
       keyHighlights: [
-        'Backend & Security: Built Spring Boot/JPA REST APIs over a 23-entity MySQL schema for a recruitment platform with 3 roles (Admin, Employer, Candidate), secured with Spring Security/JWT and role-guarded React/Vite routes.',
+        'Backend & Security: Built 78 RESTful APIs across 12 controllers in Java and Spring Boot on a 23-table MySQL schema (21 JPA entities), plus 1 WebSocket endpoint for live alerts, for a recruitment platform with 3 roles (Admin, Employer, Candidate), secured with Spring Security/JWT and role-guarded React/Vite routes.',
+        'Data Integrity & Pagination: Applied @Transactional for automatic rollback on payment and job application flows, and added Pageable pagination across 3 admin management modules.',
         'AI Workflows: Integrated n8n AI webhooks for turn-based mock interviews scored on 4 metrics, and automated CV section parsing synced into candidate profiles.',
         'Third-Party Integrations: Integrated MoMo payment, Cloudinary CV storage, and 4 SMTP email flows with an employer audit log; built a Leaflet job map with OSM Nominatim geocoding and client-side fallback.',
         'Testing & Deployment: Wrote 46 JUnit 5/Mockito service tests; containerized the backend with a multi-stage Docker build and deployed on Render.',
@@ -552,7 +581,7 @@ export const portfolioDataVi: PortfolioData = {
   profile: {
     name: 'Thái Đỗ Thịnh',
     title: 'Kỹ sư Phần mềm · Tự động hóa FinTech',
-    roleDescription: 'Sinh viên ngành Khoa học Máy tính tốt nghiệp 12/2026 có kinh nghiệm backend và full-stack với Python, Java và TypeScript. Trong kỳ thực tập 6 tháng tại BW Industrial, đã xây dựng các đường ống tự động hóa bằng FastAPI, PostgreSQL, Redis và Docker giúp cắt giảm thời gian xử lý thủ công từ 1 ngày xuống còn 2 giờ. Thành thạo RESTful API, unit testing và quy trình AI, sẵn sàng xây dựng các hệ thống phần mềm thực tế, tối ưu và mở rộng.',
+    roleDescription: 'Sinh viên ngành Khoa học Máy tính tốt nghiệp 12/2026 với 6 tháng kinh nghiệm thực tập phát triển ứng dụng web nội bộ, tự động hóa quy trình nghiệp vụ và hỗ trợ người dùng cuối. Thành thạo Python, Java, TypeScript, Spring Boot, FastAPI, PostgreSQL, Redis, Docker, ReactJS và Power Automate, cùng kinh nghiệm thực tế về sửa lỗi người dùng báo cáo, viết unit test và tạo tài liệu hướng dẫn Word bằng script Python.',
     statusText: 'Sẵn sàng cho vị trí Kỹ sư Phần mềm · TP. Hồ Chí Minh',
     location: 'TP. Hồ Chí Minh, Việt Nam (GMT+7)',
     email: 'thinhthai963@gmail.com',
@@ -561,7 +590,7 @@ export const portfolioDataVi: PortfolioData = {
     avatarUrl: '/images/avatar-cutout.webp', // Giữ '/images/avatar.png' nếu chưa chuyển sang WebP
     aboutParagraphs: [
       'Tôi là sinh viên chuyên ngành Khoa học Máy tính tốt nghiệp 12/2026 tại Trường Đại học Mở TP. Hồ Chí Minh với kinh nghiệm kỹ thuật backend và full-stack thực tế trên Python, Java và TypeScript.',
-      'Trong kỳ thực tập 6 tháng tại Công ty Cổ phần Phát triển Công nghiệp BW, tôi trực tiếp xây dựng các đường ống tự động hóa tài chính bằng FastAPI, PostgreSQL, Redis và Docker, giúp rút ngắn thời gian xử lý và đối soát sao kê từ 1 ngày làm việc xuống còn 2 giờ. Tôi kết hợp nền tảng kỹ thuật vững vàng với các quy trình AI hiện đại để phát triển phần mềm tin cậy, chuẩn mực và sẵn sàng mở rộng.',
+      'Trong kỳ thực tập 6 tháng tại Công ty Cổ phần Phát triển Công nghiệp BW, tôi trực tiếp xây dựng ứng dụng tài chính bằng FastAPI, PostgreSQL, Redis và Docker giúp rút ngắn thời gian đối soát sao kê từ 1 ngày xuống còn 2 giờ, tự động hóa quy trình NetSuite và xử lý email thuế với Power Automate và PowerShell, đồng thời sửa lỗi do người dùng báo cáo và viết script Python tạo tài liệu hướng dẫn Word. Kết hợp nền tảng RESTful API, kiểm thử đơn vị JUnit 5/Mockito và quy trình AI, tôi sẵn sàng phát triển và vận hành các hệ thống phần mềm doanh nghiệp bền vững.',
     ],
     meta: {
       title: 'Thái Đỗ Thịnh — Kỹ sư Phần mềm & Chuyên gia Tự động hóa FinTech',
@@ -573,7 +602,7 @@ export const portfolioDataVi: PortfolioData = {
   metrics: [
     {
       value: 13,
-      suffix: '+',
+      suffix: '',
       label: 'Ngân hàng tích hợp',
       description: 'Bộ trích xuất sao kê tự động & OCR dự phòng cho các định chế tài chính Việt Nam.',
     },
@@ -601,7 +630,7 @@ export const portfolioDataVi: PortfolioData = {
     school: 'Trường Đại học Mở TP. Hồ Chí Minh (HCMCOU)',
     degree: 'Cử nhân Khoa học Máy tính',
     major: 'Khoa học Máy tính',
-    period: 'Tháng 10/2022 — Tháng 12/2026 · Nhận bằng tháng 01/2027',
+    period: 'Tháng 10/2022 — Tháng 12/2026',
     gpa: 'Khá Giỏi',
     status: 'Tốt nghiệp 12/2026',
     coursework: [
@@ -681,6 +710,8 @@ export const portfolioDataVi: PortfolioData = {
         { name: 'Mockito', level: 'Nâng cao', contexts: COMMON_SKILL_CONTEXTS.Mockito },
         { name: 'Postman', level: 'Nâng cao', contexts: COMMON_SKILL_CONTEXTS.Postman },
         { name: 'Render', level: 'Thành thạo', contexts: COMMON_SKILL_CONTEXTS.Render },
+        { name: 'Power Automate', level: 'Thành thạo', contexts: COMMON_SKILL_CONTEXTS['Power Automate'] },
+        { name: 'PowerShell', level: 'Thành thạo', contexts: COMMON_SKILL_CONTEXTS.PowerShell },
       ],
     },
     {
@@ -713,9 +744,9 @@ export const portfolioDataVi: PortfolioData = {
         'Tự động hóa Báo cáo Dòng tiền: Xây dựng đường ống Python/PostgreSQL đối soát 500–3.000 dòng mỗi lượt chạy bằng các lô phân loại AI 50 dòng kết hợp cơ chế dự phòng dựa trên quy tắc (rule-based), rút ngắn thời gian xử lý cho 3+ chuyên viên tài chính từ 1 ngày xuống 2 giờ.',
         'Tối ưu Hiệu năng & Bộ đệm: Xây dựng dịch vụ đệm Redis bất đồng bộ (redis.asyncio) với mã băm nội dung SHA-256, thao tác hàng loạt mget/pipeline, thời gian sống TTL 7 ngày và cơ chế tự phục hồi (graceful degradation) khi Redis gián đoạn.',
         'Bảo mật & Xác thực: Bảo vệ hệ thống API với Google OAuth2 SSO giới hạn tên miền doanh nghiệp, cơ chế xoay vòng JWT refresh token và phân quyền RBAC trên 2 vai trò, giới hạn mỗi người dùng tối đa 5 phiên đăng nhập đồng thời.',
-        'Giao diện Frontend & DevOps: Phát triển giao diện React, TypeScript và Tailwind CSS với tiến trình thời gian thực SSE, bộ đánh chặn Axios 401 refresh-queue interceptor và theo dõi mức tiêu thụ token AI trên từng cuộc gọi; đóng gói toàn bộ backend với Docker.',
+        'Frontend & Hỗ trợ Vận hành: Phát triển giao diện React/TypeScript và Tailwind CSS với bộ đánh chặn Axios 401 refresh-queue interceptor, tiến trình SSE với khôi phục trạng thái (state restore) và theo dõi lượng token AI từng cuộc gọi; đóng gói backend với Docker; sửa lỗi do người dùng báo cáo và viết script Python tạo tài liệu hướng dẫn Word.',
       ],
-      technologies: ['FastAPI', 'Python', 'React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Redis', 'Docker', 'Google OAuth2', 'Gemini AI'],
+      technologies: ['FastAPI', 'Python', 'React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Redis', 'Docker', 'Google OAuth2', 'Gemini AI', 'Power Automate', 'PowerShell'],
       pipelineStages: [
         {
           step: '01',
@@ -751,11 +782,31 @@ export const portfolioDataVi: PortfolioData = {
         },
         {
           step: '05',
-          name: 'Giao diện Frontend & DevOps',
-          title: 'Giao diện React + Đo kiểm SSE + Docker',
-          description: 'Giao diện React, TypeScript và Tailwind CSS với tiến trình SSE thời gian thực, bộ đánh chặn Axios 401 refresh-queue interceptor và theo dõi token AI trực tiếp.',
-          detail: 'Bộ đánh chặn Axios 401 refresh-queue interceptor, theo dõi lượng token AI từng cuộc gọi và đóng gói toàn diện với Docker.',
-          metric: 'Docker',
+          name: 'Frontend & Hỗ trợ Vận hành',
+          title: 'Giao diện React + SSE State Restore + Docker & Tài liệu',
+          description: 'Giao diện React/TypeScript với tiến trình SSE khôi phục trạng thái, bộ đánh chặn Axios 401 refresh-queue interceptor và theo dõi token AI từng cuộc gọi.',
+          detail: 'Đóng gói backend với Docker; sửa lỗi người dùng báo cáo và viết script Python tạo tài liệu hướng dẫn Word.',
+          metric: 'Docker & Docs',
+        },
+      ],
+      automationWorkflows: [
+        {
+          id: 'netsuite-ap-ledger',
+          index: '01',
+          title: 'Tự động hóa Báo cáo Sổ cái Công nợ NetSuite AP',
+          metric: '152 Công ty con · ~3h/chu kỳ',
+          description:
+            'Xây dựng luồng Power Automate (Cloud & Desktop) kết hợp PowerShell kích hoạt qua email để xuất báo cáo sổ cái Excel cho 152 công ty con và lưu trữ tự động lên OneDrive có cơ chế thử lại (retry), tiết kiệm ~3 giờ mỗi chu kỳ.',
+          stack: ['Power Automate', 'PowerShell', 'OneDrive'],
+        },
+        {
+          id: 'tax-email-processor',
+          index: '02',
+          title: 'Bộ xử lý Email Thuế Tự động',
+          metric: '10–15 email/tuần · Gemini + SharePoint',
+          description:
+            'Xây dựng luồng Power Automate đọc email thuế (XML, PDF, văn bản), trích xuất dữ liệu bằng Gemini API, khớp pháp nhân công ty và lưu trữ vào SharePoint Lists (~10–15 email mỗi tuần).',
+          stack: ['Power Automate', 'Gemini API', 'SharePoint Lists'],
         },
       ],
     },
@@ -781,7 +832,8 @@ export const portfolioDataVi: PortfolioData = {
         { label: 'Phân quyền', value: '3 vai trò' },
       ],
       keyHighlights: [
-        'Backend & Bảo mật: Xây dựng hệ thống REST API bằng Spring Boot/JPA trên cơ sở dữ liệu MySQL 23 thực thể cho nền tảng tuyển dụng 3 vai trò (Admin, Nhà tuyển dụng, Ứng viên), bảo mật với Spring Security/JWT và định tuyến React/Vite phân quyền theo vai trò.',
+        'Backend & Bảo mật: Xây dựng 78 RESTful API trên 12 controller bằng Java và Spring Boot với lược đồ MySQL 23 bảng (21 thực thể JPA), kèm 1 WebSocket endpoint cho cảnh báo trực tiếp trên nền tảng tuyển dụng 3 vai trò (Admin, Nhà tuyển dụng, Ứng viên), bảo mật bằng Spring Security/JWT và định tuyến React/Vite phân quyền theo vai trò.',
+        'Tính toàn vẹn Dữ liệu & Phân trang: Áp dụng @Transactional để tự động rollback trên các luồng thanh toán và ứng tuyển, đồng thời bổ sung phân trang Pageable cho 3 phân hệ quản trị.',
         'Quy trình AI Tự động: Tích hợp webhook AI qua n8n mô phỏng phỏng vấn thử theo lượt chấm điểm trên 4 tiêu chí, và tự động bóc tách các phần trong CV đồng bộ trực tiếp vào hồ sơ ứng viên.',
         'Tích hợp Dịch vụ Bên thứ ba: Tích hợp cổng thanh toán MoMo, lưu trữ CV trên Cloudinary và 4 luồng email SMTP với nhật ký kiểm toán nhà tuyển dụng; phát triển bản đồ việc làm Leaflet với định vị địa lý OSM Nominatim và cơ chế dự phòng client-side.',
         'Kiểm thử & Triển khai: Viết 46 bộ kiểm thử tầng service với JUnit 5/Mockito; đóng gói backend bằng multi-stage Docker build và triển khai trực tiếp trên Render.',

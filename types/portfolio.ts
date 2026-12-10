@@ -28,6 +28,7 @@ export interface SkillGroup {
 
 export interface ProjectImage {
   src: string;
+  mobileSrc?: string;
   captionEn: string;
   captionVi: string;
   title: string;
@@ -65,6 +66,15 @@ export interface PipelineStage {
   metric?: string;
 }
 
+export interface AutomationWorkflow {
+  id: string;
+  index: string;
+  title: string;
+  metric: string;
+  description: string;
+  stack: string[];
+}
+
 export interface Experience {
   period: string;
   role: string;
@@ -78,6 +88,7 @@ export interface Experience {
   highlights: string[];
   technologies: string[];
   pipelineStages?: PipelineStage[];
+  automationWorkflows?: AutomationWorkflow[];
 }
 
 export interface Education {
